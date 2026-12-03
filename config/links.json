@@ -1,0 +1,39 @@
+{
+  "products": {
+    "luts-pack": "https://polar.sh",
+    "luts-sample": "https://polar.sh",
+    "tokyo-pack": "https://polar.sh",
+    "bangkok-pack": "https://polar.sh",
+    "all-asia-pass": "https://polar.sh"
+  },
+  "support": {
+    "tip-jar": "https://buymeacoffee.com"
+  },
+  "socials": {
+    "youtube": "https://www.youtube.com/@justinemmanuelmercado",
+    "tiktok": "https://www.tiktok.com/@brimblyr"
+  },
+  "redirects": {
+    "resol-asakusa": "https://www.agoda.com/search?city=5085&text=Hotel+Resol+Poshtel+Tokyo+Asakusa",
+    "first-cabin-ichigaya": "https://www.agoda.com/search?city=5085&text=First+Cabin+Ichigaya",
+    "millennials-shibuya": "https://www.agoda.com/search?city=5085&text=The+Millennials+Shibuya",
+    "bangkok-hotels": "https://www.agoda.com/city/bangkok-th.html",
+    "klook-japan": "https://www.klook.com/en-US/city/28-tokyo-things-to-do/",
+    "klook-esim": "https://www.klook.com/en-US/activity/109393-japan-esim-high-speed-internet-qr-code-in-the-voucher/",
+    "esim-saily": "https://saily.com/esim-japan/",
+    "esim-airalo": "https://www.airalo.com/japan-esim",
+    "wise-card": "https://wise.com/",
+    "safetywing": "https://safetywing.com/nomad-insurance/",
+    "nikon-z50-ii": "https://www.amazon.com/s?k=Nikon+Z50+II",
+    "dji-pocket-4p": "https://www.amazon.com/s?k=DJI+Osmo+Pocket",
+    "maono-pd200w": "https://www.amazon.com/s?k=Maono+PD200W",
+    "samsung-t9": "https://www.amazon.com/s?k=Samsung+T9+Portable+SSD",
+    "travel-backpack": "https://www.peakdesign.com/products/travel-backpack",
+    "luts-pack": "https://travel.ejmercado.com/luts",
+    "luts-sample": "https://travel.ejmercado.com/luts#sample",
+    "tokyo-map": "https://travel.ejmercado.com/tokyo",
+    "bangkok-map": "https://travel.ejmercado.com/bangkok",
+    "all-asia-pass": "https://travel.ejmercado.com/tokyo#pass",
+    "tip-jar": "https://buymeacoffee.com"
+  }
+}

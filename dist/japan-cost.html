@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>How Much 2 Weeks in Japan Cost Me ($2,300 Receipt)</title>
+<meta name="description" content="Exact 15-day Tokyo trip receipt: capsule hotels, 32 cafés, food, transit, eSIM, and flights.">
+<style>
+:root {
+  --bg: #faf8f4;
+  --surface: #ffffff;
+  --surface-alt: #f3efe8;
+  --ink: #1c1917;
+  --muted: #6b655e;
+  --line: #e5dfd5;
+  --accent: #7c4a2d;
+  --accent-ink: #faf8f4;
+  --radius: 14px;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: var(--ink); text-decoration: none; }
+a:hover { opacity: 0.78; }
+.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  background: rgba(250, 248, 244, 0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+.nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 14px 0;
+  flex-wrap: wrap;
+}
+.brand {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 19px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+.links {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+  font-size: 14px;
+  color: var(--muted);
+}
+.links a.active { color: var(--ink); font-weight: 600; }
+.hero { padding: 48px 0 32px; }
+.kicker {
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  color: var(--accent);
+  font-weight: 600;
+  margin: 0 0 10px;
+}
+h1 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(30px, 5vw, 44px);
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  margin: 0 0 14px;
+  font-weight: 600;
+}
+h2 {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 24px;
+  line-height: 1.25;
+  margin: 40px 0 14px;
+  font-weight: 600;
+}
+h3 { font-size: 17px; margin: 0 0 6px; font-weight: 600; }
+.lead { font-size: 17px; color: var(--muted); max-width: 650px; margin: 0 0 22px; }
+.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0; }
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 600;
+  border: 1px solid var(--ink);
+  transition: transform 0.12s ease, opacity 0.12s ease;
+}
+.btn.primary { background: var(--ink); color: var(--bg); }
+.btn.accent { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.card img.thumb {
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 6px;
+}
+.meta { font-size: 13px; color: var(--muted); }
+.pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+.pill {
+  font-size: 11px;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--surface-alt);
+  color: var(--ink);
+}
+.pill.top { background: #ede1d6; color: var(--accent); }
+.pill.cash { background: #f3e4e1; color: #8c2f23; }
+.filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin: 16px 0 20px;
+  align-items: center;
+}
+.fbtn {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 7px 14px;
+  font-size: 13px;
+  cursor: pointer;
+  color: var(--ink);
+}
+.fbtn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.search {
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 13px;
+  min-width: 210px;
+  color: var(--ink);
+}
+.banner {
+  background: var(--surface-alt);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin: 24px 0;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 18px;
+  flex-wrap: wrap;
+}
+.compare {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: 12px;
+  border: 1px solid var(--line);
+  user-select: none;
+  background: #111;
+}
+.compare img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+}
+.compare .after-wrap {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  clip-path: inset(0 0 0 50%);
+}
+.compare input[type="range"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  z-index: 4;
+}
+.compare .divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: #faf8f4;
+  z-index: 3;
+  pointer-events: none;
+}
+.compare .tag {
+  position: absolute;
+  bottom: 10px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(28, 25, 23, 0.72);
+  color: #faf8f4;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  z-index: 3;
+  pointer-events: none;
+}
+.compare .tag.left { left: 10px; }
+.compare .tag.right { right: 10px; }
+table.receipt {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  overflow: hidden;
+  font-size: 14px;
+}
+table.receipt th, table.receipt td {
+  text-align: left;
+  padding: 11px 14px;
+  border-bottom: 1px solid var(--line);
+}
+table.receipt th { background: var(--surface-alt); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
+table.receipt tr.total td { font-weight: 700; background: #f3efe8; }
+table.receipt td.num, table.receipt th.num { text-align: right; white-space: nowrap; }
+footer {
+  margin-top: 64px;
+  border-top: 1px solid var(--line);
+  padding: 28px 0 44px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.foot-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+@media (max-width: 640px) {
+  .hero { padding: 32px 0 20px; }
+  table.receipt { font-size: 13px; }
+  table.receipt th, table.receipt td { padding: 9px 10px; }
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="/">Justin · Coffee &amp; Travel</a>
+    <nav class="links"><a href="/" class="">Home</a><a href="/tokyo" class="">Tokyo 32</a><a href="/bangkok" class="">Bangkok 27</a><a href="/japan-cost" class="active">Japan Cost</a><a href="/luts" class="">LUTs & Presets</a><a href="/gear" class="">Gear</a></nav>
+  </div>
+</header>
+<main class="wrap">
+
+<section class="hero">
+  <p class="kicker">Real 15-Day Trip Receipt · Aug 28 – Sep 12, 2026</p>
+  <h1>How much 2 weeks in Japan cost me.</h1>
+  <p class="lead">One person, 15 nights in Tokyo capsule hotels, 32 cafés, trains, eSIM, flights, and visa: about <strong>$2,300 all-in</strong> (~$153/day, or ~$130/day on the ground excluding flights and visa).</p>
+  <div class="btn-row">
+    <a class="btn primary" href="https://polar.sh" target="_blank" rel="noopener">Get Budget Sheet + All-Asia Maps ($29)</a>
+    <a class="btn ghost" href="/tokyo">Browse All 32 Tokyo Cafés</a>
+  </div>
+</section>
+
+<div style="overflow-x:auto;">
+<table class="receipt">
+  <thead>
+    <tr><th>Line Item</th><th>Span</th><th class="num">USD</th><th class="num">JPY (Approx)</th><th>Notes</th></tr>
+  </thead>
+  <tbody>
+    <tr><td><strong>Accommodation</strong><br><span class='meta'>Resol Poshtel Asakusa</span></td><td>3 nights</td><td class='num'>$123</td><td class='num'>¥19,300</td><td class='meta'>~$41/night; quiet after 9pm</td></tr><tr><td><strong>Accommodation</strong><br><span class='meta'>First Cabin Ichigaya (Business Class)</span></td><td>4 nights</td><td class='num'>$188</td><td class='num'>¥29,500</td><td class='meta'>~$47/night; includes onsen bath</td></tr><tr><td><strong>Accommodation</strong><br><span class='meta'>The Millennials Shibuya (SmartPod)</span></td><td>7 nights</td><td class='num'>$521</td><td class='num'>¥81,800</td><td class='meta'>~$75/night; best social lounge and location</td></tr><tr><td><strong>Accommodation</strong><br><span class='meta'>The Millennials Shibuya (1 extension night)</span></td><td>1 night</td><td class='num'>$64</td><td class='num'>¥9,700</td><td class='meta'>Extended flight by 1 day for extra cafes</td></tr><tr><td><strong>Cafes</strong><br><span class='meta'>25 Cafes on Card</span></td><td>25 stops</td><td class='num'>$264</td><td class='num'>¥41,400</td><td class='meta'>Includes Glitch (7500 JPY) Nadoya Acid etc</td></tr><tr><td><strong>Cafes</strong><br><span class='meta'>Traced Cash Cafes</span></td><td>5 priced stops</td><td class='num'>$104</td><td class='num'>¥16,350</td><td class='meta'>Kakeru (10000 JPY) Leaves Paddlers Philocoffea ARiSE</td></tr><tr><td><strong>Food</strong><br><span class='meta'>Meals &amp; Snacks on Card</span></td><td>15 days</td><td class='num'>$215</td><td class='num'>¥33,750</td><td class='meta'>AFURI Tsunahachi Gyukatsu Curry department food hall</td></tr><tr><td><strong>Food</strong><br><span class='meta'>Cash Meals &amp; Konbini</span></td><td>15 days</td><td class='num'>$143</td><td class='num'>¥22,500</td><td class='meta'>Estimated split from JPY cash pool</td></tr><tr><td><strong>Transit</strong><br><span class='meta'>In-Tokyo Suica JR &amp; 2 Ubers</span></td><td>15 days</td><td class='num'>$154</td><td class='num'>¥24,200</td><td class='meta'>Access Express 1276 JPY; skip Uber between neighborhoods</td></tr><tr><td><strong>Transit</strong><br><span class='meta'>Home Airport Transfers</span></td><td>Round-trip</td><td class='num'>$60</td><td class='num'>¥9,400</td><td class='meta'>Bus and taxi to/from departure airport</td></tr><tr><td><strong>Flights &amp; Visa</strong><br><span class='meta'>Round-trip Flights + 4kg Extra Bag</span></td><td>1 person</td><td class='num'>$260</td><td class='num'>¥40,800</td><td class='meta'>Budget carrier from Philippines; adjust for US/EU flights</td></tr><tr><td><strong>Flights &amp; Visa</strong><br><span class='meta'>Japan Tourist Visa</span></td><td>1 person</td><td class='num'>$41</td><td class='num'>¥6,400</td><td class='meta'>Skip if holding a visa-free passport (e.g. US/EU/AU)</td></tr><tr><td><strong>Connectivity &amp; Misc</strong><br><span class='meta'>15-Day Japan eSIM &amp; Small Items</span></td><td>15 days</td><td class='num'>$163</td><td class='num'>¥25,600</td><td class='meta'>eSIM ~$40 plus park entry and misc</td></tr><tr class="total"><td><strong>TOTAL CORE TRIP</strong><br><span class='meta'>15 Days All-In (Traced)</span></td><td>15 days</td><td class='num'>$2,300</td><td class='num'>¥360,800</td><td class='meta'>~$153/day all-in or ~$130/day in Tokyo excluding flights/visa</td></tr><tr><td><strong>CEILING NOTE</strong><br><span class='meta'>If All Untracked Cash Was Trip Spend</span></td><td>15 days</td><td class='num'>$2,500</td><td class='num'>¥392,000</td><td class='meta'>Adds ~33650 JPY untracked cash (konbini/laundry/misc)</td></tr><tr><td><strong>SEPARATE PIN</strong><br><span class='meta'>Net Shopping (Excluded from Trip Cost)</span></td><td>Optional</td><td class='num'>$2,148</td><td class='num'>¥337,000</td><td class='meta'>Clothes and personal shopping tracked separately</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2>Exact Stays &amp; Tools From This Trip</h2>
+<div class="grid">
+  <div class="card">
+    <h3>The Millennials Shibuya (~$75/night)</h3>
+    <p class="meta">My favorite of the three capsules — smart pod, great social lounge, right in Shibuya.</p>
+    <a class="btn ghost" href="/go/millennials-shibuya" target="_blank" rel="noopener">Check rates on Agoda &rarr;</a>
+  </div>
+  <div class="card">
+    <h3>First Cabin Ichigaya (~$47/night)</h3>
+    <p class="meta">Business-class cabin with standing room and a public onsen bath I used every night.</p>
+    <a class="btn ghost" href="/go/first-cabin-ichigaya" target="_blank" rel="noopener">Check rates on Agoda &rarr;</a>
+  </div>
+  <div class="card">
+    <h3>Resol Poshtel Asakusa (~$41/night)</h3>
+    <p class="meta">Clean budget pod in Asakusa. Great value if you do not mind a quiet neighborhood after 9 pm.</p>
+    <a class="btn ghost" href="/go/resol-asakusa" target="_blank" rel="noopener">Check rates on Agoda &rarr;</a>
+  </div>
+  <div class="card">
+    <h3>Japan eSIM (Saily / Klook)</h3>
+    <p class="meta">Landed at Narita connected in under 2 minutes without queuing at airport counters.</p>
+    <div class="btn-row" style="margin:4px 0 0;">
+      <a class="btn ghost" href="/go/esim-saily" target="_blank" rel="noopener">Saily eSIM &rarr;</a>
+      <a class="btn ghost" href="/go/klook-esim" target="_blank" rel="noopener">Klook eSIM &rarr;</a>
+    </div>
+  </div>
+  <div class="card">
+    <h3>Wise Multi-Currency Card</h3>
+    <p class="meta">Clean JPY exchange rates for Suica top-ups, cafés, and ATM withdrawals without 3% bank markups.</p>
+    <a class="btn ghost" href="/go/wise-card" target="_blank" rel="noopener">Open Wise &rarr;</a>
+  </div>
+  <div class="card">
+    <h3>SafetyWing Travel Insurance</h3>
+    <p class="meta">Flexible month-to-month medical coverage built for independent travelers.</p>
+    <a class="btn ghost" href="/go/safetywing" target="_blank" rel="noopener">View SafetyWing &rarr;</a>
+  </div>
+</div>
+
+</main>
+<footer>
+  <div class="wrap foot-row">
+    <div>
+      <p style="margin:0 0 6px;">Some links on this site are affiliate links. If you book or buy through them, I may earn a small commission at no extra cost to you.</p>
+      <p style="margin:0;">Prices and opening hours change — always double-check before visiting.</p>
+    </div>
+    <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
+      <a class="btn ghost" href="/go/tip-jar" target="_blank" rel="noopener">Buy me a pour-over</a>
+      <a href="https://www.youtube.com/@justinemmanuelmercado" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.tiktok.com/@brimblyr" target="_blank" rel="noopener">TikTok</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

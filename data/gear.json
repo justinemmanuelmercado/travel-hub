@@ -1,0 +1,10 @@
+[
+  {"category":"Cameras","name":"Nikon Z50 II","slug":"nikon-z50-ii","role":"Primary 10-bit N-Log travel camera","note":"Shot all 32 Tokyo cafés and 27 Bangkok cafés in 4K 10-bit N-Log. Compact APS-C body that disappears on café counters."},
+  {"category":"Cameras","name":"DJI Osmo Pocket 4 Pro","slug":"dji-pocket-4p","role":"Discreet gimbal walk-around camera","note":"Ultra-compact D-Log M pocket gimbal for tight Tokyo alleys, rain walks, and quiet coffee counters."},
+  {"category":"Audio","name":"Maono PD200W","slug":"maono-pd200w","role":"Home voiceover microphone","note":"Dynamic USB/XLR mic used for all home voiceover tracks."},
+  {"category":"Storage","name":"Samsung T9 Portable SSD","slug":"samsung-t9","role":"Field backup & editing drive","note":"Holds all raw 4K N-Log footage and RAW photos on the road without choking transfer speeds."},
+  {"category":"Carry","name":"Minimalist 35L One-Backpack Setup","slug":"travel-backpack","role":"15-day capsule hotel carry","note":"Capsule pods are ~3 square meters — everything fits in one carry-on pack plus a small daily sling."},
+  {"category":"Connectivity & Money","name":"Japan & Asia Travel eSIM (Saily / Airalo / Klook)","slug":"esim-saily","role":"Instant arrival data","note":"Skip airport SIM queues; land at Narita or Suvarnabhumi already connected for Google Maps and Suica top-ups."},
+  {"category":"Connectivity & Money","name":"Wise Multi-Currency Card","slug":"wise-card","role":"Low-FX overseas spend & ATM","note":"Avoids hidden 3% foreign-transaction card markups across JPY, THB, and VND."},
+  {"category":"Connectivity & Money","name":"SafetyWing Nomad Insurance","slug":"safetywing","role":"Flexible travel medical coverage","note":"Month-to-month coverage you can turn on even after leaving home."}
+]
