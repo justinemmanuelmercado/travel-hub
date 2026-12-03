@@ -1,0 +1,36 @@
+{
+  "rain": [
+    "/media/series/rain/rain-01.jpg",
+    "/media/series/rain/rain-02.jpg",
+    "/media/series/rain/rain-03.jpg",
+    "/media/series/rain/rain-04.jpg",
+    "/media/series/rain/rain-05.jpg",
+    "/media/series/rain/rain-06.jpg"
+  ],
+  "quiet": [
+    "/media/series/quiet/quiet-01.jpg",
+    "/media/series/quiet/quiet-02.jpg",
+    "/media/series/quiet/quiet-03.jpg",
+    "/media/series/quiet/quiet-04.jpg",
+    "/media/series/quiet/quiet-05.jpg"
+  ],
+  "commuters": [
+    "/media/series/commuters/commuters-01.jpg",
+    "/media/series/commuters/commuters-02.jpg",
+    "/media/series/commuters/commuters-03.jpg",
+    "/media/series/commuters/commuters-04.jpg",
+    "/media/series/commuters/commuters-05.jpg",
+    "/media/series/commuters/commuters-06.jpg",
+    "/media/series/commuters/commuters-07.jpg",
+    "/media/series/commuters/commuters-08.jpg"
+  ],
+  "edit_steps": [
+    "/media/edit-steps/step-00.jpg",
+    "/media/edit-steps/step-01.jpg",
+    "/media/edit-steps/step-02.jpg",
+    "/media/edit-steps/step-03.jpg",
+    "/media/edit-steps/step-04.jpg",
+    "/media/edit-steps/step-05.jpg",
+    "/media/edit-steps/step-06.jpg"
+  ]
+}

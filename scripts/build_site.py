@@ -2,6 +2,7 @@ import csv
 from html import escape
 import json
 from pathlib import Path
+from build_posts import render_all_posts
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
@@ -461,6 +462,232 @@ body.dark-page .stat-lbl { color: var(--dark-muted); }
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   color: var(--muted);
+}
+.toc-bar {
+  position: sticky;
+  top: 56px;
+  z-index: 20;
+  background: rgba(245, 242, 235, 0.96);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  margin: 18px 0 18px;
+}
+.toc-list { border-top: 1px solid var(--line); }
+.toc-row {
+  display: grid;
+  grid-template-columns: 32px 64px 1.35fr 1.25fr auto 20px;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.14s ease;
+}
+.toc-row:hover { opacity: 1; background: var(--surface); }
+.toc-row:hover .toc-title { text-decoration: underline; text-underline-offset: 3px; }
+.toc-row:hover .toc-arr { transform: translateX(3px); }
+.toc-thumb {
+  width: 64px;
+  height: 46px;
+  object-fit: cover;
+  border-radius: 2px;
+  background: var(--recess);
+  display: block;
+}
+.toc-title { font-size: 15px; font-weight: 600; display: block; line-height: 1.25; }
+.toc-hook { font-size: 13.5px; color: var(--muted); }
+.toc-arr { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--accent); transition: transform 0.14s ease; }
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px 20px;
+}
+.quiet-shop {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.quiet-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.post-crumb {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+}
+.post-crumb-mid { display: flex; align-items: center; gap: 10px; }
+.post-wrap { padding: 28px 0 40px; }
+.post-head { max-width: 720px; margin-bottom: 24px; }
+.post-head h1 { margin: 6px 0 8px; font-size: clamp(30px, 4.4vw, 46px); }
+.post-pager {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: center;
+  padding-top: 22px;
+  border-top: 1px solid var(--ink);
+  margin-top: 32px;
+}
+.pager-link { display: flex; flex-direction: column; gap: 3px; }
+.pager-link.right { text-align: right; }
+.pager-all {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+}
+.pill-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.loop-list { border-top: 1px solid var(--line); background: var(--surface); }
+.loop-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+.cmp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.cmp-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 18px;
+}
+.vs-grid, .calc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.chk-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.chk-track { height: 6px; background: var(--recess); margin-bottom: 16px; }
+.chk-fill { height: 100%; background: var(--accent); transition: width 0.2s ease; }
+.check-list { border-top: 1px solid var(--line); background: var(--surface); }
+.chk-row {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  gap: 12px;
+  align-items: start;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  cursor: pointer;
+}
+.chk-row.done { opacity: 0.55; }
+.chk-row.done strong { text-decoration: line-through; }
+.chk-row small { display: block; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+.gal-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.gallery-grid.plate { grid-template-columns: 1fr; gap: 24px; max-width: 820px; }
+.gal-btn {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: var(--recess);
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 2px;
+  display: block;
+}
+.gal-btn img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; transition: transform 0.4s ease; }
+.gallery-grid.plate .gal-btn img { aspect-ratio: auto; max-height: 75svh; object-fit: contain; background: #141210; }
+.gal-btn:hover img { transform: scale(1.02); }
+.gal-num {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  padding: 2px 6px;
+  background: rgba(20, 18, 16, 0.78);
+  color: #faf8f4;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(13, 13, 14, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.lb-fig { margin: 0; max-width: 90vw; max-height: 86svh; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.lb-fig img { max-width: 100%; max-height: 78svh; object-fit: contain; display: block; }
+.lb-fig figcaption { color: #b8b3aa; font-size: 12.5px; text-align: center; }
+.lb-close, .lb-nav {
+  position: fixed;
+  background: rgba(255, 255, 255, 0.12);
+  color: #faf8f4;
+  border: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+}
+.lb-close { top: 18px; right: 18px; }
+.lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+.scrubber-stage {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  background: #0d0d0e;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.es-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.12s linear;
+}
+.es-img.active { opacity: 1; }
+.wb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.game-box {
+  max-width: 560px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 24px;
+  text-align: center;
+}
+.phrase-out {
+  margin-top: 16px;
+  padding: 18px;
+  background: var(--bg);
+  border: 1px solid var(--line);
 }
 
 .split-header {
@@ -1095,11 +1322,13 @@ body.dark-page footer.site-foot {
 }
 
 @media (max-width: 900px) {
-  .split-header, .cost-spread, .gear-hero, .pricing-2, .shop-grid { grid-template-columns: 1fr; }
+  .split-header, .cost-spread, .gear-hero, .pricing-2, .shop-grid, .vs-grid, .calc-grid { grid-template-columns: 1fr; }
   .stays-grid, .dark-grid-3, .photo-band-grid { grid-template-columns: 1fr; }
-  .free-grid { grid-template-columns: repeat(2, 1fr); gap: 28px 18px; }
+  .free-grid, .toc-grid, .wb-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .cup-grid, .lc-row { grid-template-columns: repeat(2, 1fr); }
   .bkk-grid { grid-template-columns: 1fr; }
+  .toc-row { grid-template-columns: 56px 1fr auto; gap: 10px; }
+  .toc-row .toc-num, .toc-row .toc-hook, .toc-row .toc-arr { display: none; }
   .index-row { grid-template-columns: 48px 1fr 94px; gap: 10px; }
   .index-row .col-hide, .index-row .index-num { display: none; }
   .spec-row { grid-template-columns: 1fr; gap: 10px; }
@@ -1108,16 +1337,17 @@ body.dark-page footer.site-foot {
   body { font-size: 15px; }
   .wrap { padding: 0 16px; }
   .home-lead { padding: 24px 0 8px; }
-  .free-grid { grid-template-columns: repeat(2, 1fr); gap: 20px 14px; }
+  .free-grid, .toc-grid { grid-template-columns: repeat(2, 1fr); gap: 18px 14px; }
   .lc-row { gap: 16px; }
   header.site-head { position: static; }
+  .toc-bar { top: 0; }
   .nav-row { flex-direction: column; align-items: stretch; padding: 12px 0; gap: 10px; }
   .nav-links {
     display: grid;
-    grid-template-columns: repeat(6, auto);
+    grid-template-columns: repeat(5, auto);
     justify-content: space-between;
-    gap: 4px;
-    font-size: 12.5px;
+    gap: 6px;
+    font-size: 13px;
   }
   .view-switch { margin-left: 0; }
   .nav-full { display: none; }
@@ -1133,12 +1363,11 @@ body.dark-page footer.site-foot {
 def page_shell(title, desc, active, body_html, links, script_html="", dark=False, mobile_bar_html=""):
     lc_url = escape(links["socials"].get("latte-city", "https://cafe.ejmercado.com"))
     nav_items = [
+        ("/", "Journal (26)", "Journal", "home", False),
         ("/tokyo", "Tokyo 32", "Tokyo", "tokyo", False),
         ("/bangkok", "Bangkok 27", "Bangkok", "bangkok", False),
         (lc_url, "Latte City &#8599;", "Cafés &#8599;", "latte-city", True),
-        ("/japan-cost", "Japan Cost", "Cost", "japan-cost", False),
-        ("/luts", "LUTs & Presets", "LUTs", "luts", False),
-        ("/gear", "Gear", "Gear", "gear", False),
+        ("/#downloads", "Downloads", "Shop", "luts", False),
     ]
     nav_parts = []
     for href, full, short, key, ext in nav_items:
@@ -1223,16 +1452,44 @@ def render_cup_card(lc, subline, attrs="", extra_cls=""):
 """
 
 
-def render_home(cdn, links, latte_city):
-    tokyo_img = cdn.get("hero/tokyo-night.jpg", "")
-    bkk_img = cdn.get("hero/bangkok-rain.jpg", "")
-    cost_img = cdn.get("hero/japan-cost.jpg", "")
-    gear_img = cdn.get("hero/gear-kit.jpg", "")
-    map_img = cdn.get("hero/tokyo-map.jpg", "")
-    lut_before = cdn.get("luts/01_Kissaten_Warm_before.jpg", "")
-    lut_after = cdn.get("luts/01_Kissaten_Warm_after.jpg", "")
+def render_home(cdn, links, latte_city, posts):
     lc_site = escape(latte_city["site_url"])
     pass_url = escape(links["products"]["all-asia-pass"])
+
+    featured = [p for p in posts if p["featured"]][:4]
+    feat_cards = "".join(f"""
+  <a class="story-card" href="/p/{escape(p['slug'])}">
+    <div class="story-media"><img src="{escape(p['thumb'])}" alt="{escape(p['title'])}" loading="lazy"></div>
+    <div class="story-head"><h3 class="story-title">{escape(p['short_title'])}</h3><span class="story-arrow">&rarr;</span></div>
+    <div class="ico-meta"><span>{escape(p['category'])} · {escape(p['tag'])}</span></div>
+  </a>
+""" for p in featured)
+
+    toc_rows = []
+    toc_grid_cards = []
+    for p in posts:
+        sblob = f"{p['title']} {p['category']} {p['tag']} {p['hook']}".lower()
+        attrs = f'data-cat="{escape(p["category_key"])}" data-search="{escape(sblob)}"'
+        toc_rows.append(f"""
+  <a class="toc-row post-f" href="/p/{escape(p['slug'])}" {attrs}>
+    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">{p['num']:02d}</span>
+    <img class="toc-thumb" src="{escape(p['thumb'])}" alt="" width="64" height="46" loading="lazy">
+    <div>
+      <span class="toc-title">{escape(p['title'])}</span>
+      <span class="mono" style="font-size:11px;color:var(--muted);">{escape(p['category'])}</span>
+    </div>
+    <span class="toc-hook">{escape(p['hook'])}</span>
+    <span class="fmt">{escape(p['tag'])}</span>
+    <span class="toc-arr">&rarr;</span>
+  </a>
+""")
+        toc_grid_cards.append(f"""
+  <a class="story-card post-g" href="/p/{escape(p['slug'])}" {attrs}>
+    <div class="story-media"><img src="{escape(p['thumb'])}" alt="{escape(p['title'])}" loading="lazy"></div>
+    <div class="story-head"><h3 class="story-title" style="font-size:21px;">{escape(p['short_title'])}</h3><span class="story-arrow">&rarr;</span></div>
+    <div class="ico-meta"><span>{p['num']:02d} · {escape(p['tag'])}</span></div>
+  </a>
+""")
 
     featured_cups = [
         latte_city["by_tokyo_name"]["Leaves Coffee Roasters"],
@@ -1270,90 +1527,55 @@ def render_home(cdn, links, latte_city):
     body = f"""
 <section class="home-lead">
   <h1>Field Notes</h1>
+  <p class="lead" style="margin:6px 0 0;">26 interactive guides, photo essays, and tools from Tokyo &amp; Bangkok.</p>
 </section>
 
 <div class="zone-head first">
-  <h2>Guides</h2>
-  <span class="zone-tag free">Free</span>
+  <h2>Start Here</h2>
+  <span class="zone-tag free">Featured Interactive</span>
 </div>
 <div class="free-grid">
-  <a class="story-card" href="/tokyo">
-    <div class="story-media"><img src="{escape(tokyo_img)}" alt="Tokyo street at night"></div>
-    <div class="story-head"><h3 class="story-title">Tokyo</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta">{ICONS['pin']}<span>32 cafés</span></div>
-  </a>
-
-  <a class="story-card" href="/bangkok">
-    <div class="story-media"><img src="{escape(bkk_img)}" alt="Rainy street in Bangkok"></div>
-    <div class="story-head"><h3 class="story-title">Bangkok</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta">{ICONS['pin']}<span>27 cafés</span></div>
-  </a>
-
-  <a class="story-card" href="/japan-cost">
-    <div class="story-media"><img src="{escape(cost_img)}" alt="Tokyo subway station escalator"></div>
-    <div class="story-head"><h3 class="story-title">Japan Cost</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta">{ICONS['receipt']}<span>$2,300 · 15n</span></div>
-  </a>
-
-  <a class="story-card" href="/gear">
-    <div class="story-media"><img src="{escape(gear_img)}" alt="Minimal travel camera and carry kit" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title">Gear</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta">{ICONS['camera']}<span>6 items</span></div>
-  </a>
+  {feat_cards}
 </div>
 
 <div class="zone-head">
-  <h2>Shop</h2>
-  <span class="zone-tag shop">Digital Downloads</span>
+  <h2>All 26 Posts</h2>
+  <span class="mono" style="font-size:12px;color:var(--muted);" id="postCount">26 POSTS</span>
 </div>
-<div class="shop-grid">
-  <article class="product-card">
-    <a class="product-media split" href="/luts">
-      <img src="{escape(lut_before)}" alt="Neutral camera conversion" loading="lazy">
-      <img class="split-after" src="{escape(lut_after)}" alt="Kissaten Warm graded look" loading="lazy">
-      <div class="split-line"></div>
-    </a>
-    <div class="product-body">
-      <div class="product-top">
-        <h3>Asia Café Film LUTs</h3>
-        <span class="product-price">$19</span>
-      </div>
-      <div class="fmt-row">
-        <span class="fmt">18 .CUBE</span>
-        <span class="fmt">6 .XMP</span>
-        <span class="fmt">N-Log</span>
-        <span class="fmt">D-Log M</span>
-        <span class="fmt">Rec.709</span>
-      </div>
-      <div class="product-actions">
-        <a class="btn ink" href="/luts">{ICONS['bag']}Preview &amp; Buy · $19</a>
-        <a class="text-link" href="/luts#sample">Free sample ($0)</a>
-      </div>
-    </div>
-  </article>
 
-  <article class="product-card">
-    <a class="product-media" href="{pass_url}" target="_blank" rel="noopener">
-      <img src="{escape(map_img)}" alt="Dark Tokyo café map with pin" loading="lazy">
-    </a>
-    <div class="product-body">
-      <div class="product-top">
-        <h3>All-Asia Offline Map Pass</h3>
-        <span class="product-price">$29</span>
-      </div>
-      <div class="fmt-row">
-        <span class="fmt">Tokyo 32 KML</span>
-        <span class="fmt">Bangkok 27 KML</span>
-        <span class="fmt">PDF</span>
-        <span class="fmt">Japan CSV</span>
-        <span class="fmt">+Saigon</span>
-      </div>
-      <div class="product-actions">
-        <a class="btn ink" href="{pass_url}" target="_blank" rel="noopener">{ICONS['bag']}Buy Pass · $29 &#8599;</a>
-        <a class="text-link" href="/tokyo">$12 single city</a>
-      </div>
+<div class="toc-bar">
+  <div class="filter-inner">
+    <input class="search-in" id="postSearch" type="search" placeholder="Search 26 posts...">
+    <button class="fbtn active" data-pcat="all">All (26)</button>
+    <button class="fbtn" data-pcat="coffee">Coffee (8)</button>
+    <button class="fbtn" data-pcat="photo">Photo Essays (5)</button>
+    <button class="fbtn" data-pcat="craft">Editing &amp; Gear (5)</button>
+    <button class="fbtn" data-pcat="trip">Trip &amp; Cost (5)</button>
+    <button class="fbtn" data-pcat="play">Interactive (3)</button>
+    <div class="view-switch" role="group" aria-label="View mode">
+      <button class="vbtn active" type="button" data-pview="index">Index</button>
+      <button class="vbtn" type="button" data-pview="grid">Grid</button>
     </div>
-  </article>
+  </div>
+</div>
+
+<div class="toc-list" id="postIndexWrap">
+  {"".join(toc_rows)}
+</div>
+
+<div class="toc-grid" id="postGridWrap" hidden>
+  {"".join(toc_grid_cards)}
+</div>
+
+<div class="zone-head">
+  <h2>Full Directories</h2>
+  <span class="zone-tag free">Reference</span>
+</div>
+<div class="pill-bar">
+  <a class="btn subtle" href="/tokyo">Tokyo 32 Cafés &rarr;</a>
+  <a class="btn subtle" href="/bangkok">Bangkok 27 Cafés &rarr;</a>
+  <a class="btn subtle" href="/japan-cost">Japan $2,300 Receipt &rarr;</a>
+  <a class="btn subtle" href="/gear">Camera &amp; Carry Kit &rarr;</a>
 </div>
 
 <div class="zone-head">
@@ -1363,8 +1585,76 @@ def render_home(cdn, links, latte_city):
 <div class="lc-row">
   {"".join(lc_items)}
 </div>
+
+<section class="quiet-shop" id="downloads">
+  <div style="display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px;">
+    <span class="mono" style="font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:0.08em;">Optional Downloads · Support This Site</span>
+    <span class="zone-tag shop">Shop</span>
+  </div>
+  <div class="quiet-row">
+    <div>
+      <strong>Asia Café Film LUTs</strong>
+      <span class="mono" style="font-size:12px;color:var(--muted);margin-left:10px;">18 .CUBE · 6 .XMP · Free sample ($0)</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span class="mono" style="font-weight:700;">$19</span>
+      <a class="btn subtle" href="/luts">{ICONS['bag']}Preview LUTs &rarr;</a>
+    </div>
+  </div>
+  <div class="quiet-row">
+    <div>
+      <strong>All-Asia Offline Map Pass</strong>
+      <span class="mono" style="font-size:12px;color:var(--muted);margin-left:10px;">Tokyo 32 + Bangkok 27 KML/PDF + Japan CSV + Saigon</span>
+    </div>
+    <div style="display:flex;align-items:center;gap:12px;">
+      <span class="mono" style="font-weight:700;">$29</span>
+      <a class="btn subtle" href="{pass_url}" target="_blank" rel="noopener">{ICONS['bag']}Buy Pass &#8599;</a>
+    </div>
+  </div>
+</section>
 """
-    return page_shell("Justin · Asia Coffee Guides, Trip Costs & Film LUTs", "Tokyo 32 cafés, Bangkok 27 cafés, Latte City overhead cups, film LUTs for Nikon N-Log and DJI D-Log M, and real Japan trip costs.", "home", body, links)
+    script = """<script>
+(function(){
+  var rows = Array.from(document.querySelectorAll('#postIndexWrap .post-f'));
+  var cards = Array.from(document.querySelectorAll('#postGridWrap .post-g'));
+  var btns = Array.from(document.querySelectorAll('[data-pcat]'));
+  var vbtns = Array.from(document.querySelectorAll('[data-pview]'));
+  var search = document.getElementById('postSearch');
+  var cnt = document.getElementById('postCount');
+  var idxWrap = document.getElementById('postIndexWrap');
+  var gridWrap = document.getElementById('postGridWrap');
+  var cat = 'all';
+
+  function apply(){
+    var q = (search.value || '').trim().toLowerCase();
+    var shown = 0;
+    rows.forEach(function(r, i){
+      var ok = (cat === 'all' || r.dataset.cat === cat) && (!q || r.dataset.search.indexOf(q) !== -1);
+      r.style.display = ok ? '' : 'none';
+      cards[i].style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    cnt.textContent = shown + ' POSTS';
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      cat = b.dataset.pcat;
+      btns.forEach(function(x){ x.classList.toggle('active', x === b); });
+      apply();
+    });
+  });
+  vbtns.forEach(function(v){
+    v.addEventListener('click', function(){
+      vbtns.forEach(function(x){ x.classList.toggle('active', x === v); });
+      var isGrid = v.dataset.pview === 'grid';
+      idxWrap.hidden = isGrid;
+      gridWrap.hidden = !isGrid;
+    });
+  });
+  search.addEventListener('input', apply);
+})();
+</script>"""
+    return page_shell("Justin · Field Notes, Coffee Guides & Photo Essays", "26 interactive guides, street photography essays, editing breakdowns, trip costs, and coffee tools from Tokyo and Bangkok.", "home", body, links, script_html=script)
 
 
 def render_luts(cdn, links):
@@ -2268,8 +2558,20 @@ def main():
     bangkok = json.loads((DATA / "bangkok_cafes.json").read_text(encoding="utf-8"))
     gear = json.loads((DATA / "gear.json").read_text(encoding="utf-8"))
     latte_city = json.loads((DATA / "latte_city.json").read_text(encoding="utf-8"))
+    series = json.loads((DATA / "series_manifest.json").read_text(encoding="utf-8"))
 
-    (DIST / "index.html").write_text(render_home(cdn, links, latte_city), encoding="utf-8")
+    post_ctx = {
+        "tokyo": tokyo,
+        "bangkok": bangkok,
+        "gear": gear,
+        "latte_city": latte_city,
+        "cdn": cdn,
+        "series": series,
+        "links": links,
+    }
+    posts = render_all_posts(DIST, page_shell, post_ctx)
+
+    (DIST / "index.html").write_text(render_home(cdn, links, latte_city, posts), encoding="utf-8")
     (DIST / "luts.html").write_text(render_luts(cdn, links), encoding="utf-8")
     (DIST / "tokyo.html").write_text(render_tokyo(tokyo, cdn, links, latte_city), encoding="utf-8")
     (DIST / "bangkok.html").write_text(render_bangkok(bangkok, links, latte_city), encoding="utf-8")
@@ -2277,7 +2579,7 @@ def main():
     (DIST / "gear.html").write_text(render_gear(gear, cdn, links), encoding="utf-8")
 
     build_nginx(links)
-    print("Built redesigned dist/ pages and nginx.conf")
+    print(f"Built dist/ ({len(posts)} interactive posts + 6 core pages) and nginx.conf")
 
 
 if __name__ == "__main__":

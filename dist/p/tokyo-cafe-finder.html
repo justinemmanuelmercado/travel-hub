@@ -1,0 +1,1461 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Which Tokyo Café Should You Visit? · Justin</title>
+<meta name="description" content="Pick your style, budget, and area for 3 instant matches.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #f5f2eb;
+  --surface: #ffffff;
+  --recess: #ede9df;
+  --ink: #141210;
+  --muted: #4a453e;
+  --line: #d8d2c6;
+  --accent: #8b4f2b;
+  --accent-ink: #faf8f4;
+  --cash: #963428;
+  --dark-bg: #0d0d0e;
+  --dark-surface: #161619;
+  --dark-line: #27272c;
+  --dark-ink: #f4f2ee;
+  --dark-muted: #b8b3aa;
+  --amber: #e2a45b;
+}
+* { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  padding: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+body.dark-page {
+  background: var(--dark-bg);
+  color: var(--dark-ink);
+}
+a { color: inherit; text-decoration: none; }
+a:hover { opacity: 0.78; }
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+header.site-head {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: rgba(245, 242, 235, 0.94);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--line);
+}
+body.dark-page header.site-head {
+  background: rgba(13, 13, 14, 0.94);
+  border-bottom-color: var(--dark-line);
+}
+.nav-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 56px;
+  gap: 16px;
+}
+.brand {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 24px;
+  line-height: 1;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  font-size: 14px;
+  color: var(--muted);
+}
+body.dark-page .nav-links { color: var(--dark-muted); }
+.nav-links a.active { color: var(--ink); font-weight: 600; }
+body.dark-page .nav-links a.active { color: var(--dark-ink); }
+.nav-short { display: none; }
+
+.kicker {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin: 0 0 8px;
+}
+body.dark-page .kicker { color: var(--amber); }
+
+h1 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(36px, 5.2vw, 58px);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  margin: 0 0 12px;
+}
+h2 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(28px, 3.6vw, 38px);
+  line-height: 1.12;
+  margin: 44px 0 16px;
+}
+h3 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  line-height: 1.35;
+}
+.lead { font-size: 16px; color: var(--muted); max-width: 640px; margin: 0 0 16px; }
+body.dark-page .lead { color: var(--dark-muted); }
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 11px 18px;
+  font-size: 14px;
+  font-weight: 600;
+  border-radius: 2px;
+  border: 1px solid var(--ink);
+  cursor: pointer;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  transition: opacity 0.12s ease;
+}
+.btn.ink { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.accent { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.amber { background: var(--amber); color: #0d0d0e; border-color: var(--amber); }
+.btn.dark-outline { border-color: #3a3a42; color: var(--dark-ink); }
+.btn.subtle { border-color: var(--line); background: var(--surface); }
+.text-link {
+  display: inline-block;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--muted);
+}
+body.dark-page .text-link { color: var(--dark-muted); }
+
+.btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  margin-right: 7px;
+}
+.home-lead {
+  padding: 36px 0 12px;
+}
+.home-lead h1 {
+  font-size: clamp(32px, 4.2vw, 46px);
+  line-height: 1.06;
+  margin: 0;
+}
+.zone-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 48px 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.zone-head.first { margin-top: 12px; }
+.zone-head h2 {
+  margin: 0;
+  font-size: 28px;
+}
+.zone-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+.zone-tag.free { background: var(--recess); color: var(--muted); }
+.zone-tag.shop { background: var(--ink); color: var(--bg); }
+.free-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.story-card {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+.story-card:hover { opacity: 1; }
+.story-media {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  overflow: hidden;
+  background: var(--recess);
+  border-radius: 2px;
+}
+.story-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+.story-card:hover .story-media img { transform: scale(1.03); }
+.story-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 11px;
+}
+.story-title {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 25px;
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0;
+}
+.story-card:hover .story-title {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.story-arrow {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+  color: var(--accent);
+  transition: transform 0.16s ease;
+}
+.story-card:hover .story-arrow { transform: translateX(3px); }
+.ico-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin-top: 4px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--muted);
+}
+.ico-meta svg { width: 13px; height: 13px; flex-shrink: 0; }
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(20, 18, 16, 0.06);
+}
+.product-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--recess);
+  border-bottom: 1px solid var(--line);
+  display: block;
+}
+.product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+.product-media:hover { opacity: 1; }
+.product-media:hover img { transform: scale(1.02); }
+.product-media.split img {
+  position: absolute;
+  inset: 0;
+}
+.product-media.split img.split-after { clip-path: inset(0 0 0 50%); }
+.product-media.split .split-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: rgba(250, 248, 244, 0.92);
+  z-index: 2;
+}
+.product-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+.product-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.product-top h3 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0;
+}
+.product-price {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.fmt-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fmt {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  padding: 3px 7px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+body.dark-page .fmt {
+  border-color: var(--dark-line);
+  background: var(--dark-bg);
+  color: var(--dark-muted);
+}
+.product-actions {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.stat-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  margin-top: 14px;
+}
+.stat-item { display: flex; flex-direction: column; }
+.stat-val {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.stat-lbl {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-top: 3px;
+}
+body.dark-page .stat-lbl { color: var(--dark-muted); }
+.lc-mini-cups {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lc-mini-thumbs { display: flex; align-items: center; }
+.lc-mini-thumbs img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--recess);
+  padding: 3px;
+  margin-left: -8px;
+  border: 2px solid var(--surface);
+  object-fit: contain;
+}
+.lc-mini-thumbs img:first-child { margin-left: 0; }
+.lc-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.lc-item {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+.lc-item:hover { opacity: 1; }
+.lc-tile {
+  aspect-ratio: 1;
+  padding: 13%;
+  background: var(--recess);
+  border-radius: 2px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.lc-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.45s ease;
+}
+.lc-item:hover .lc-tile img { transform: rotate(-12deg) scale(0.97); }
+.lc-tile.portal {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.lc-name {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.lc-item:hover .lc-name span:first-child {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lc-sub {
+  margin-top: 2px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--muted);
+}
+.toc-bar {
+  position: sticky;
+  top: 56px;
+  z-index: 20;
+  background: rgba(245, 242, 235, 0.96);
+  backdrop-filter: blur(8px);
+  border-top: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  margin: 18px 0 18px;
+}
+.toc-list { border-top: 1px solid var(--line); }
+.toc-row {
+  display: grid;
+  grid-template-columns: 32px 64px 1.35fr 1.25fr auto 20px;
+  gap: 14px;
+  align-items: center;
+  padding: 12px 10px;
+  border-bottom: 1px solid var(--line);
+  text-decoration: none;
+  color: inherit;
+  transition: background-color 0.14s ease;
+}
+.toc-row:hover { opacity: 1; background: var(--surface); }
+.toc-row:hover .toc-title { text-decoration: underline; text-underline-offset: 3px; }
+.toc-row:hover .toc-arr { transform: translateX(3px); }
+.toc-thumb {
+  width: 64px;
+  height: 46px;
+  object-fit: cover;
+  border-radius: 2px;
+  background: var(--recess);
+  display: block;
+}
+.toc-title { font-size: 15px; font-weight: 600; display: block; line-height: 1.25; }
+.toc-hook { font-size: 13.5px; color: var(--muted); }
+.toc-arr { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--accent); transition: transform 0.14s ease; }
+.toc-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px 20px;
+}
+.quiet-shop {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+}
+.quiet-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--line);
+}
+.post-crumb {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+  font-size: 13.5px;
+}
+.post-crumb-mid { display: flex; align-items: center; gap: 10px; }
+.post-wrap { padding: 28px 0 40px; }
+.post-head { max-width: 720px; margin-bottom: 24px; }
+.post-head h1 { margin: 6px 0 8px; font-size: clamp(30px, 4.4vw, 46px); }
+.post-pager {
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  gap: 12px;
+  align-items: center;
+  padding-top: 22px;
+  border-top: 1px solid var(--ink);
+  margin-top: 32px;
+}
+.pager-link { display: flex; flex-direction: column; gap: 3px; }
+.pager-link.right { text-align: right; }
+.pager-all {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+}
+.pill-bar { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+.loop-list { border-top: 1px solid var(--line); background: var(--surface); }
+.loop-row {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: 14px;
+  align-items: center;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+}
+.cmp-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+}
+.cmp-card {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 18px;
+}
+.vs-grid, .calc-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 18px;
+  align-items: start;
+}
+.chk-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+.chk-track { height: 6px; background: var(--recess); margin-bottom: 16px; }
+.chk-fill { height: 100%; background: var(--accent); transition: width 0.2s ease; }
+.check-list { border-top: 1px solid var(--line); background: var(--surface); }
+.chk-row {
+  display: grid;
+  grid-template-columns: 22px 1fr auto;
+  gap: 12px;
+  align-items: start;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  cursor: pointer;
+}
+.chk-row.done { opacity: 0.55; }
+.chk-row.done strong { text-decoration: line-through; }
+.chk-row small { display: block; color: var(--muted); font-size: 13.5px; margin-top: 2px; }
+.gal-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; }
+.gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+.gallery-grid.plate { grid-template-columns: 1fr; gap: 24px; max-width: 820px; }
+.gal-btn {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: var(--recess);
+  cursor: pointer;
+  overflow: hidden;
+  border-radius: 2px;
+  display: block;
+}
+.gal-btn img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; transition: transform 0.4s ease; }
+.gallery-grid.plate .gal-btn img { aspect-ratio: auto; max-height: 75svh; object-fit: contain; background: #141210; }
+.gal-btn:hover img { transform: scale(1.02); }
+.gal-num {
+  position: absolute;
+  bottom: 8px;
+  right: 8px;
+  padding: 2px 6px;
+  background: rgba(20, 18, 16, 0.78);
+  color: #faf8f4;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  z-index: 90;
+  background: rgba(13, 13, 14, 0.94);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+.lb-fig { margin: 0; max-width: 90vw; max-height: 86svh; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.lb-fig img { max-width: 100%; max-height: 78svh; object-fit: contain; display: block; }
+.lb-fig figcaption { color: #b8b3aa; font-size: 12.5px; text-align: center; }
+.lb-close, .lb-nav {
+  position: fixed;
+  background: rgba(255, 255, 255, 0.12);
+  color: #faf8f4;
+  border: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+}
+.lb-close { top: 18px; right: 18px; }
+.lb-prev { left: 16px; top: 50%; transform: translateY(-50%); }
+.lb-next { right: 16px; top: 50%; transform: translateY(-50%); }
+.scrubber-stage {
+  position: relative;
+  aspect-ratio: 3 / 2;
+  background: #0d0d0e;
+  overflow: hidden;
+  border: 1px solid var(--line);
+}
+.es-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.12s linear;
+}
+.es-img.active { opacity: 1; }
+.wb-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+}
+.game-box {
+  max-width: 560px;
+  margin: 0 auto;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  padding: 24px;
+  text-align: center;
+}
+.phrase-out {
+  margin-top: 16px;
+  padding: 18px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+}
+
+.split-header {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 28px;
+  padding: 36px 0 28px;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+.pack-box {
+  border: 1px solid var(--ink);
+  background: var(--surface);
+  padding: 20px;
+}
+.pack-upgrade {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.pack-upgrade a { font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+.filter-bar {
+  position: sticky;
+  top: 56px;
+  z-index: 20;
+  background: rgba(245, 242, 235, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  margin-bottom: 24px;
+}
+.filter-inner {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.search-in {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--ink);
+  min-width: 200px;
+  border-radius: 2px;
+}
+.fbtn {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 2px;
+  font-family: inherit;
+}
+.fbtn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.band-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 8px;
+  margin: 28px 0 0;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.band-head h2 { margin: 0; font-size: 28px; }
+.photo-band-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-left: 1px solid var(--line);
+}
+.photo-cell {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+}
+.photo-cell img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+.photo-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.st-code {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  margin-right: 6px;
+}
+.stamp {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.stamp.top { border-color: var(--accent); color: var(--accent); }
+.stamp.cash { border-color: var(--cash); color: var(--cash); }
+
+.index-list { border-top: 1px solid var(--line); background: var(--surface); }
+.index-row {
+  display: grid;
+  grid-template-columns: 36px 56px 1.25fr 1fr 1.45fr 116px;
+  gap: 14px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  align-items: center;
+}
+.index-num { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--muted); }
+.index-price { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 600; text-align: right; white-space: nowrap; }
+.row-cup-link { display: inline-flex; align-items: center; justify-content: center; }
+.row-cup {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: var(--recess);
+  padding: 4px;
+  flex-shrink: 0;
+  transition: transform 0.35s ease;
+}
+.index-row:hover .row-cup, .bkk-cell:hover .row-cup { transform: rotate(-14deg); }
+.row-cup-empty {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px dashed var(--line);
+  background: var(--bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.lc-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  margin-top: 20px;
+}
+.lc-banner-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.cup-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.cup-card {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  text-decoration: none;
+  color: inherit;
+}
+.cup-card:hover { opacity: 1; background: var(--bg); }
+.cup-card:hover .cup-title { text-decoration: underline; text-underline-offset: 3px; }
+.cup-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+.cup-ext {
+  color: var(--accent);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+  flex-shrink: 0;
+  transition: transform 0.16s ease;
+}
+.cup-card:hover .cup-ext { transform: translate(2px, -2px); }
+.cup-tile {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 13%;
+  background: var(--recess);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.cup-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.45s ease;
+}
+.cup-card:hover .cup-tile img { transform: rotate(-12deg) scale(0.97); }
+.cup-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+}
+.cup-badge.top { background: var(--ink); color: var(--bg); }
+.cup-film {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  padding: 2px 6px;
+  background: rgba(20, 18, 16, 0.82);
+  color: #faf8f4;
+}
+.cup-meta {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.cup-title { font-size: 15px; font-weight: 600; line-height: 1.3; margin: 0; }
+.cup-sub { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); }
+.cup-order { font-size: 13.5px; color: var(--muted); margin: 2px 0 0; }
+.cup-cta {
+  margin-top: auto;
+  padding-top: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  color: var(--accent);
+}
+.cup-portal {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 22px;
+  background: var(--ink);
+  color: var(--bg);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.cup-portal:hover { opacity: 0.96; }
+.portal-thumbs { display: flex; align-items: center; }
+.portal-thumbs img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--recess);
+  padding: 3px;
+  margin-left: -10px;
+  border: 2px solid var(--ink);
+  object-fit: contain;
+}
+.portal-thumbs img:first-child { margin-left: 0; }
+.view-switch {
+  display: inline-flex;
+  margin-left: auto;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.vbtn {
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: inherit;
+}
+.vbtn.active { background: var(--ink); color: var(--bg); }
+.card-actions {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.bkk-top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.bkk-top-meta { flex: 1; min-width: 0; }
+
+.bkk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.bkk-cell {
+  padding: 18px 20px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stays-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  margin-top: 16px;
+}
+.stay-cell {
+  padding: 20px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lut-hero {
+  padding: 36px 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--dark-line);
+}
+.lut-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 20px 0 14px;
+}
+.lut-tab {
+  border: 1px solid var(--dark-line);
+  background: var(--dark-surface);
+  color: var(--dark-muted);
+  padding: 8px 13px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.lut-tab.active {
+  background: var(--amber);
+  color: #0d0d0e;
+  border-color: var(--amber);
+  font-weight: 600;
+}
+.stage-wrap {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border: 1px solid var(--dark-line);
+  background: #000000;
+  touch-action: pan-y;
+  user-select: none;
+}
+.stage-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.08s linear;
+}
+.stage-layer.active { opacity: 1; }
+.stage-layer img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.stage-after {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(0 0 0 50%);
+}
+.stage-wrap.show-neutral .stage-after { clip-path: inset(0 0 0 100%) !important; }
+.stage-divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 2px;
+  background: #faf8f4;
+  z-index: 6;
+  pointer-events: none;
+}
+.stage-handle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(13, 13, 14, 0.86);
+  border: 2px solid #faf8f4;
+  color: #faf8f4;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+  cursor: ew-resize;
+  touch-action: none;
+  z-index: 8;
+}
+.stage-badge {
+  position: absolute;
+  bottom: 12px;
+  padding: 4px 10px;
+  background: rgba(13, 13, 14, 0.82);
+  color: #faf8f4;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  z-index: 7;
+  pointer-events: none;
+}
+.stage-badge.left { left: 12px; }
+.stage-badge.right { right: 12px; }
+.stage-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border: 1px solid var(--dark-line);
+  border-top: 0;
+  background: var(--dark-surface);
+}
+.dark-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-left: 1px solid var(--dark-line);
+  border-top: 1px solid var(--dark-line);
+  margin-top: 24px;
+}
+.dark-cell {
+  padding: 20px;
+  border-right: 1px solid var(--dark-line);
+  border-bottom: 1px solid var(--dark-line);
+  background: var(--dark-surface);
+}
+.pricing-2 {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  border-left: 1px solid var(--dark-line);
+  border-top: 1px solid var(--dark-line);
+  margin-top: 16px;
+}
+.pricing-cell {
+  padding: 24px;
+  border-right: 1px solid var(--dark-line);
+  border-bottom: 1px solid var(--dark-line);
+  background: var(--dark-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pricing-cell.featured { border-top: 2px solid var(--amber); background: #191817; }
+
+.cost-spread {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 28px;
+  margin-top: 28px;
+  align-items: start;
+}
+.receipt-paper {
+  background: #ffffff;
+  border: 1px dashed #b9b0a0;
+  padding: 24px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+}
+.rc-head {
+  text-align: center;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+.rc-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px dotted #dfd9cd;
+}
+.rc-row.struck { opacity: 0.45; text-decoration: line-through; }
+.rc-row.total {
+  border-top: 2px solid var(--ink);
+  border-bottom: 0;
+  margin-top: 10px;
+  padding-top: 12px;
+  font-weight: 700;
+  font-size: 16px;
+}
+.toggle-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px;
+  background: var(--bg);
+  border: 1px solid var(--line);
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 14px;
+  cursor: pointer;
+}
+.bar-list { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+.bar-row { font-size: 13px; }
+.bar-top { display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace; font-size: 12px; margin-bottom: 4px; }
+.bar-track { height: 7px; background: var(--recess); width: 100%; }
+.bar-fill { height: 100%; background: var(--ink); }
+.bar-fill.acc { background: var(--accent); }
+.note-card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 18px 20px;
+  margin-bottom: 14px;
+}
+
+.gear-hero {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  border: 1px solid var(--line);
+  margin-top: 24px;
+  background: var(--surface);
+}
+.gear-hero img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; display: block; }
+.gear-hero-in { padding: 28px; display: flex; flex-direction: column; justify-content: center; }
+.spec-group { margin-top: 28px; }
+.spec-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1.6fr auto;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-top: 0;
+  background: var(--surface);
+  align-items: center;
+}
+.spec-row:first-of-type { border-top: 1px solid var(--line); }
+
+.mobile-bar {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-top: 1px solid var(--ink);
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+body.dark-page .mobile-bar {
+  background: var(--dark-surface);
+  border-top-color: var(--dark-line);
+}
+.mobile-bar.visible { display: flex; }
+
+footer.site-foot {
+  margin-top: 64px;
+  border-top: 1px solid var(--line);
+  padding: 28px 0 56px;
+  font-size: 13.5px;
+  color: var(--muted);
+}
+body.dark-page footer.site-foot {
+  border-top-color: var(--dark-line);
+  color: var(--dark-muted);
+}
+.foot-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+@media (max-width: 900px) {
+  .split-header, .cost-spread, .gear-hero, .pricing-2, .shop-grid, .vs-grid, .calc-grid { grid-template-columns: 1fr; }
+  .stays-grid, .dark-grid-3, .photo-band-grid { grid-template-columns: 1fr; }
+  .free-grid, .toc-grid, .wb-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .cup-grid, .lc-row { grid-template-columns: repeat(2, 1fr); }
+  .bkk-grid { grid-template-columns: 1fr; }
+  .toc-row { grid-template-columns: 56px 1fr auto; gap: 10px; }
+  .toc-row .toc-num, .toc-row .toc-hook, .toc-row .toc-arr { display: none; }
+  .index-row { grid-template-columns: 48px 1fr 94px; gap: 10px; }
+  .index-row .col-hide, .index-row .index-num { display: none; }
+  .spec-row { grid-template-columns: 1fr; gap: 10px; }
+}
+@media (max-width: 640px) {
+  body { font-size: 15px; }
+  .wrap { padding: 0 16px; }
+  .home-lead { padding: 24px 0 8px; }
+  .free-grid, .toc-grid { grid-template-columns: repeat(2, 1fr); gap: 18px 14px; }
+  .lc-row { gap: 16px; }
+  header.site-head { position: static; }
+  .toc-bar { top: 0; }
+  .nav-row { flex-direction: column; align-items: stretch; padding: 12px 0; gap: 10px; }
+  .nav-links {
+    display: grid;
+    grid-template-columns: repeat(5, auto);
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .view-switch { margin-left: 0; }
+  .nav-full { display: none; }
+  .nav-short { display: inline; }
+  .filter-bar { top: 0; padding: 8px 0; }
+  .search-in { width: 100%; min-width: 0; }
+  .stage-wrap { aspect-ratio: 4 / 3; }
+  body.has-mobile-bar footer.site-foot { padding-bottom: 92px; }
+}
+</style>
+</head>
+<body>
+<header class="site-head">
+  <div class="wrap nav-row">
+    <a class="brand" href="/">Justin · Field Notes</a>
+    <nav class="nav-links"><a href="/" class="active"><span class="nav-full">Journal (26)</span><span class="nav-short">Journal</span></a><a href="/tokyo" class=""><span class="nav-full">Tokyo 32</span><span class="nav-short">Tokyo</span></a><a href="/bangkok" class=""><span class="nav-full">Bangkok 27</span><span class="nav-short">Bangkok</span></a><a href="https://cafe.ejmercado.com" class="" target="_blank" rel="noopener"><span class="nav-full">Latte City &#8599;</span><span class="nav-short">Cafés &#8599;</span></a><a href="/#downloads" class=""><span class="nav-full">Downloads</span><span class="nav-short">Shop</span></a></nav>
+  </div>
+</header>
+<main class="wrap">
+
+<div class="post-crumb">
+  <a href="/">&larr; All 26 Posts</a>
+  <div class="post-crumb-mid">
+    <span class="zone-tag free">Interactive</span>
+    <span class="mono" style="font-size:12px;color:var(--muted);">24 / 26</span>
+  </div>
+  <a href="/p/guess-the-price">Next &rarr;</a>
+</div>
+
+<article class="post-wrap">
+  <header class="post-head">
+    <span class="mono" style="font-size:11.5px;color:var(--accent);text-transform:uppercase;letter-spacing:0.08em;">3-Tap Finder</span>
+    <h1>Which Tokyo Café Should You Visit?</h1>
+    <p class="lead" style="margin:0;">Pick your style, budget, and area for 3 instant matches.</p>
+  </header>
+  
+<div class="note-card">
+  <div style="display:flex;flex-direction:column;gap:14px;">
+    <div>
+      <div class="mono" style="font-size:11.5px;color:var(--muted);margin-bottom:6px;">1 · WHAT MATTERS MOST?</div>
+      <div class="pill-bar" style="margin:0;">
+        <button class="fbtn active" data-fg="vibe" data-fv="top">Top Picks Only</button>
+        <button class="fbtn" data-fg="vibe" data-fv="any">Hidden Gems Too</button>
+      </div>
+    </div>
+    <div>
+      <div class="mono" style="font-size:11.5px;color:var(--muted);margin-bottom:6px;">2 · BUDGET PER STOP</div>
+      <div class="pill-bar" style="margin:0;">
+        <button class="fbtn active" data-fg="bud" data-fv="all">Any Price</button>
+        <button class="fbtn" data-fg="bud" data-fv="under1200">Under ¥1,200</button>
+        <button class="fbtn" data-fg="bud" data-fv="splurge">Splurge Worthy</button>
+      </div>
+    </div>
+    <div>
+      <div class="mono" style="font-size:11.5px;color:var(--muted);margin-bottom:6px;">3 · CARD OR CASH</div>
+      <div class="pill-bar" style="margin:0;">
+        <button class="fbtn active" data-fg="pay" data-fv="any">Either</button>
+        <button class="fbtn" data-fg="pay" data-fv="card">Card Only (No Cash)</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="cmp-grid" id="finderOut" style="margin-top:18px;"></div>
+
+</article>
+
+<nav class="post-pager" aria-label="Post navigation">
+  <a class="pager-link" href="/p/tokyo-vs-bangkok-solo">
+    <span class="mono" style="font-size:11px;color:var(--muted);">&larr; PREVIOUS</span>
+    <strong>Tokyo vs. Bangkok Trip</strong>
+  </a>
+  <a class="pager-all" href="/">All 26</a>
+  <a class="pager-link right" href="/p/guess-the-price">
+    <span class="mono" style="font-size:11px;color:var(--muted);">NEXT &rarr;</span>
+    <strong>Guess the Latte Price</strong>
+  </a>
+</nav>
+
+</main>
+<footer class="site-foot">
+  <div class="wrap foot-row">
+    <p style="margin:0;">Contains affiliate links · Check hours &amp; prices before visiting.</p>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
+      <a class="btn subtle" href="/go/tip-jar" target="_blank" rel="noopener">Buy me a pour-over</a>
+      <a href="https://cafe.ejmercado.com" target="_blank" rel="noopener">Latte City</a>
+      <a href="https://www.youtube.com/@justinemmanuelmercado" target="_blank" rel="noopener">YouTube</a>
+      <a href="https://www.tiktok.com/@brimblyr" target="_blank" rel="noopener">TikTok</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var cafes = [{"name": "Leaves Coffee Roasters", "loop": "East Tokyo & Kiyosumi", "station": "E11 Honjo / Kuramae", "price": 1800, "tier": "top", "cash": true, "order": "House latte & milk brew", "verdict": "My favorite latte of the entire Tokyo trip. Ex-boxer founder Yasuo Ishii roasts some of the cleanest beans in the city; multiple Tokyo baristas told me to go here.", "maps": "https://www.google.com/maps/search/?api=1&query=Leaves+Coffee+Roasters+Honjo+Tokyo", "url": "https://cafe.ejmercado.com/cafe/leaves-coffee-roasters/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-08-30-leaves-coffee-roasters-pic-1531-wb-6f1143ad33-480.webp"}, {"name": "Nadoya no Katte", "loop": "Yoyogi & Tomigaya", "station": "C01 Yoyogi-Uehara", "price": 5000, "tier": "top", "cash": false, "order": "Single-origin pour-over & milk drink", "verdict": "My second favorite latte in Tokyo. Set in a 60-year-old house and garden pouring Glitch-roasted beans, open Fridays to Sundays only.", "maps": "https://www.google.com/maps/search/?api=1&query=nadoya+no+kaTte+Nishihara+Tokyo", "url": "https://cafe.ejmercado.com/cafe/nadoya-no-katte/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-04-nadoya-no-katte-pic-1923-wb-85ac342f32-480.webp"}, {"name": "Glitch Coffee & Roasters", "loop": "Central & Ginza", "station": "Z07 Jimbocho", "price": 7500, "tier": "top", "cash": false, "order": "Milan nitro-washed latte & pour-over flight", "verdict": "My third favorite latte and worth the splurge. The Milan latte tasted genuinely like melon; expect a queue and guided bean selection.", "maps": "https://www.google.com/maps/search/?api=1&query=Glitch+Coffee+%26+Roasters+Jimbocho", "url": "https://cafe.ejmercado.com/cafe/glitch-coffee-jimbocho/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-01-glitch-coffee-jimbocho-pic-1642-wb-ed9674b00b-480.webp"}, {"name": "Philocoffea Omotesando", "loop": "Shibuya & Aoyama", "station": "G02 Omotesando", "price": 1150, "tier": "top", "cash": true, "order": "Light-roast oat latte", "verdict": "Tucked in a basement space in Omotesando. My first standout light-roast oat latte of the trip, almost tea-like with great balance.", "maps": "https://www.google.com/maps/search/?api=1&query=Philocoffea+Omotesando+Tokyo", "url": "https://cafe.ejmercado.com/cafe/philocoffea/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-03-philocoffea-pic-1824-wb-48a46c3c2d-480.webp"}, {"name": "Fuglen Tokyo", "loop": "Yoyogi & Tomigaya", "station": "C02 Tomigaya", "price": 860, "tier": "top", "cash": false, "order": "Oat latte with extra shot", "verdict": "The original 2012 Tokyo branch from Oslo. Vintage Norwegian furniture (most of it for sale) and a nutty, chocolatey oat latte that beat the Asakusa branch.", "maps": "https://www.google.com/maps/search/?api=1&query=Fuglen+Tokyo+Tomigaya", "url": "https://cafe.ejmercado.com/cafe/fuglen-tokyo/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-05-fuglen-tokyo-pic-1976-wb-f60d346483-480.webp"}, {"name": "Light Up Coffee", "loop": "West Tokyo (Koenji & Kichijoji)", "station": "JC11 Kichijoji", "price": 750, "tier": "top", "cash": false, "order": "Kenyan single-origin latte", "verdict": "Bright, approachable light roasts in a relaxed Kichijoji room. Great value and easy to love even if you are new to light-roast espresso.", "maps": "https://www.google.com/maps/search/?api=1&query=Light+Up+Coffee+Kichijoji", "url": "https://cafe.ejmercado.com/cafe/light-up-coffee/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-10-light-up-coffee-pic-2580-wb-e3184311cf-480.webp"}, {"name": "Coffee AMP the Roaster", "loop": "West Tokyo (Koenji & Kichijoji)", "station": "M03 Shin-Koenji", "price": 640, "tier": "top", "cash": false, "order": "House latte", "verdict": "Small neighborhood roastery you can smell from the street. Standing counter only, medium-leaning espresso with real body and zero bitterness.", "maps": "https://www.google.com/maps/search/?api=1&query=Coffee+AMP+the+Roaster+Koenji", "url": "https://cafe.ejmercado.com/cafe/coffee-amp-koenji/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-08-coffee-amp-the-roaster-pic-2400-wb-46729db578-480.webp"}, {"name": "Porta Coffee Stand", "loop": "West Tokyo (Koenji & Kichijoji)", "station": "JC07 Koenji", "price": 650, "tier": "top", "cash": false, "order": "Light-roast oat or rice-milk latte", "verdict": "Tiny warm wooden counter inside Koenji's covered shopping street with one of the friendliest baristas in Tokyo.", "maps": "https://www.google.com/maps/search/?api=1&query=Porta+Coffee+Stand+Koenji", "url": "https://cafe.ejmercado.com/cafe/porta-coffee-stand/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-08-porta-coffee-stand-pic-2411-wb-73bbc32aea-480.webp"}, {"name": "MAME Tokyo", "loop": "Shibuya & Aoyama", "station": "JB12 Sendagaya", "price": 900, "tier": "top", "cash": false, "order": "Floral house latte", "verdict": "Opened August 2026 by world-champion roasters. Quiet, clean space with floral espresso and the window motto: the best coffee is the coffee you like.", "maps": "https://www.google.com/maps/search/?api=1&query=MAME+Tokyo+Sendagaya", "url": "https://cafe.ejmercado.com/cafe/mame-tokyo-sendagaya/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-02-mame-tokyo-sendagaya-pic-1692-wb-282dfe5474-480.webp"}, {"name": "Little Nap Coffee Stand", "loop": "Yoyogi & Tomigaya", "station": "C02 Yoyogi", "price": 700, "tier": "top", "cash": false, "order": "Oat latte", "verdict": "Trackside neighborhood institution next to Yoyogi Park since 2011. Tight interior, vinyl records spinning, dogs and locals outside.", "maps": "https://www.google.com/maps/search/?api=1&query=Little+Nap+Coffee+Stand+Yoyogi", "url": "https://cafe.ejmercado.com/cafe/little-nap-coffee-stand/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-05-little-nap-coffee-stand-pic-2016-wb-843127e11c-480.webp"}, {"name": "Up to You Coffee", "loop": "East Tokyo & Kiyosumi", "station": "TX03 Kappabashi / Asakusa", "price": 700, "tier": "top", "cash": true, "order": "House latte", "verdict": "Tiny counter across from Kappa-dera with competition-level free-pour swan latte art and a super clean cup.", "maps": "https://www.google.com/maps/search/?api=1&query=Up+to+You+Coffee+Matsugaya+Tokyo", "url": "https://cafe.ejmercado.com/cafe/up-to-you-coffee/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-08-28-up-to-you-coffee-pic-1365-wb-5372bdf317-480.webp"}, {"name": "Geshary Coffee", "loop": "Central & Ginza", "station": "H07 Hibiya", "price": 1500, "tier": "top", "cash": false, "order": "Gesha latte & filter", "verdict": "Four-floor Gesha specialist right outside Hibiya station. Easily the comfiest chairs of any specialty caf\u00e9 I visited, ideal on a rainy day.", "maps": "https://www.google.com/maps/search/?api=1&query=Geshary+Coffee+Hibiya+Tokyo", "url": "https://cafe.ejmercado.com/cafe/geshary-ginza/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-06-geshary-coffee-pic-2197-wb-3a665ca00a-480.webp"}, {"name": "Koffee Mameya Kakeru", "loop": "East Tokyo & Kiyosumi", "station": "Z14 Kiyosumi-Shirakawa", "price": 10000, "tier": "top", "cash": true, "order": "Coffee omakase tasting course", "verdict": "Reservation-only 1h45m counter tasting with five coffee expressions plus small dishes. Special-occasion theater, worth doing once, not an everyday value stop.", "maps": "https://www.google.com/maps/search/?api=1&query=Koffee+Mameya+Kakeru+Tokyo", "url": "", "card": ""}, {"name": "Acid Coffee Tokyo", "loop": "Yoyogi & Tomigaya", "station": "C01 Yoyogi-Uehara", "price": 3000, "tier": "top", "cash": false, "order": "Rotating single-origin pour-over", "verdict": "Cashless only, 2 minutes from Nadoya so you can pair them in one visit. Pour-over specialist in wine glasses with ultra-high-end rotating lots.", "maps": "https://www.google.com/maps/search/?api=1&query=ACID+COFFEE+TOKYO+Uehara", "url": "", "card": ""}, {"name": "Akha Ama Coffee", "loop": "Central & Ginza", "station": "T05 Kagurazaka", "price": 850, "tier": "top", "cash": false, "order": "Hot latte & dirty latte", "verdict": "Producer-owned Thai Akha coffee roastery and the only true dirty latte I found across 32 Tokyo caf\u00e9s. Underrated gem.", "maps": "https://www.google.com/maps/search/?api=1&query=Akha+Ama+Coffee+Kagurazaka+Tokyo", "url": "https://cafe.ejmercado.com/cafe/akha-ama-coffee/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-08-31-akha-ama-coffee-pic-1570-wb-94ce48099b-480.webp"}, {"name": "Roar Coffee", "loop": "Central & Ginza", "station": "A12 Ginza / Hatchobori", "price": 860, "tier": "good", "cash": false, "order": "Rainbow or house latte & sandwich", "verdict": "Small, underrated Ginza-area roastery with about five tables and consistently solid lattes.", "maps": "https://www.google.com/maps/search/?api=1&query=Roar+Coffee+Hatchobori+Tokyo", "url": "https://cafe.ejmercado.com/cafe/roar-coffee/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-06-roar-coffee-pic-2155-wb-9d83f4e8e5-480.webp"}, {"name": "TWOMARU Coffee", "loop": "Central & Ginza", "station": "G09 Ginza", "price": 1800, "tier": "good", "cash": false, "order": "Gesha pour-over", "verdict": "No lattes, pour-over only. Pricing tracks the beans; clean execution and quietly underrated in Ginza.", "maps": "https://www.google.com/maps/search/?api=1&query=TWOMARU+Coffee+Ginza+Tokyo", "url": "", "card": ""}, {"name": "Connel Coffee", "loop": "Shibuya & Aoyama", "station": "G04 Akasaka / Aoyama", "price": 680, "tier": "good", "cash": false, "order": "Latte & cake", "verdict": "Big, quiet second-floor room designed by Nendo overlooking greenery. Laptop-friendly and rare calm space in central Tokyo.", "maps": "https://www.google.com/maps/search/?api=1&query=Connel+Coffee+Akasaka+Tokyo", "url": "https://cafe.ejmercado.com/cafe/connel-coffee/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-03-connel-coffee-pic-1792-wb-8bb0250058-480.webp"}, {"name": "Paddlers Coffee", "loop": "Yoyogi & Tomigaya", "station": "KO03 Nishihara / Hatagaya", "price": 1950, "tier": "good", "cash": true, "order": "Latte & house hotdog", "verdict": "Warm indoor-outdoor neighborhood house pouring Stumptown beans. Go for the vibe and the hotdog as much as the coffee.", "maps": "https://www.google.com/maps/search/?api=1&query=Paddlers+Coffee+Nishihara+Tokyo", "url": "https://cafe.ejmercado.com/cafe/paddlers-coffee-hatagaya/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-01-paddlers-coffee-pic-1664-wb-7799a82f62-480.webp"}, {"name": "Onibus Coffee", "loop": "Nakameguro & Shimokitazawa", "station": "TY03 Nakameguro", "price": 770, "tier": "good", "cash": false, "order": "House latte", "verdict": "Iconic tiny wooden roastery right beside the elevated Tokyu Toyoko train tracks. Great morning light and dependable coffee.", "maps": "https://www.google.com/maps/search/?api=1&query=Onibus+Coffee+Nakameguro+Tokyo", "url": "https://cafe.ejmercado.com/cafe/onibus-coffee/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-07-onibus-coffee-pic-2299-wb-0a2770d3b6-480.webp"}, {"name": "Allpress Espresso Tokyo", "loop": "East Tokyo & Kiyosumi", "station": "Z14 Kiyosumi-Shirakawa", "price": 600, "tier": "good", "cash": false, "order": "Flat white / latte", "verdict": "Classic warehouse roastery space in Tokyo's coffee district; check current status as roasting operations shifted to Nagano.", "maps": "https://www.google.com/maps/search/?api=1&query=Allpress+Espresso+Kiyosumi+Tokyo", "url": "https://cafe.ejmercado.com/cafe/allpress/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-08-29-allpress-espresso-pic-1382-wb-2e67256619-480.webp"}, {"name": "ARiSE Coffee Roasters", "loop": "East Tokyo & Kiyosumi", "station": "Z14 Kiyosumi-Shirakawa", "price": 600, "tier": "good", "cash": true, "order": "Hand-drip filter", "verdict": "Tiny, personality-filled neighborhood counter run by a beloved local roaster. Cash only, quick stop.", "maps": "https://www.google.com/maps/search/?api=1&query=ARiSE+Coffee+Roasters+Kiyosumi+Tokyo", "url": "", "card": ""}, {"name": "Fuglen Asakusa", "loop": "East Tokyo & Kiyosumi", "station": "TX03 Asakusa", "price": 770, "tier": "okay", "cash": false, "order": "Latte", "verdict": "Big two-floor space in Asakusa, great for resting, though the latte was darker and less memorable than Fuglen Tomigaya.", "maps": "https://www.google.com/maps/search/?api=1&query=Fuglen+Asakusa+Tokyo", "url": "https://cafe.ejmercado.com/cafe/fuglen-asakusa/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-08-30-fuglen-asakusa-pic-1457-wb-e3e0c444ce-480.webp"}, {"name": "Single O Kanda Awajicho", "loop": "Central & Ginza", "station": "M19 Kanda", "price": 750, "tier": "okay", "cash": false, "order": "Self-serve tap filter & brunch", "verdict": "Cool six-tap self-serve coffee wall from Sydney's Single O. Fun concept; coffee itself was solid rather than standout.", "maps": "https://www.google.com/maps/search/?api=1&query=Single+O+Kanda+Awajicho+Tokyo", "url": "https://cafe.ejmercado.com/cafe/single-o-kanda-awajicho/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-02-single-o-kanda-pic-1706-wb-3a403b3636-480.webp"}, {"name": "Apollon's Gold", "loop": "Shibuya & Aoyama", "station": "C06 Akasaka", "price": 700, "tier": "good", "cash": false, "order": "Light-roast espresso / milk drink", "verdict": "Focused ultra-light roastery with clean, delicate extractions.", "maps": "https://www.google.com/maps/search/?api=1&query=Apollon%27s+Gold+Akasaka+Tokyo", "url": "https://cafe.ejmercado.com/cafe/apollons-gold-akasaka/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-02-apollons-gold-pic-1730-wb-bae018f716-480.webp"}, {"name": "Vannelli Coffee", "loop": "Shibuya & Aoyama", "station": "G02 Aoyama", "price": 1200, "tier": "good", "cash": false, "order": "Specialty latte", "verdict": "Italian champion-led specialty bar in Aoyama with polished milk texture.", "maps": "https://www.google.com/maps/search/?api=1&query=Vannelli+Coffee+Aoyama+Tokyo", "url": "https://cafe.ejmercado.com/cafe/vannelli-japan/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-03-vannelli-japan-pic-1751-wb-020e495de4-480.webp"}, {"name": "The Roastery by Nozy Coffee", "loop": "Shibuya & Aoyama", "station": "C03 Harajuku / Cat Street", "price": 1600, "tier": "good", "cash": false, "order": "Single-origin latte & pastry", "verdict": "Lively open roastery bar right on Cat Street; solid single-origin espresso when exploring Harajuku.", "maps": "https://www.google.com/maps/search/?api=1&query=The+Roastery+by+Nozy+Coffee+Harajuku", "url": "https://cafe.ejmercado.com/cafe/the-roastery-by-nozy-coffee/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-03-the-roastery-by-nozy-pic-1871-wb-3305ed054d-480.webp"}, {"name": "Verve Coffee Roasters", "loop": "Shibuya & Aoyama", "station": "G01 Shibuya / Shinjuku", "price": 750, "tier": "okay", "cash": false, "order": "House latte", "verdict": "Reliable California-style specialty chain with spacious seating if you need an easy stop.", "maps": "https://www.google.com/maps/search/?api=1&query=Verve+Coffee+Roasters+Tokyo", "url": "https://cafe.ejmercado.com/cafe/verve-coffee-shibuya/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-05-verve-coffee-pic-2026-wb-d5cb3086fd-480.webp"}, {"name": "Duct Coffee Lab", "loop": "Nakameguro & Shimokitazawa", "station": "TY02 Daikanyama", "price": 650, "tier": "okay", "cash": false, "order": "Latte", "verdict": "Cool industrial corner near Daikanyama, though the espresso leaned too bitter for my taste.", "maps": "https://www.google.com/maps/search/?api=1&query=Duct+Coffee+Lab+Daikanyama+Tokyo", "url": "https://cafe.ejmercado.com/cafe/duct-coffee-lab/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-07-duct-coffee-lab-pic-2323-wb-6446b7fa42-480.webp"}, {"name": "Brooklyn Roasting Company", "loop": "Nakameguro & Shimokitazawa", "station": "OH07 Shimokitazawa", "price": 800, "tier": "okay", "cash": false, "order": "Latte", "verdict": "Convenient spacious seating inside Mikan Shimokita, easy pit stop while thrifting.", "maps": "https://www.google.com/maps/search/?api=1&query=Brooklyn+Roasting+Company+Shimokitazawa", "url": "https://cafe.ejmercado.com/cafe/brooklyn-roasting-company-shimokitazawa/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-07-brooklyn-roasting-company-pic-2337-wb-1c91a92568-480.webp"}, {"name": "About Life Coffee Brewers", "loop": "Shibuya & Aoyama", "station": "G01 Shibuya", "price": 710, "tier": "good", "cash": false, "order": "House latte", "verdict": "Classic Shibuya street-corner stand by the Onibus team; fast, reliable morning cup on the way up Dogenzaka.", "maps": "https://www.google.com/maps/search/?api=1&query=About+Life+Coffee+Brewers+Shibuya", "url": "https://cafe.ejmercado.com/cafe/about-life-shibuya/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-09-about-life-coffee-brewers-pic-2512-wb-49607a5337-480.webp"}, {"name": "Sedai Coffee", "loop": "Shibuya & Aoyama", "station": "G01 Shibuya", "price": 1000, "tier": "good", "cash": false, "order": "Specialty coffee", "verdict": "The bonus stop I squeezed in by extending my Shibuya stay one extra night. Calm, well-executed specialty bar.", "maps": "https://www.google.com/maps/search/?api=1&query=Sedai+Coffee+Shibuya+Tokyo", "url": "https://cafe.ejmercado.com/cafe/sedai-coffee-roasters/", "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-11-sedai-coffee-roasters-pic-2624-wb-e7bced80c9-480.webp"}];
+  var st = {vibe:'top', bud:'all', pay:'any'};
+  var out = document.getElementById('finderOut');
+  function run(){
+    var list = cafes.filter(function(c){
+      if (st.vibe === 'top' && c.tier !== 'top') return false;
+      if (st.bud === 'under1200' && c.price > 1200) return false;
+      if (st.bud === 'splurge' && c.price < 1800) return false;
+      if (st.pay === 'card' && c.cash) return false;
+      return true;
+    });
+    if (!list.length) list = cafes.slice(0, 3);
+    out.innerHTML = list.slice(0, 3).map(function(c){
+      var img = c.card ? '<img class="row-cup" src="' + c.card + '" alt="" width="56" height="56">' : '<span class="row-cup-empty">¥</span>';
+      var lcA = c.url ? '<a class="text-link" style="font-size:12.5px;color:var(--accent);" href="' + c.url + '" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>' : '';
+      return '<div class="note-card" style="margin:0;">' +
+        '<div style="display:flex;gap:12px;align-items:center;">' + img +
+        '<div><strong>' + c.name + '</strong><div class="mono" style="font-size:12px;color:var(--muted);">' + c.station + ' · ¥' + c.price.toLocaleString() + '</div></div></div>' +
+        '<p style="margin:10px 0 8px;font-size:14px;"><strong>Order:</strong> ' + c.order + '</p>' +
+        '<p style="margin:0 0 12px;font-size:13.5px;color:var(--muted);">' + c.verdict + '</p>' +
+        '<div style="display:flex;gap:14px;">' + lcA + '<a class="text-link" style="font-size:12.5px;" href="' + c.maps + '" target="_blank" rel="noopener">Maps &rarr;</a></div>' +
+        '</div>';
+    }).join('');
+  }
+  Array.from(document.querySelectorAll('[data-fg]')).forEach(function(b){
+    b.addEventListener('click', function(){
+      var g = b.dataset.fg;
+      st[g] = b.dataset.fv;
+      Array.from(document.querySelectorAll('[data-fg="' + g + '"]')).forEach(function(x){ x.classList.toggle('active', x === b); });
+      run();
+    });
+  });
+  run();
+})();
+</script>
+</body>
+</html>
