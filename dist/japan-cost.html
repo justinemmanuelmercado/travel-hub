@@ -152,19 +152,48 @@ body.dark-page .lead { color: var(--dark-muted); }
 }
 body.dark-page .text-link { color: var(--dark-muted); }
 
+.btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  margin-right: 7px;
+}
 .home-lead {
-  padding: 40px 0 28px;
-  max-width: 680px;
+  padding: 36px 0 12px;
 }
 .home-lead h1 {
-  font-size: clamp(32px, 4.4vw, 48px);
-  line-height: 1.08;
+  font-size: clamp(32px, 4.2vw, 46px);
+  line-height: 1.06;
   margin: 0;
 }
-.story-grid {
+.zone-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 48px 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.zone-head.first { margin-top: 12px; }
+.zone-head h2 {
+  margin: 0;
+  font-size: 28px;
+}
+.zone-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+.zone-tag.free { background: var(--recess); color: var(--muted); }
+.zone-tag.shop { background: var(--ink); color: var(--bg); }
+.free-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px 24px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
 }
 .story-card {
   display: block;
@@ -187,30 +216,16 @@ body.dark-page .text-link { color: var(--dark-muted); }
   transition: transform 0.5s ease;
 }
 .story-card:hover .story-media img { transform: scale(1.03); }
-.story-media.split img {
-  position: absolute;
-  inset: 0;
-}
-.story-media.split img.split-after { clip-path: inset(0 0 0 50%); }
-.story-media.split .split-line {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 1px;
-  background: rgba(250, 248, 244, 0.9);
-  z-index: 2;
-}
 .story-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 10px;
-  margin-top: 12px;
+  gap: 8px;
+  margin-top: 11px;
 }
 .story-title {
   font-family: "Instrument Serif", Georgia, serif;
-  font-size: 26px;
+  font-size: 25px;
   font-weight: 400;
   line-height: 1.1;
   margin: 0;
@@ -227,22 +242,153 @@ body.dark-page .text-link { color: var(--dark-muted); }
   transition: transform 0.16s ease;
 }
 .story-card:hover .story-arrow { transform: translateX(3px); }
-.story-meta {
+.ico-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   margin-top: 4px;
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   color: var(--muted);
 }
-.lc-section { margin-top: 64px; }
-.lc-head {
+.ico-meta svg { width: 13px; height: 13px; flex-shrink: 0; }
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(20, 18, 16, 0.06);
+}
+.product-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--recess);
+  border-bottom: 1px solid var(--line);
+  display: block;
+}
+.product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+.product-media:hover { opacity: 1; }
+.product-media:hover img { transform: scale(1.02); }
+.product-media.split img {
+  position: absolute;
+  inset: 0;
+}
+.product-media.split img.split-after { clip-path: inset(0 0 0 50%); }
+.product-media.split .split-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: rgba(250, 248, 244, 0.92);
+  z-index: 2;
+}
+.product-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+.product-top {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 12px;
-  margin-bottom: 18px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
 }
+.product-top h3 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0;
+}
+.product-price {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.fmt-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fmt {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  padding: 3px 7px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+body.dark-page .fmt {
+  border-color: var(--dark-line);
+  background: var(--dark-bg);
+  color: var(--dark-muted);
+}
+.product-actions {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.stat-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  margin-top: 14px;
+}
+.stat-item { display: flex; flex-direction: column; }
+.stat-val {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.stat-lbl {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-top: 3px;
+}
+body.dark-page .stat-lbl { color: var(--dark-muted); }
+.lc-mini-cups {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lc-mini-thumbs { display: flex; align-items: center; }
+.lc-mini-thumbs img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--recess);
+  padding: 3px;
+  margin-left: -8px;
+  border: 2px solid var(--surface);
+  object-fit: contain;
+}
+.lc-mini-thumbs img:first-child { margin-left: 0; }
 .lc-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -931,9 +1077,9 @@ body.dark-page footer.site-foot {
 }
 
 @media (max-width: 900px) {
-  .split-header, .cost-spread, .gear-hero, .pricing-2 { grid-template-columns: 1fr; }
+  .split-header, .cost-spread, .gear-hero, .pricing-2, .shop-grid { grid-template-columns: 1fr; }
   .stays-grid, .dark-grid-3, .photo-band-grid { grid-template-columns: 1fr; }
-  .story-grid { grid-template-columns: repeat(2, 1fr); gap: 32px 18px; }
+  .free-grid { grid-template-columns: repeat(2, 1fr); gap: 28px 18px; }
   .cup-grid, .lc-row { grid-template-columns: repeat(2, 1fr); }
   .bkk-grid { grid-template-columns: 1fr; }
   .index-row { grid-template-columns: 48px 1fr 94px; gap: 10px; }
@@ -943,8 +1089,8 @@ body.dark-page footer.site-foot {
 @media (max-width: 640px) {
   body { font-size: 15px; }
   .wrap { padding: 0 16px; }
-  .home-lead { padding: 28px 0 20px; }
-  .story-grid { grid-template-columns: 1fr; gap: 28px; }
+  .home-lead { padding: 24px 0 8px; }
+  .free-grid { grid-template-columns: repeat(2, 1fr); gap: 20px 14px; }
   .lc-row { gap: 16px; }
   header.site-head { position: static; }
   .nav-row { flex-direction: column; align-items: stretch; padding: 12px 0; gap: 10px; }
@@ -976,15 +1122,26 @@ body.dark-page footer.site-foot {
 
 <section class="split-header">
   <div>
-    <p class="kicker">Real 15-Day Trip Receipt · Aug 28 to Sep 12, 2026</p>
-    <h1>How much 2 weeks in Japan cost me.</h1>
-    <p class="lead" style="margin-bottom:0;">One person, 15 nights in Tokyo capsule hotels, 32 cafés, trains, eSIM, flights, and visa: about <strong>$2,300 all-in</strong> (~$153/day, or ~$130/day on the ground excluding flights and visa).</p>
+    <span class="zone-tag free">Free Trip Receipt</span>
+    <h1 style="margin-top:10px;">Japan · 15 Nights</h1>
+    <div class="stat-strip">
+      <div class="stat-item"><span class="stat-val">$2,300</span><span class="stat-lbl">Total Core</span></div>
+      <div class="stat-item"><span class="stat-val">15</span><span class="stat-lbl">Nights</span></div>
+      <div class="stat-item"><span class="stat-val">~$153</span><span class="stat-lbl">Per Day</span></div>
+    </div>
   </div>
   <div class="pack-box">
-    <p class="kicker" style="margin-bottom:4px;">Budget CSV + City Maps</p>
-    <h3>All-Asia Café Atlas Pass</h3>
-    <p style="margin:0 0 14px;font-size:14px;color:#4a453e;">Includes this exact 15-day Japan receipt as a clean spreadsheet template, plus Tokyo 32, Bangkok 27, and Saigon 2027.</p>
-    <a class="btn ink" style="width:100%;" href="https://polar.sh" target="_blank" rel="noopener">Get All-Asia Pass · $29</a>
+    <div class="product-top">
+      <h3 style="font-family:'Instrument Serif',serif;font-size:24px;font-weight:400;">All-Asia Pass</h3>
+      <span class="product-price" style="font-size:18px;">$29</span>
+    </div>
+    <div class="fmt-row" style="margin:10px 0 14px;">
+      <span class="fmt">Budget CSV</span>
+      <span class="fmt">Tokyo KML</span>
+      <span class="fmt">Bangkok KML</span>
+      <span class="fmt">+Saigon</span>
+    </div>
+    <a class="btn ink" style="width:100%;" href="https://polar.sh" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Buy All-Asia Pass · $29</a>
   </div>
 </section>
 
@@ -1029,44 +1186,38 @@ body.dark-page footer.site-foot {
 
   <div>
     <div class="note-card">
-      <p class="kicker">Margin Note 01</p>
-      <h3>Why I would pick capsules again</h3>
-      <p style="margin:0;font-size:14px;color:#4a453e;">At ~$60/night average, capsules freed up budget for 32 specialty cafés. Next time I would spend more of those nights at The Millennials in Shibuya.</p>
+      <p class="kicker">01 · Capsules (~$60/night)</p>
+      <p style="margin:0;font-size:14px;color:#4a453e;">Left budget for 32 cafés. Would book more nights at The Millennials.</p>
     </div>
     <div class="note-card">
-      <p class="kicker">Margin Note 02</p>
-      <h3>Biggest regret: ¥3,579 ($24) Uber</h3>
-      <p style="margin:0;font-size:14px;color:#4a453e;">Taking an Uber from Ichigaya to Shibuya took 23 minutes and cost ¥3,579 ($24). The train with a rolling suitcase would have been faster and $2.</p>
+      <p class="kicker">02 · Biggest Regret ($24 Uber)</p>
+      <p style="margin:0;font-size:14px;color:#4a453e;">Ichigaya to Shibuya took 23 min; the train was faster and $2.</p>
     </div>
     <div class="note-card">
-      <p class="kicker">Margin Note 03</p>
-      <h3>Glitch ($48) vs. Kakeru ($64) vs. Leaves ($11)</h3>
-      <p style="margin:0;font-size:14px;color:#4a453e;">My Glitch morning cost $1 more than my First Cabin bed. Worth it for the melon Milan latte, while Leaves ($11 for two drinks) was the best value cup of the entire trip.</p>
+      <p class="kicker">03 · Coffee Range ($11 to $64)</p>
+      <p style="margin:0;font-size:14px;color:#4a453e;">Leaves ($11) was best value; Glitch ($48) was worth the splurge.</p>
     </div>
 
-    <p class="mono" style="font-size:12px;color:#4a453e;margin:22px 0 8px;">EXACT STAYS &amp; TOOLS (AFFILIATE LINKS)</p>
-    <div class="note-card">
-      <h3>The Millennials Shibuya (~$75/night)</h3>
-      <p style="margin:0 0 10px;font-size:14px;color:#4a453e;">Best location and social lounge of the three stays.</p>
-      <a class="btn subtle" href="/go/millennials-shibuya" target="_blank" rel="noopener">Check on Agoda &rarr;</a>
+    <p class="mono" style="font-size:12px;color:#4a453e;margin:22px 0 8px;">STAYS &amp; TOOLS</p>
+    <div class="note-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div><h3 style="margin:0;">The Millennials Shibuya</h3><span class="mono" style="font-size:12px;color:#4a453e;">~$75/night · Best lounge</span></div>
+      <a class="btn subtle" href="/go/millennials-shibuya" target="_blank" rel="noopener">Agoda &#8599;</a>
+    </div>
+    <div class="note-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div><h3 style="margin:0;">First Cabin Ichigaya</h3><span class="mono" style="font-size:12px;color:#4a453e;">~$47/night · Indoor onsen</span></div>
+      <a class="btn subtle" href="/go/first-cabin-ichigaya" target="_blank" rel="noopener">Agoda &#8599;</a>
+    </div>
+    <div class="note-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div><h3 style="margin:0;">Resol Poshtel Asakusa</h3><span class="mono" style="font-size:12px;color:#4a453e;">~$41/night · Budget pod</span></div>
+      <a class="btn subtle" href="/go/resol-asakusa" target="_blank" rel="noopener">Agoda &#8599;</a>
     </div>
     <div class="note-card">
-      <h3>First Cabin Ichigaya (~$47/night)</h3>
-      <p style="margin:0 0 10px;font-size:14px;color:#4a453e;">Business-class cabin with standing room and a nightly onsen bath.</p>
-      <a class="btn subtle" href="/go/first-cabin-ichigaya" target="_blank" rel="noopener">Check on Agoda &rarr;</a>
-    </div>
-    <div class="note-card">
-      <h3>Resol Poshtel Asakusa (~$41/night)</h3>
-      <p style="margin:0 0 10px;font-size:14px;color:#4a453e;">Clean budget pod if you prefer quiet mornings in Asakusa.</p>
-      <a class="btn subtle" href="/go/resol-asakusa" target="_blank" rel="noopener">Check on Agoda &rarr;</a>
-    </div>
-    <div class="note-card">
-      <h3>eSIM, FX Card &amp; Travel Cover</h3>
+      <h3>eSIM, FX &amp; Cover</h3>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-        <a class="btn subtle" href="/go/esim-saily" target="_blank" rel="noopener">View on Saily &rarr;</a>
-        <a class="btn subtle" href="/go/klook-esim" target="_blank" rel="noopener">View on Klook &rarr;</a>
-        <a class="btn subtle" href="/go/wise-card" target="_blank" rel="noopener">Open Wise &rarr;</a>
-        <a class="btn subtle" href="/go/safetywing" target="_blank" rel="noopener">View SafetyWing &rarr;</a>
+        <a class="btn subtle" href="/go/esim-saily" target="_blank" rel="noopener">Saily &#8599;</a>
+        <a class="btn subtle" href="/go/klook-esim" target="_blank" rel="noopener">Klook &#8599;</a>
+        <a class="btn subtle" href="/go/wise-card" target="_blank" rel="noopener">Wise &#8599;</a>
+        <a class="btn subtle" href="/go/safetywing" target="_blank" rel="noopener">SafetyWing &#8599;</a>
       </div>
     </div>
   </div>
@@ -1075,10 +1226,7 @@ body.dark-page footer.site-foot {
 </main>
 <footer class="site-foot">
   <div class="wrap foot-row">
-    <div style="max-width:560px;">
-      <p style="margin:0 0 6px;">Some links on this site are affiliate links. If you book or buy through them, I may earn a small commission at no extra cost to you.</p>
-      <p style="margin:0;">Prices and opening hours change. Always double-check before visiting.</p>
-    </div>
+    <p style="margin:0;">Contains affiliate links · Check hours &amp; prices before visiting.</p>
     <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
       <a class="btn subtle" href="/go/tip-jar" target="_blank" rel="noopener">Buy me a pour-over</a>
       <a href="https://cafe.ejmercado.com" target="_blank" rel="noopener">Latte City</a>

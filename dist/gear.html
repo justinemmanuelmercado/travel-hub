@@ -152,19 +152,48 @@ body.dark-page .lead { color: var(--dark-muted); }
 }
 body.dark-page .text-link { color: var(--dark-muted); }
 
+.btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  margin-right: 7px;
+}
 .home-lead {
-  padding: 40px 0 28px;
-  max-width: 680px;
+  padding: 36px 0 12px;
 }
 .home-lead h1 {
-  font-size: clamp(32px, 4.4vw, 48px);
-  line-height: 1.08;
+  font-size: clamp(32px, 4.2vw, 46px);
+  line-height: 1.06;
   margin: 0;
 }
-.story-grid {
+.zone-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 48px 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.zone-head.first { margin-top: 12px; }
+.zone-head h2 {
+  margin: 0;
+  font-size: 28px;
+}
+.zone-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+.zone-tag.free { background: var(--recess); color: var(--muted); }
+.zone-tag.shop { background: var(--ink); color: var(--bg); }
+.free-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px 24px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
 }
 .story-card {
   display: block;
@@ -187,30 +216,16 @@ body.dark-page .text-link { color: var(--dark-muted); }
   transition: transform 0.5s ease;
 }
 .story-card:hover .story-media img { transform: scale(1.03); }
-.story-media.split img {
-  position: absolute;
-  inset: 0;
-}
-.story-media.split img.split-after { clip-path: inset(0 0 0 50%); }
-.story-media.split .split-line {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 1px;
-  background: rgba(250, 248, 244, 0.9);
-  z-index: 2;
-}
 .story-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 10px;
-  margin-top: 12px;
+  gap: 8px;
+  margin-top: 11px;
 }
 .story-title {
   font-family: "Instrument Serif", Georgia, serif;
-  font-size: 26px;
+  font-size: 25px;
   font-weight: 400;
   line-height: 1.1;
   margin: 0;
@@ -227,22 +242,153 @@ body.dark-page .text-link { color: var(--dark-muted); }
   transition: transform 0.16s ease;
 }
 .story-card:hover .story-arrow { transform: translateX(3px); }
-.story-meta {
+.ico-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   margin-top: 4px;
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   color: var(--muted);
 }
-.lc-section { margin-top: 64px; }
-.lc-head {
+.ico-meta svg { width: 13px; height: 13px; flex-shrink: 0; }
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(20, 18, 16, 0.06);
+}
+.product-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--recess);
+  border-bottom: 1px solid var(--line);
+  display: block;
+}
+.product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+.product-media:hover { opacity: 1; }
+.product-media:hover img { transform: scale(1.02); }
+.product-media.split img {
+  position: absolute;
+  inset: 0;
+}
+.product-media.split img.split-after { clip-path: inset(0 0 0 50%); }
+.product-media.split .split-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: rgba(250, 248, 244, 0.92);
+  z-index: 2;
+}
+.product-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+.product-top {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 12px;
-  margin-bottom: 18px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
 }
+.product-top h3 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0;
+}
+.product-price {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.fmt-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fmt {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  padding: 3px 7px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+body.dark-page .fmt {
+  border-color: var(--dark-line);
+  background: var(--dark-bg);
+  color: var(--dark-muted);
+}
+.product-actions {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.stat-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  margin-top: 14px;
+}
+.stat-item { display: flex; flex-direction: column; }
+.stat-val {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.stat-lbl {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-top: 3px;
+}
+body.dark-page .stat-lbl { color: var(--dark-muted); }
+.lc-mini-cups {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lc-mini-thumbs { display: flex; align-items: center; }
+.lc-mini-thumbs img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--recess);
+  padding: 3px;
+  margin-left: -8px;
+  border: 2px solid var(--surface);
+  object-fit: contain;
+}
+.lc-mini-thumbs img:first-child { margin-left: 0; }
 .lc-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -931,9 +1077,9 @@ body.dark-page footer.site-foot {
 }
 
 @media (max-width: 900px) {
-  .split-header, .cost-spread, .gear-hero, .pricing-2 { grid-template-columns: 1fr; }
+  .split-header, .cost-spread, .gear-hero, .pricing-2, .shop-grid { grid-template-columns: 1fr; }
   .stays-grid, .dark-grid-3, .photo-band-grid { grid-template-columns: 1fr; }
-  .story-grid { grid-template-columns: repeat(2, 1fr); gap: 32px 18px; }
+  .free-grid { grid-template-columns: repeat(2, 1fr); gap: 28px 18px; }
   .cup-grid, .lc-row { grid-template-columns: repeat(2, 1fr); }
   .bkk-grid { grid-template-columns: 1fr; }
   .index-row { grid-template-columns: 48px 1fr 94px; gap: 10px; }
@@ -943,8 +1089,8 @@ body.dark-page footer.site-foot {
 @media (max-width: 640px) {
   body { font-size: 15px; }
   .wrap { padding: 0 16px; }
-  .home-lead { padding: 28px 0 20px; }
-  .story-grid { grid-template-columns: 1fr; gap: 28px; }
+  .home-lead { padding: 24px 0 8px; }
+  .free-grid { grid-template-columns: repeat(2, 1fr); gap: 20px 14px; }
   .lc-row { gap: 16px; }
   header.site-head { position: static; }
   .nav-row { flex-direction: column; align-items: stretch; padding: 12px 0; gap: 10px; }
@@ -976,23 +1122,27 @@ body.dark-page footer.site-foot {
 
 <section class="gear-hero">
   <div class="gear-hero-in">
-    <p class="kicker">Gear &amp; Packing List</p>
-    <h1>Camera, audio, and carry kit.</h1>
-    <p class="lead" style="margin-bottom:0;">The exact cameras, audio, carry, and connectivity gear I actually travel and film with across Tokyo, Bangkok, and Saigon.</p>
+    <span class="zone-tag free" style="align-self:flex-start;">Free Kit List</span>
+    <h1 style="margin-top:10px;">Camera &amp; Carry Kit</h1>
+    <div class="stat-strip">
+      <div class="stat-item"><span class="stat-val">2</span><span class="stat-lbl">Cameras</span></div>
+      <div class="stat-item"><span class="stat-val">1</span><span class="stat-lbl">Backpack</span></div>
+      <div class="stat-item"><span class="stat-val">15</span><span class="stat-lbl">Days</span></div>
+    </div>
   </div>
-  <img src="/media/hero/gear-kit.jpg" alt="Tokyo commuter street scene">
+  <img src="/media/hero/gear-kit.jpg" alt="Minimal travel camera and carry kit">
 </section>
 
-<div style="background:#0d0d0e;color:#f4f2ee;padding:22px 24px;margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid #27272c;">
-  <div>
-    <div class="mono" style="font-size:12px;color:#e2a45b;text-transform:uppercase;letter-spacing:0.08em;">Color Grading · $19 Launch</div>
-    <strong style="font-family:'Instrument Serif',serif;font-size:28px;font-weight:400;">Asia Café Film LUT &amp; Preset Pack</strong>
-    <p style="margin:4px 0 0;font-size:14px;color:#b8b3aa;">18 clean .cube LUTs calibrated for the Nikon Z50 II and DJI Osmo Pocket 4 Pro listed below.</p>
+<div style="background:#0d0d0e;color:#f4f2ee;padding:18px 22px;margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid #27272c;border-radius:3px;">
+  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+    <strong style="font-family:'Instrument Serif',serif;font-size:26px;font-weight:400;">Asia Café Film LUTs</strong>
+    <span class="mono" style="font-size:15px;font-weight:700;color:#e2a45b;">$19</span>
+    <span class="fmt" style="border-color:#27272c;background:#161619;color:#b8b3aa;">18 .CUBE</span>
+    <span class="fmt" style="border-color:#27272c;background:#161619;color:#b8b3aa;">6 .XMP</span>
   </div>
-  <a class="btn amber" href="/luts">Compare All 6 Looks &rarr;</a>
+  <a class="btn amber" href="/luts"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Shop LUTs &rarr;</a>
 </div>
 
-<p class="mono" style="font-size:12px;color:#4a453e;margin:24px 0 0;">AFFILIATE DISCLOSURE: LINKS BELOW GO TO PARTNER STORES AND HELP FUND FUTURE TRIPS AT NO EXTRA COST TO YOU.</p>
 <div class="spec-group"><div class="band-head"><h2>Cameras</h2></div>
   <div class="spec-row">
     <div>
@@ -1070,10 +1220,7 @@ body.dark-page footer.site-foot {
 </main>
 <footer class="site-foot">
   <div class="wrap foot-row">
-    <div style="max-width:560px;">
-      <p style="margin:0 0 6px;">Some links on this site are affiliate links. If you book or buy through them, I may earn a small commission at no extra cost to you.</p>
-      <p style="margin:0;">Prices and opening hours change. Always double-check before visiting.</p>
-    </div>
+    <p style="margin:0;">Contains affiliate links · Check hours &amp; prices before visiting.</p>
     <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
       <a class="btn subtle" href="/go/tip-jar" target="_blank" rel="noopener">Buy me a pour-over</a>
       <a href="https://cafe.ejmercado.com" target="_blank" rel="noopener">Latte City</a>

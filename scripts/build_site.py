@@ -8,6 +8,14 @@ DATA = ROOT / "data"
 CONFIG = ROOT / "config"
 DIST = ROOT / "dist"
 
+ICONS = {
+    "pin": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6-5.2-6-10a6 6 0 1 1 12 0c0 4.8-6 10-6 10z"/><circle cx="12" cy="11" r="2.2"/></svg>',
+    "receipt": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 3h14v18l-2.5-1.5L14 21l-2-1.5L10 21l-2.5-1.5L5 21V3z"/><path d="M9 8h6M9 12h6M9 16h4"/></svg>',
+    "camera": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-2h6l2 2h3v11H4V8z"/><circle cx="12" cy="13.5" r="3.2"/></svg>',
+    "bag": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+    "download": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11m0 0l-4-4m4 4l4-4M5 19h14"/></svg>',
+}
+
 LUT_ITEMS = [
     ("01_Kissaten_Warm", "01 Kissaten Warm", "Warm coffeehouse tungsten, rich wood and crema tones, gentle highlight roll-off.", "lut_nlog"),
     ("02_Shibuya_Night", "02 Shibuya Night", "Cool indigo shadows, controlled city neon, natural skin tones under street light.", "lut_nlog"),
@@ -162,19 +170,48 @@ body.dark-page .lead { color: var(--dark-muted); }
 }
 body.dark-page .text-link { color: var(--dark-muted); }
 
+.btn svg {
+  width: 15px;
+  height: 15px;
+  flex-shrink: 0;
+  margin-right: 7px;
+}
 .home-lead {
-  padding: 40px 0 28px;
-  max-width: 680px;
+  padding: 36px 0 12px;
 }
 .home-lead h1 {
-  font-size: clamp(32px, 4.4vw, 48px);
-  line-height: 1.08;
+  font-size: clamp(32px, 4.2vw, 46px);
+  line-height: 1.06;
   margin: 0;
 }
-.story-grid {
+.zone-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin: 48px 0 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.zone-head.first { margin-top: 12px; }
+.zone-head h2 {
+  margin: 0;
+  font-size: 28px;
+}
+.zone-tag {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 2px;
+}
+.zone-tag.free { background: var(--recess); color: var(--muted); }
+.zone-tag.shop { background: var(--ink); color: var(--bg); }
+.free-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px 24px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
 }
 .story-card {
   display: block;
@@ -197,30 +234,16 @@ body.dark-page .text-link { color: var(--dark-muted); }
   transition: transform 0.5s ease;
 }
 .story-card:hover .story-media img { transform: scale(1.03); }
-.story-media.split img {
-  position: absolute;
-  inset: 0;
-}
-.story-media.split img.split-after { clip-path: inset(0 0 0 50%); }
-.story-media.split .split-line {
-  position: absolute;
-  top: 0;
-  bottom: 0;
-  left: 50%;
-  width: 1px;
-  background: rgba(250, 248, 244, 0.9);
-  z-index: 2;
-}
 .story-head {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 10px;
-  margin-top: 12px;
+  gap: 8px;
+  margin-top: 11px;
 }
 .story-title {
   font-family: "Instrument Serif", Georgia, serif;
-  font-size: 26px;
+  font-size: 25px;
   font-weight: 400;
   line-height: 1.1;
   margin: 0;
@@ -237,22 +260,153 @@ body.dark-page .text-link { color: var(--dark-muted); }
   transition: transform 0.16s ease;
 }
 .story-card:hover .story-arrow { transform: translateX(3px); }
-.story-meta {
+.ico-meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   margin-top: 4px;
   font-family: "JetBrains Mono", monospace;
   font-size: 12px;
   color: var(--muted);
 }
-.lc-section { margin-top: 64px; }
-.lc-head {
+.ico-meta svg { width: 13px; height: 13px; flex-shrink: 0; }
+.shop-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+.product-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--ink);
+  border-radius: 3px;
+  overflow: hidden;
+  box-shadow: 0 2px 10px rgba(20, 18, 16, 0.06);
+}
+.product-media {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  background: var(--recess);
+  border-bottom: 1px solid var(--line);
+  display: block;
+}
+.product-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.45s ease;
+}
+.product-media:hover { opacity: 1; }
+.product-media:hover img { transform: scale(1.02); }
+.product-media.split img {
+  position: absolute;
+  inset: 0;
+}
+.product-media.split img.split-after { clip-path: inset(0 0 0 50%); }
+.product-media.split .split-line {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 1px;
+  background: rgba(250, 248, 244, 0.92);
+  z-index: 2;
+}
+.product-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  flex: 1;
+}
+.product-top {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
   gap: 12px;
-  margin-bottom: 18px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--line);
 }
+.product-top h3 {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0;
+}
+.product-price {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--ink);
+  white-space: nowrap;
+}
+.fmt-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.fmt {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  padding: 3px 7px;
+  border: 1px solid var(--line);
+  background: var(--bg);
+  color: var(--muted);
+  letter-spacing: 0.04em;
+}
+body.dark-page .fmt {
+  border-color: var(--dark-line);
+  background: var(--dark-bg);
+  color: var(--dark-muted);
+}
+.product-actions {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.stat-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px 28px;
+  margin-top: 14px;
+}
+.stat-item { display: flex; flex-direction: column; }
+.stat-val {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 20px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+.stat-lbl {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin-top: 3px;
+}
+body.dark-page .stat-lbl { color: var(--dark-muted); }
+.lc-mini-cups {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.lc-mini-thumbs { display: flex; align-items: center; }
+.lc-mini-thumbs img {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--recess);
+  padding: 3px;
+  margin-left: -8px;
+  border: 2px solid var(--surface);
+  object-fit: contain;
+}
+.lc-mini-thumbs img:first-child { margin-left: 0; }
 .lc-row {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -941,9 +1095,9 @@ body.dark-page footer.site-foot {
 }
 
 @media (max-width: 900px) {
-  .split-header, .cost-spread, .gear-hero, .pricing-2 { grid-template-columns: 1fr; }
+  .split-header, .cost-spread, .gear-hero, .pricing-2, .shop-grid { grid-template-columns: 1fr; }
   .stays-grid, .dark-grid-3, .photo-band-grid { grid-template-columns: 1fr; }
-  .story-grid { grid-template-columns: repeat(2, 1fr); gap: 32px 18px; }
+  .free-grid { grid-template-columns: repeat(2, 1fr); gap: 28px 18px; }
   .cup-grid, .lc-row { grid-template-columns: repeat(2, 1fr); }
   .bkk-grid { grid-template-columns: 1fr; }
   .index-row { grid-template-columns: 48px 1fr 94px; gap: 10px; }
@@ -953,8 +1107,8 @@ body.dark-page footer.site-foot {
 @media (max-width: 640px) {
   body { font-size: 15px; }
   .wrap { padding: 0 16px; }
-  .home-lead { padding: 28px 0 20px; }
-  .story-grid { grid-template-columns: 1fr; gap: 28px; }
+  .home-lead { padding: 24px 0 8px; }
+  .free-grid { grid-template-columns: repeat(2, 1fr); gap: 20px 14px; }
   .lc-row { gap: 16px; }
   header.site-head { position: static; }
   .nav-row { flex-direction: column; align-items: stretch; padding: 12px 0; gap: 10px; }
@@ -1027,10 +1181,7 @@ def page_shell(title, desc, active, body_html, links, script_html="", dark=False
 </main>
 <footer class="site-foot">
   <div class="wrap foot-row">
-    <div style="max-width:560px;">
-      <p style="margin:0 0 6px;">Some links on this site are affiliate links. If you book or buy through them, I may earn a small commission at no extra cost to you.</p>
-      <p style="margin:0;">Prices and opening hours change. Always double-check before visiting.</p>
-    </div>
+    <p style="margin:0;">Contains affiliate links · Check hours &amp; prices before visiting.</p>
     <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
       <a class="{tip_cls}" href="/go/tip-jar" target="_blank" rel="noopener">Buy me a pour-over</a>
       <a href="{lc_url}" target="_blank" rel="noopener">Latte City</a>
@@ -1118,60 +1269,100 @@ def render_home(cdn, links, latte_city):
 
     body = f"""
 <section class="home-lead">
-  <h1>Coffee guides, trip costs, gear &amp; film LUTs.</h1>
+  <h1>Field Notes</h1>
 </section>
 
-<div class="story-grid">
+<div class="zone-head first">
+  <h2>Guides</h2>
+  <span class="zone-tag free">Free</span>
+</div>
+<div class="free-grid">
   <a class="story-card" href="/tokyo">
     <div class="story-media"><img src="{escape(tokyo_img)}" alt="Tokyo street at night"></div>
-    <div class="story-head"><h2 class="story-title">Tokyo</h2><span class="story-arrow">&rarr;</span></div>
-    <div class="story-meta">Guide · 32 cafés</div>
+    <div class="story-head"><h3 class="story-title">Tokyo</h3><span class="story-arrow">&rarr;</span></div>
+    <div class="ico-meta">{ICONS['pin']}<span>32 cafés</span></div>
   </a>
 
   <a class="story-card" href="/bangkok">
     <div class="story-media"><img src="{escape(bkk_img)}" alt="Rainy street in Bangkok"></div>
-    <div class="story-head"><h2 class="story-title">Bangkok</h2><span class="story-arrow">&rarr;</span></div>
-    <div class="story-meta">Guide · 27 cafés</div>
+    <div class="story-head"><h3 class="story-title">Bangkok</h3><span class="story-arrow">&rarr;</span></div>
+    <div class="ico-meta">{ICONS['pin']}<span>27 cafés</span></div>
   </a>
 
   <a class="story-card" href="/japan-cost">
     <div class="story-media"><img src="{escape(cost_img)}" alt="Tokyo subway station escalator"></div>
-    <div class="story-head"><h2 class="story-title">Japan Cost</h2><span class="story-arrow">&rarr;</span></div>
-    <div class="story-meta">Notes · $2,300 · 15 nights</div>
+    <div class="story-head"><h3 class="story-title">Japan Cost</h3><span class="story-arrow">&rarr;</span></div>
+    <div class="ico-meta">{ICONS['receipt']}<span>$2,300 · 15n</span></div>
   </a>
 
   <a class="story-card" href="/gear">
     <div class="story-media"><img src="{escape(gear_img)}" alt="Minimal travel camera and carry kit" loading="lazy"></div>
-    <div class="story-head"><h2 class="story-title">Camera &amp; Gear</h2><span class="story-arrow">&rarr;</span></div>
-    <div class="story-meta">Kit · Z50 II &amp; Pocket 4P</div>
-  </a>
-
-  <a class="story-card" href="/luts">
-    <div class="story-media split">
-      <img src="{escape(lut_before)}" alt="Neutral camera conversion" loading="lazy">
-      <img class="split-after" src="{escape(lut_after)}" alt="Kissaten Warm graded look" loading="lazy">
-      <div class="split-line"></div>
-    </div>
-    <div class="story-head"><h2 class="story-title">Film LUTs</h2><span class="story-arrow">&rarr;</span></div>
-    <div class="story-meta">Download · 18 LUTs · $19</div>
-  </a>
-
-  <a class="story-card" href="{pass_url}" target="_blank" rel="noopener">
-    <div class="story-media"><img src="{escape(map_img)}" alt="Dark Tokyo café map with pin" loading="lazy"></div>
-    <div class="story-head"><h2 class="story-title">Offline Maps</h2><span class="story-arrow">&#8599;</span></div>
-    <div class="story-meta">Download · Tokyo + Bangkok · $29</div>
+    <div class="story-head"><h3 class="story-title">Gear</h3><span class="story-arrow">&rarr;</span></div>
+    <div class="ico-meta">{ICONS['camera']}<span>6 items</span></div>
   </a>
 </div>
 
-<section class="lc-section">
-  <div class="lc-head">
-    <h2 style="margin:0;font-size:28px;">Latte City</h2>
-    <a class="text-link" href="{lc_site}" target="_blank" rel="noopener">All 51 cafés &amp; map &#8599;</a>
-  </div>
-  <div class="lc-row">
-    {"".join(lc_items)}
-  </div>
-</section>
+<div class="zone-head">
+  <h2>Shop</h2>
+  <span class="zone-tag shop">Digital Downloads</span>
+</div>
+<div class="shop-grid">
+  <article class="product-card">
+    <a class="product-media split" href="/luts">
+      <img src="{escape(lut_before)}" alt="Neutral camera conversion" loading="lazy">
+      <img class="split-after" src="{escape(lut_after)}" alt="Kissaten Warm graded look" loading="lazy">
+      <div class="split-line"></div>
+    </a>
+    <div class="product-body">
+      <div class="product-top">
+        <h3>Asia Café Film LUTs</h3>
+        <span class="product-price">$19</span>
+      </div>
+      <div class="fmt-row">
+        <span class="fmt">18 .CUBE</span>
+        <span class="fmt">6 .XMP</span>
+        <span class="fmt">N-Log</span>
+        <span class="fmt">D-Log M</span>
+        <span class="fmt">Rec.709</span>
+      </div>
+      <div class="product-actions">
+        <a class="btn ink" href="/luts">{ICONS['bag']}Preview &amp; Buy · $19</a>
+        <a class="text-link" href="/luts#sample">Free sample ($0)</a>
+      </div>
+    </div>
+  </article>
+
+  <article class="product-card">
+    <a class="product-media" href="{pass_url}" target="_blank" rel="noopener">
+      <img src="{escape(map_img)}" alt="Dark Tokyo café map with pin" loading="lazy">
+    </a>
+    <div class="product-body">
+      <div class="product-top">
+        <h3>All-Asia Offline Map Pass</h3>
+        <span class="product-price">$29</span>
+      </div>
+      <div class="fmt-row">
+        <span class="fmt">Tokyo 32 KML</span>
+        <span class="fmt">Bangkok 27 KML</span>
+        <span class="fmt">PDF</span>
+        <span class="fmt">Japan CSV</span>
+        <span class="fmt">+Saigon</span>
+      </div>
+      <div class="product-actions">
+        <a class="btn ink" href="{pass_url}" target="_blank" rel="noopener">{ICONS['bag']}Buy Pass · $29 &#8599;</a>
+        <a class="text-link" href="/tokyo">$12 single city</a>
+      </div>
+    </div>
+  </article>
+</div>
+
+<div class="zone-head">
+  <h2>Latte City</h2>
+  <a class="text-link" href="{lc_site}" target="_blank" rel="noopener">All 51 cafés &amp; map &#8599;</a>
+</div>
+<div class="lc-row">
+  {"".join(lc_items)}
+</div>
 """
     return page_shell("Justin · Asia Coffee Guides, Trip Costs & Film LUTs", "Tokyo 32 cafés, Bangkok 27 cafés, Latte City overhead cups, film LUTs for Nikon N-Log and DJI D-Log M, and real Japan trip costs.", "home", body, links)
 
@@ -1196,14 +1387,18 @@ def render_luts(cdn, links):
     sample_url = escape(links["products"]["luts-sample"])
     body = f"""
 <section class="lut-hero" data-cta-sentinel>
-  <div style="max-width:640px;">
-    <p class="kicker">18 Video LUTs + 6 Lightroom Presets</p>
-    <h1>Asia Café Film Pack</h1>
-    <p class="lead" style="margin-bottom:0;">Six original color grades built from scratch for Nikon N-Log, DJI D-Log M, and Rec.709, paired with matching Lightroom Desktop and Mobile .xmp presets.</p>
+  <div>
+    <p class="kicker">Shop · Digital Download</p>
+    <h1>Asia Café Film LUTs</h1>
+    <div class="stat-strip">
+      <div class="stat-item"><span class="stat-val">18</span><span class="stat-lbl">.CUBE LUTs</span></div>
+      <div class="stat-item"><span class="stat-val">6</span><span class="stat-lbl">.XMP Presets</span></div>
+      <div class="stat-item"><span class="stat-val">3</span><span class="stat-lbl">Log Profiles</span></div>
+    </div>
   </div>
   <div style="display:flex;flex-direction:column;align-items:flex-start;gap:10px;">
-    <a class="btn amber" href="{pack_url}" target="_blank" rel="noopener">Get Full Pack · $19 Launch</a>
-    <a class="text-link" id="sample" href="{sample_url}" target="_blank" rel="noopener">Try 1 Free Sample LUT ($0) &rarr;</a>
+    <a class="btn amber" href="{pack_url}" target="_blank" rel="noopener">{ICONS['bag']}Buy Full Pack · $19</a>
+    <a class="text-link" id="sample" href="{sample_url}" target="_blank" rel="noopener">Download Free Sample ($0) &rarr;</a>
   </div>
 </section>
 
@@ -1227,34 +1422,47 @@ def render_luts(cdn, links):
 <div class="dark-grid-3">
   <div class="dark-cell">
     <p class="kicker">Nikon N-Log</p>
-    <h3>Z50 II, Z6III, Z8, Zf, Z9</h3>
-    <p style="margin:0;font-size:14px;color:#b8b3aa;">6 dedicated 33x33x33 .cube LUTs calibrated for 10-bit N-Log to Rec.709 delivery.</p>
+    <h3>6 × .CUBE</h3>
+    <div class="fmt-row" style="margin-top:10px;"><span class="fmt">Z50 II</span><span class="fmt">Z6III</span><span class="fmt">Z8</span><span class="fmt">Zf</span><span class="fmt">Z9</span></div>
   </div>
   <div class="dark-cell">
     <p class="kicker">DJI D-Log M</p>
-    <h3>Pocket 3, Pocket 4 Pro, Action</h3>
-    <p style="margin:0;font-size:14px;color:#b8b3aa;">6 dedicated D-Log M .cube LUTs built to match handheld pocket footage to your main camera.</p>
+    <h3>6 × .CUBE</h3>
+    <div class="fmt-row" style="margin-top:10px;"><span class="fmt">Pocket 3</span><span class="fmt">Pocket 4P</span><span class="fmt">Action</span></div>
   </div>
   <div class="dark-cell">
     <p class="kicker">Rec.709 + Stills</p>
-    <h3>FCP, Resolve, Premiere, Lightroom</h3>
-    <p style="margin:0;font-size:14px;color:#b8b3aa;">6 standard Rec.709 .cube LUTs plus 6 Lightroom .xmp presets for Desktop and Mobile.</p>
+    <h3>6 × .CUBE + 6 × .XMP</h3>
+    <div class="fmt-row" style="margin-top:10px;"><span class="fmt">Resolve</span><span class="fmt">FCP</span><span class="fmt">Premiere</span><span class="fmt">Lightroom</span></div>
   </div>
 </div>
 
-<h2>Choose Your Pack</h2>
+<h2>Shop</h2>
 <div class="pricing-2">
   <div class="pricing-cell featured">
-    <div class="tile-meta" style="color:#e2a45b;"><span>Full Pack</span><span>$19 Launch · Regular $29</span></div>
-    <h3 style="font-size:20px;">Asia Café Film Complete Bundle</h3>
-    <p style="margin:0;font-size:14px;color:#b8b3aa;">All 18 .cube video LUTs across Nikon N-Log, DJI D-Log M, and Rec.709, all 6 Lightroom .xmp presets, 2-page PDF install and exposure guide, and commercial creator license.</p>
-    <div style="margin-top:8px;"><a class="btn amber" href="{pack_url}" target="_blank" rel="noopener">Get Full Pack ($19) &rarr;</a></div>
+    <div class="product-top">
+      <h3 style="font-family:'Instrument Serif',serif;font-size:28px;font-weight:400;">Full Pack</h3>
+      <span class="mono" style="font-size:22px;font-weight:700;color:#e2a45b;">$19</span>
+    </div>
+    <div class="fmt-row">
+      <span class="fmt">18 .CUBE LUTs</span>
+      <span class="fmt">6 Lightroom .XMP</span>
+      <span class="fmt">Exposure PDF</span>
+      <span class="fmt">Commercial License</span>
+    </div>
+    <div style="margin-top:8px;"><a class="btn amber" href="{pack_url}" target="_blank" rel="noopener">{ICONS['bag']}Buy Full Pack · $19</a></div>
   </div>
   <div class="pricing-cell">
-    <div class="tile-meta" style="color:#b8b3aa;"><span>Starter Sample</span><span>$0 Free</span></div>
-    <h3 style="font-size:20px;">01 Kissaten Warm Sample</h3>
-    <p style="margin:0;font-size:14px;color:#b8b3aa;">Test the color science on your own clips first. Includes Kissaten Warm in N-Log, D-Log M, Rec.709, and Lightroom .xmp.</p>
-    <div style="margin-top:8px;"><a class="btn dark-outline" href="{sample_url}" target="_blank" rel="noopener">Download Free Sample &rarr;</a></div>
+    <div class="product-top">
+      <h3 style="font-family:'Instrument Serif',serif;font-size:28px;font-weight:400;">01 Kissaten Warm</h3>
+      <span class="mono" style="font-size:22px;font-weight:700;color:#b8b3aa;">$0</span>
+    </div>
+    <div class="fmt-row">
+      <span class="fmt">3 .CUBE LUTs</span>
+      <span class="fmt">1 Lightroom .XMP</span>
+      <span class="fmt">Free Sample</span>
+    </div>
+    <div style="margin-top:8px;"><a class="btn dark-outline" href="{sample_url}" target="_blank" rel="noopener">{ICONS['download']}Download Sample</a></div>
   </div>
 </div>
 """
@@ -1427,32 +1635,47 @@ def render_tokyo(cafes, cdn, links, latte_city):
 
     pack_url = escape(links["products"]["tokyo-pack"])
     pass_url = escape(links["products"]["all-asia-pass"])
+    tokyo_mini = "".join(
+        f'<img src="{escape(lc_map[n]["thumb"])}" alt="" width="36" height="36" loading="lazy">'
+        for n in ["Leaves Coffee Roasters", "Glitch Coffee & Roasters", "Nadoya no Katte"]
+        if n in lc_map
+    )
     body = f"""
 <section class="split-header" data-cta-sentinel>
   <div>
-    <p class="kicker">Tokyo Specialty Coffee Atlas · 32 Stops</p>
-    <h1>All 32 Tokyo cafés I visited.</h1>
-    <p class="lead" style="margin-bottom:0;">Fifteen days across East Tokyo, Yoyogi, Jimbocho, Koenji, and Shibuya. Station codes, exact orders, cash-only flags, and honest verdicts.</p>
+    <span class="zone-tag free">Free Guide</span>
+    <h1 style="margin-top:10px;">Tokyo · 32 Cafés</h1>
+    <div class="stat-strip">
+      <div class="stat-item"><span class="stat-val">32</span><span class="stat-lbl">Stops</span></div>
+      <div class="stat-item"><span class="stat-val">15</span><span class="stat-lbl">Days</span></div>
+      <div class="stat-item"><span class="stat-val">28</span><span class="stat-lbl">Cup Photos</span></div>
+    </div>
   </div>
   <div class="pack-box">
-    <p class="kicker" style="margin-bottom:4px;">Offline Field Pack</p>
-    <h3>Tokyo 32 Cafés Map + Pocket PDF</h3>
-    <p style="margin:0 0 14px;font-size:14px;color:#4a453e;">Importable KML map for Google My Maps and Organic Maps, plus a printable loop-by-loop PDF.</p>
-    <a class="btn ink" style="width:100%;" href="{pack_url}" target="_blank" rel="noopener">Get Tokyo Map + PDF · $12</a>
+    <div class="product-top">
+      <h3 style="font-family:'Instrument Serif',serif;font-size:24px;font-weight:400;">Tokyo Offline Map</h3>
+      <span class="product-price" style="font-size:18px;">$12</span>
+    </div>
+    <div class="fmt-row" style="margin:10px 0 14px;">
+      <span class="fmt">KML Map</span>
+      <span class="fmt">Loop PDF</span>
+      <span class="fmt">Offline</span>
+    </div>
+    <a class="btn ink" style="width:100%;" href="{pack_url}" target="_blank" rel="noopener">{ICONS['bag']}Buy Tokyo Pack · $12</a>
     <div class="pack-upgrade" id="pass">
-      <strong>All-Asia Pass ($29):</strong> Tokyo 32 + Bangkok 27 + Japan $2,300 Budget CSV today, plus Saigon 25 Cafés free in Jan 2027. <a href="{pass_url}" target="_blank" rel="noopener">Upgrade to Pass &rarr;</a>
+      <strong>All-Asia Pass ($29):</strong> Tokyo + Bangkok + Budget CSV + Saigon. <a href="{pass_url}" target="_blank" rel="noopener">Buy Pass &#8599;</a>
     </div>
   </div>
 </section>
 
 <div class="lc-banner">
-  <div>
-    <span class="kicker" style="margin-bottom:2px;display:block;">Companion Archive · Latte City</span>
-    <span style="font-size:14px;color:#4a453e;">28 of these 32 Tokyo stops have overhead RAW latte cutouts, 2 to 5 second silent café films, and map pins.</span>
+  <div class="lc-mini-cups">
+    <div class="lc-mini-thumbs">{tokyo_mini}</div>
+    <span class="mono" style="font-size:12.5px;color:#4a453e;"><strong>Latte City</strong> · 28 Tokyo cups &amp; films</span>
   </div>
   <div class="lc-banner-links">
-    <a class="btn subtle" href="{lc_site}/tokyo/" target="_blank" rel="noopener">28 Tokyo Cups on Latte City &#8599;</a>
-    <a class="btn subtle" href="{lc_site}/map/?city=Tokyo" target="_blank" rel="noopener">Interactive Tokyo Map &#8599;</a>
+    <a class="btn subtle" href="{lc_site}/tokyo/" target="_blank" rel="noopener">28 Cups &#8599;</a>
+    <a class="btn subtle" href="{lc_site}/map/?city=Tokyo" target="_blank" rel="noopener">Pin Map &#8599;</a>
   </div>
 </div>
 
@@ -1497,22 +1720,21 @@ def render_tokyo(cafes, cdn, links, latte_city):
   </div>
 </div>
 
-<h2>Where I Stayed &amp; Tokyo Essentials</h2>
-<p class="mono" style="font-size:12px;color:#4a453e;margin:-8px 0 0;">AFFILIATE LINKS BELOW SUPPORT THIS SITE AT NO EXTRA COST TO YOU</p>
+<h2>Where I Stayed</h2>
 <div class="stays-grid">
   <div class="stay-cell">
-    <div><p class="kicker">Shibuya · ~$75/night</p><h3>The Millennials Shibuya</h3><p style="margin:0;font-size:14px;color:#4a453e;">SmartPod with the best social lounge and late-night walkability of the three capsules.</p></div>
-    <a class="btn subtle" href="/go/millennials-shibuya" target="_blank" rel="noopener">Check on Agoda &rarr;</a>
+    <div><p class="kicker">Shibuya · ~$75/night</p><h3>The Millennials Shibuya</h3><p style="margin:0;font-size:13.5px;color:#4a453e;">Best lounge &amp; walkability.</p></div>
+    <a class="btn subtle" href="/go/millennials-shibuya" target="_blank" rel="noopener">Agoda &#8599;</a>
   </div>
   <div class="stay-cell">
-    <div><p class="kicker">Ichigaya · ~$47/night</p><h3>First Cabin Ichigaya</h3><p style="margin:0;font-size:14px;color:#4a453e;">Business-class standing cabin with an indoor public onsen I used every single night.</p></div>
-    <a class="btn subtle" href="/go/first-cabin-ichigaya" target="_blank" rel="noopener">Check on Agoda &rarr;</a>
+    <div><p class="kicker">Ichigaya · ~$47/night</p><h3>First Cabin Ichigaya</h3><p style="margin:0;font-size:13.5px;color:#4a453e;">Standing cabin + indoor onsen.</p></div>
+    <a class="btn subtle" href="/go/first-cabin-ichigaya" target="_blank" rel="noopener">Agoda &#8599;</a>
   </div>
   <div class="stay-cell">
-    <div><p class="kicker">Arrival Data &amp; Trains</p><h3>Japan eSIM &amp; Transfers</h3><p style="margin:0;font-size:14px;color:#4a453e;">Land at Narita connected in two minutes for Google Maps and Mobile Suica.</p></div>
+    <div><p class="kicker">Data &amp; Transit</p><h3>Japan eSIM &amp; Transfers</h3><p style="margin:0;font-size:13.5px;color:#4a453e;">Instant Narita arrival data.</p></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <a class="btn subtle" href="/go/esim-saily" target="_blank" rel="noopener">View on Saily &rarr;</a>
-      <a class="btn subtle" href="/go/klook-japan" target="_blank" rel="noopener">View on Klook &rarr;</a>
+      <a class="btn subtle" href="/go/esim-saily" target="_blank" rel="noopener">Saily &#8599;</a>
+      <a class="btn subtle" href="/go/klook-japan" target="_blank" rel="noopener">Klook &#8599;</a>
     </div>
   </div>
 </div>
@@ -1660,32 +1882,47 @@ def render_bangkok(cafes, links, latte_city):
 
     pack_url = escape(links["products"]["bangkok-pack"])
     pass_url = escape(links["products"]["all-asia-pass"])
+    bkk_mini = "".join(
+        f'<img src="{escape(lc_map[n]["thumb"])}" alt="" width="36" height="36" loading="lazy">'
+        for n in ["WWAPORTAL", "The First Espresso Roaster", "Hacking Coffee Flagship"]
+        if n in lc_map
+    )
     body = f"""
 <section class="split-header" data-cta-sentinel>
   <div>
-    <p class="kicker">Bangkok Specialty Coffee Atlas · 27 Stops</p>
-    <h1>All 27 Bangkok cafés I visited.</h1>
-    <p class="lead" style="margin-bottom:0;">Fourteen days across Sukhumvit, Thong Lo, Chinatown, Ari, and Lat Phrao. Every dirty latte, roast note, and laptop-friendly room indexed by area.</p>
+    <span class="zone-tag free">Free Guide</span>
+    <h1 style="margin-top:10px;">Bangkok · 27 Cafés</h1>
+    <div class="stat-strip">
+      <div class="stat-item"><span class="stat-val">27</span><span class="stat-lbl">Stops</span></div>
+      <div class="stat-item"><span class="stat-val">14</span><span class="stat-lbl">Days</span></div>
+      <div class="stat-item"><span class="stat-val">23</span><span class="stat-lbl">Cup Photos</span></div>
+    </div>
   </div>
   <div class="pack-box">
-    <p class="kicker" style="margin-bottom:4px;">Offline Field Pack</p>
-    <h3>Bangkok 27 Cafés Map + Pocket PDF</h3>
-    <p style="margin:0 0 14px;font-size:14px;color:#4a453e;">Importable KML map for Google My Maps and Organic Maps, plus a clean district-by-district PDF.</p>
-    <a class="btn ink" style="width:100%;" href="{pack_url}" target="_blank" rel="noopener">Get Bangkok Map + PDF · $12</a>
+    <div class="product-top">
+      <h3 style="font-family:'Instrument Serif',serif;font-size:24px;font-weight:400;">Bangkok Offline Map</h3>
+      <span class="product-price" style="font-size:18px;">$12</span>
+    </div>
+    <div class="fmt-row" style="margin:10px 0 14px;">
+      <span class="fmt">KML Map</span>
+      <span class="fmt">District PDF</span>
+      <span class="fmt">Offline</span>
+    </div>
+    <a class="btn ink" style="width:100%;" href="{pack_url}" target="_blank" rel="noopener">{ICONS['bag']}Buy Bangkok Pack · $12</a>
     <div class="pack-upgrade">
-      <strong>All-Asia Pass ($29):</strong> Tokyo 32 + Bangkok 27 + Japan $2,300 Budget CSV today, plus Saigon 25 Cafés free in Jan 2027. <a href="{pass_url}" target="_blank" rel="noopener">Upgrade to Pass &rarr;</a>
+      <strong>All-Asia Pass ($29):</strong> Tokyo + Bangkok + Budget CSV + Saigon. <a href="{pass_url}" target="_blank" rel="noopener">Buy Pass &#8599;</a>
     </div>
   </div>
 </section>
 
 <div class="lc-banner">
-  <div>
-    <span class="kicker" style="margin-bottom:2px;display:block;">Companion Archive · Latte City</span>
-    <span style="font-size:14px;color:#4a453e;">23 of these 27 Bangkok stops have overhead RAW latte cutouts, 2 to 5 second silent café films, and map pins.</span>
+  <div class="lc-mini-cups">
+    <div class="lc-mini-thumbs">{bkk_mini}</div>
+    <span class="mono" style="font-size:12.5px;color:#4a453e;"><strong>Latte City</strong> · 23 Bangkok cups &amp; films</span>
   </div>
   <div class="lc-banner-links">
-    <a class="btn subtle" href="{lc_site}/bangkok/" target="_blank" rel="noopener">23 Bangkok Cups on Latte City &#8599;</a>
-    <a class="btn subtle" href="{lc_site}/map/?city=Bangkok" target="_blank" rel="noopener">Interactive Bangkok Map &#8599;</a>
+    <a class="btn subtle" href="{lc_site}/bangkok/" target="_blank" rel="noopener">23 Cups &#8599;</a>
+    <a class="btn subtle" href="{lc_site}/map/?city=Bangkok" target="_blank" rel="noopener">Pin Map &#8599;</a>
   </div>
 </div>
 
@@ -1720,25 +1957,24 @@ def render_bangkok(cafes, links, latte_city):
   </div>
 </div>
 
-<h2>Bangkok Trip Essentials</h2>
-<p class="mono" style="font-size:12px;color:#4a453e;margin:-8px 0 0;">AFFILIATE LINKS BELOW SUPPORT THIS SITE AT NO EXTRA COST TO YOU</p>
+<h2>Bangkok Essentials</h2>
 <div class="stays-grid">
   <div class="stay-cell">
-    <div><p class="kicker">Accommodation</p><h3>Phrom Phong, Asok &amp; Ari Stays</h3><p style="margin:0;font-size:14px;color:#4a453e;">Stay near BTS Sukhumvit lines to reach Ceresia, WWAPORTAL, and Thong Lo on foot.</p></div>
-    <a class="btn subtle" href="/go/bangkok-hotels" target="_blank" rel="noopener">Check on Agoda &rarr;</a>
+    <div><p class="kicker">Stays</p><h3>Phrom Phong, Asok &amp; Ari</h3><p style="margin:0;font-size:13.5px;color:#4a453e;">Walkable to BTS coffee loops.</p></div>
+    <a class="btn subtle" href="/go/bangkok-hotels" target="_blank" rel="noopener">Agoda &#8599;</a>
   </div>
   <div class="stay-cell">
-    <div><p class="kicker">Arrival Data</p><h3>Thailand eSIM (Saily / Airalo)</h3><p style="margin:0;font-size:14px;color:#4a453e;">Land at BKK ready for Grab rides to off-BTS gems like Poony Poony and Hacking Coffee.</p></div>
+    <div><p class="kicker">Data</p><h3>Thailand eSIM</h3><p style="margin:0;font-size:13.5px;color:#4a453e;">Instant BKK airport data.</p></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <a class="btn subtle" href="/go/esim-saily" target="_blank" rel="noopener">View on Saily &rarr;</a>
-      <a class="btn subtle" href="/go/esim-airalo" target="_blank" rel="noopener">View on Airalo &rarr;</a>
+      <a class="btn subtle" href="/go/esim-saily" target="_blank" rel="noopener">Saily &#8599;</a>
+      <a class="btn subtle" href="/go/esim-airalo" target="_blank" rel="noopener">Airalo &#8599;</a>
     </div>
   </div>
   <div class="stay-cell">
-    <div><p class="kicker">FX &amp; Medical</p><h3>Wise Card &amp; SafetyWing</h3><p style="margin:0;font-size:14px;color:#4a453e;">Avoid 3% foreign card fees on Thai baht spend and keep flexible monthly travel cover.</p></div>
+    <div><p class="kicker">FX &amp; Cover</p><h3>Wise &amp; SafetyWing</h3><p style="margin:0;font-size:13.5px;color:#4a453e;">Low-fee THB card + travel cover.</p></div>
     <div style="display:flex;gap:8px;flex-wrap:wrap;">
-      <a class="btn subtle" href="/go/wise-card" target="_blank" rel="noopener">Open Wise &rarr;</a>
-      <a class="btn subtle" href="/go/safetywing" target="_blank" rel="noopener">View SafetyWing &rarr;</a>
+      <a class="btn subtle" href="/go/wise-card" target="_blank" rel="noopener">Wise &#8599;</a>
+      <a class="btn subtle" href="/go/safetywing" target="_blank" rel="noopener">SafetyWing &#8599;</a>
     </div>
   </div>
 </div>
@@ -1825,15 +2061,26 @@ def render_japan_cost(links):
     body = f"""
 <section class="split-header">
   <div>
-    <p class="kicker">Real 15-Day Trip Receipt · Aug 28 to Sep 12, 2026</p>
-    <h1>How much 2 weeks in Japan cost me.</h1>
-    <p class="lead" style="margin-bottom:0;">One person, 15 nights in Tokyo capsule hotels, 32 cafés, trains, eSIM, flights, and visa: about <strong>$2,300 all-in</strong> (~$153/day, or ~$130/day on the ground excluding flights and visa).</p>
+    <span class="zone-tag free">Free Trip Receipt</span>
+    <h1 style="margin-top:10px;">Japan · 15 Nights</h1>
+    <div class="stat-strip">
+      <div class="stat-item"><span class="stat-val">$2,300</span><span class="stat-lbl">Total Core</span></div>
+      <div class="stat-item"><span class="stat-val">15</span><span class="stat-lbl">Nights</span></div>
+      <div class="stat-item"><span class="stat-val">~$153</span><span class="stat-lbl">Per Day</span></div>
+    </div>
   </div>
   <div class="pack-box">
-    <p class="kicker" style="margin-bottom:4px;">Budget CSV + City Maps</p>
-    <h3>All-Asia Café Atlas Pass</h3>
-    <p style="margin:0 0 14px;font-size:14px;color:#4a453e;">Includes this exact 15-day Japan receipt as a clean spreadsheet template, plus Tokyo 32, Bangkok 27, and Saigon 2027.</p>
-    <a class="btn ink" style="width:100%;" href="{pass_url}" target="_blank" rel="noopener">Get All-Asia Pass · $29</a>
+    <div class="product-top">
+      <h3 style="font-family:'Instrument Serif',serif;font-size:24px;font-weight:400;">All-Asia Pass</h3>
+      <span class="product-price" style="font-size:18px;">$29</span>
+    </div>
+    <div class="fmt-row" style="margin:10px 0 14px;">
+      <span class="fmt">Budget CSV</span>
+      <span class="fmt">Tokyo KML</span>
+      <span class="fmt">Bangkok KML</span>
+      <span class="fmt">+Saigon</span>
+    </div>
+    <a class="btn ink" style="width:100%;" href="{pass_url}" target="_blank" rel="noopener">{ICONS['bag']}Buy All-Asia Pass · $29</a>
   </div>
 </section>
 
@@ -1878,44 +2125,38 @@ def render_japan_cost(links):
 
   <div>
     <div class="note-card">
-      <p class="kicker">Margin Note 01</p>
-      <h3>Why I would pick capsules again</h3>
-      <p style="margin:0;font-size:14px;color:#4a453e;">At ~$60/night average, capsules freed up budget for 32 specialty cafés. Next time I would spend more of those nights at The Millennials in Shibuya.</p>
+      <p class="kicker">01 · Capsules (~$60/night)</p>
+      <p style="margin:0;font-size:14px;color:#4a453e;">Left budget for 32 cafés. Would book more nights at The Millennials.</p>
     </div>
     <div class="note-card">
-      <p class="kicker">Margin Note 02</p>
-      <h3>Biggest regret: ¥3,579 ($24) Uber</h3>
-      <p style="margin:0;font-size:14px;color:#4a453e;">Taking an Uber from Ichigaya to Shibuya took 23 minutes and cost ¥3,579 ($24). The train with a rolling suitcase would have been faster and $2.</p>
+      <p class="kicker">02 · Biggest Regret ($24 Uber)</p>
+      <p style="margin:0;font-size:14px;color:#4a453e;">Ichigaya to Shibuya took 23 min; the train was faster and $2.</p>
     </div>
     <div class="note-card">
-      <p class="kicker">Margin Note 03</p>
-      <h3>Glitch ($48) vs. Kakeru ($64) vs. Leaves ($11)</h3>
-      <p style="margin:0;font-size:14px;color:#4a453e;">My Glitch morning cost $1 more than my First Cabin bed. Worth it for the melon Milan latte, while Leaves ($11 for two drinks) was the best value cup of the entire trip.</p>
+      <p class="kicker">03 · Coffee Range ($11 to $64)</p>
+      <p style="margin:0;font-size:14px;color:#4a453e;">Leaves ($11) was best value; Glitch ($48) was worth the splurge.</p>
     </div>
 
-    <p class="mono" style="font-size:12px;color:#4a453e;margin:22px 0 8px;">EXACT STAYS &amp; TOOLS (AFFILIATE LINKS)</p>
-    <div class="note-card">
-      <h3>The Millennials Shibuya (~$75/night)</h3>
-      <p style="margin:0 0 10px;font-size:14px;color:#4a453e;">Best location and social lounge of the three stays.</p>
-      <a class="btn subtle" href="/go/millennials-shibuya" target="_blank" rel="noopener">Check on Agoda &rarr;</a>
+    <p class="mono" style="font-size:12px;color:#4a453e;margin:22px 0 8px;">STAYS &amp; TOOLS</p>
+    <div class="note-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div><h3 style="margin:0;">The Millennials Shibuya</h3><span class="mono" style="font-size:12px;color:#4a453e;">~$75/night · Best lounge</span></div>
+      <a class="btn subtle" href="/go/millennials-shibuya" target="_blank" rel="noopener">Agoda &#8599;</a>
+    </div>
+    <div class="note-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div><h3 style="margin:0;">First Cabin Ichigaya</h3><span class="mono" style="font-size:12px;color:#4a453e;">~$47/night · Indoor onsen</span></div>
+      <a class="btn subtle" href="/go/first-cabin-ichigaya" target="_blank" rel="noopener">Agoda &#8599;</a>
+    </div>
+    <div class="note-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+      <div><h3 style="margin:0;">Resol Poshtel Asakusa</h3><span class="mono" style="font-size:12px;color:#4a453e;">~$41/night · Budget pod</span></div>
+      <a class="btn subtle" href="/go/resol-asakusa" target="_blank" rel="noopener">Agoda &#8599;</a>
     </div>
     <div class="note-card">
-      <h3>First Cabin Ichigaya (~$47/night)</h3>
-      <p style="margin:0 0 10px;font-size:14px;color:#4a453e;">Business-class cabin with standing room and a nightly onsen bath.</p>
-      <a class="btn subtle" href="/go/first-cabin-ichigaya" target="_blank" rel="noopener">Check on Agoda &rarr;</a>
-    </div>
-    <div class="note-card">
-      <h3>Resol Poshtel Asakusa (~$41/night)</h3>
-      <p style="margin:0 0 10px;font-size:14px;color:#4a453e;">Clean budget pod if you prefer quiet mornings in Asakusa.</p>
-      <a class="btn subtle" href="/go/resol-asakusa" target="_blank" rel="noopener">Check on Agoda &rarr;</a>
-    </div>
-    <div class="note-card">
-      <h3>eSIM, FX Card &amp; Travel Cover</h3>
+      <h3>eSIM, FX &amp; Cover</h3>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
-        <a class="btn subtle" href="/go/esim-saily" target="_blank" rel="noopener">View on Saily &rarr;</a>
-        <a class="btn subtle" href="/go/klook-esim" target="_blank" rel="noopener">View on Klook &rarr;</a>
-        <a class="btn subtle" href="/go/wise-card" target="_blank" rel="noopener">Open Wise &rarr;</a>
-        <a class="btn subtle" href="/go/safetywing" target="_blank" rel="noopener">View SafetyWing &rarr;</a>
+        <a class="btn subtle" href="/go/esim-saily" target="_blank" rel="noopener">Saily &#8599;</a>
+        <a class="btn subtle" href="/go/klook-esim" target="_blank" rel="noopener">Klook &#8599;</a>
+        <a class="btn subtle" href="/go/wise-card" target="_blank" rel="noopener">Wise &#8599;</a>
+        <a class="btn subtle" href="/go/safetywing" target="_blank" rel="noopener">SafetyWing &#8599;</a>
       </div>
     </div>
   </div>
@@ -1967,23 +2208,27 @@ def render_gear(gear_items, cdn, links):
     body = f"""
 <section class="gear-hero">
   <div class="gear-hero-in">
-    <p class="kicker">Gear &amp; Packing List</p>
-    <h1>Camera, audio, and carry kit.</h1>
-    <p class="lead" style="margin-bottom:0;">The exact cameras, audio, carry, and connectivity gear I actually travel and film with across Tokyo, Bangkok, and Saigon.</p>
+    <span class="zone-tag free" style="align-self:flex-start;">Free Kit List</span>
+    <h1 style="margin-top:10px;">Camera &amp; Carry Kit</h1>
+    <div class="stat-strip">
+      <div class="stat-item"><span class="stat-val">2</span><span class="stat-lbl">Cameras</span></div>
+      <div class="stat-item"><span class="stat-val">1</span><span class="stat-lbl">Backpack</span></div>
+      <div class="stat-item"><span class="stat-val">15</span><span class="stat-lbl">Days</span></div>
+    </div>
   </div>
-  <img src="{escape(street)}" alt="Tokyo commuter street scene">
+  <img src="{escape(street)}" alt="Minimal travel camera and carry kit">
 </section>
 
-<div style="background:#0d0d0e;color:#f4f2ee;padding:22px 24px;margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid #27272c;">
-  <div>
-    <div class="mono" style="font-size:12px;color:#e2a45b;text-transform:uppercase;letter-spacing:0.08em;">Color Grading · $19 Launch</div>
-    <strong style="font-family:'Instrument Serif',serif;font-size:28px;font-weight:400;">Asia Café Film LUT &amp; Preset Pack</strong>
-    <p style="margin:4px 0 0;font-size:14px;color:#b8b3aa;">18 clean .cube LUTs calibrated for the Nikon Z50 II and DJI Osmo Pocket 4 Pro listed below.</p>
+<div style="background:#0d0d0e;color:#f4f2ee;padding:18px 22px;margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid #27272c;border-radius:3px;">
+  <div style="display:flex;align-items:center;gap:14px;flex-wrap:wrap;">
+    <strong style="font-family:'Instrument Serif',serif;font-size:26px;font-weight:400;">Asia Café Film LUTs</strong>
+    <span class="mono" style="font-size:15px;font-weight:700;color:#e2a45b;">$19</span>
+    <span class="fmt" style="border-color:#27272c;background:#161619;color:#b8b3aa;">18 .CUBE</span>
+    <span class="fmt" style="border-color:#27272c;background:#161619;color:#b8b3aa;">6 .XMP</span>
   </div>
-  <a class="btn amber" href="/luts">Compare All 6 Looks &rarr;</a>
+  <a class="btn amber" href="/luts">{ICONS['bag']}Shop LUTs &rarr;</a>
 </div>
 
-<p class="mono" style="font-size:12px;color:#4a453e;margin:24px 0 0;">AFFILIATE DISCLOSURE: LINKS BELOW GO TO PARTNER STORES AND HELP FUND FUTURE TRIPS AT NO EXTRA COST TO YOU.</p>
 {"".join(groups)}
 """
     return page_shell("Camera, Carry & Travel Gear Kit", "Minimalist solo camera, audio, carry, and connectivity kit for Asia travel.", "gear", body, links)
