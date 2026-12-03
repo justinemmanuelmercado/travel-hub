@@ -378,16 +378,187 @@ body.dark-page .text-link { color: var(--dark-muted); }
 .index-list { border-top: 1px solid var(--line); background: var(--surface); }
 .index-row {
   display: grid;
-  grid-template-columns: 42px 1.25fr 1fr 1.6fr 96px;
+  grid-template-columns: 36px 56px 1.25fr 1fr 1.45fr 116px;
   gap: 14px;
   padding: 14px 16px;
   border-bottom: 1px solid var(--line);
   border-left: 1px solid var(--line);
   border-right: 1px solid var(--line);
-  align-items: start;
+  align-items: center;
 }
 .index-num { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--muted); }
 .index-price { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 600; text-align: right; white-space: nowrap; }
+.row-cup-link { display: inline-flex; align-items: center; justify-content: center; }
+.row-cup {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: var(--recess);
+  padding: 4px;
+  flex-shrink: 0;
+  transition: transform 0.35s ease;
+}
+.index-row:hover .row-cup, .bkk-cell:hover .row-cup { transform: rotate(-14deg); }
+.row-cup-empty {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px dashed var(--line);
+  background: var(--bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.lc-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  margin-top: 20px;
+}
+.lc-banner-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.cup-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.cup-card {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  text-decoration: none;
+  color: inherit;
+}
+.cup-card:hover { opacity: 1; }
+.cup-card:hover .cup-title { text-decoration: underline; text-underline-offset: 3px; }
+.cup-tile {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 13%;
+  background: var(--recess);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.cup-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.45s ease;
+}
+.cup-card:hover .cup-tile img { transform: rotate(-12deg) scale(0.97); }
+.cup-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+}
+.cup-badge.top { background: var(--ink); color: var(--bg); }
+.cup-film {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  padding: 2px 6px;
+  background: rgba(20, 18, 16, 0.82);
+  color: #faf8f4;
+}
+.cup-meta {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.cup-title { font-size: 15px; font-weight: 600; line-height: 1.3; margin: 0; }
+.cup-sub { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); }
+.cup-order { font-size: 13.5px; color: var(--muted); margin: 2px 0 0; }
+.cup-cta {
+  margin-top: auto;
+  padding-top: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  color: var(--accent);
+}
+.cup-portal {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 22px;
+  background: var(--ink);
+  color: var(--bg);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.cup-portal:hover { opacity: 0.96; }
+.portal-thumbs { display: flex; align-items: center; }
+.portal-thumbs img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--recess);
+  padding: 3px;
+  margin-left: -10px;
+  border: 2px solid var(--ink);
+  object-fit: contain;
+}
+.portal-thumbs img:first-child { margin-left: 0; }
+.view-switch {
+  display: inline-flex;
+  margin-left: auto;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.vbtn {
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: inherit;
+}
+.vbtn.active { background: var(--ink); color: var(--bg); }
+.card-actions {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.bkk-top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.bkk-top-meta { flex: 1; min-width: 0; }
 
 .bkk-grid {
   display: grid;
@@ -698,10 +869,10 @@ body.dark-page footer.site-foot {
   .strip-3, .stays-grid, .dark-grid-3, .photo-band-grid { grid-template-columns: 1fr; }
   .strip-cell { border-right: 0; border-bottom: 1px solid var(--line); }
   .strip-cell:last-child { border-bottom: 0; }
-  .proof-4 { grid-template-columns: repeat(2, 1fr); }
+  .proof-4, .cup-grid { grid-template-columns: repeat(2, 1fr); }
   .bkk-grid { grid-template-columns: 1fr; }
-  .index-row { grid-template-columns: 34px 1fr 78px; gap: 8px; }
-  .index-row .col-hide { display: none; }
+  .index-row { grid-template-columns: 48px 1fr 94px; gap: 10px; }
+  .index-row .col-hide, .index-row .index-num { display: none; }
   .spec-row { grid-template-columns: 1fr; gap: 10px; }
 }
 @media (max-width: 640px) {
@@ -711,11 +882,12 @@ body.dark-page footer.site-foot {
   .nav-row { flex-direction: column; align-items: stretch; padding: 12px 0; gap: 10px; }
   .nav-links {
     display: grid;
-    grid-template-columns: repeat(5, auto);
+    grid-template-columns: repeat(6, auto);
     justify-content: space-between;
-    gap: 6px;
-    font-size: 13px;
+    gap: 4px;
+    font-size: 12.5px;
   }
+  .view-switch { margin-left: 0; }
   .nav-full { display: none; }
   .nav-short { display: inline; }
   .filter-bar { top: 0; padding: 8px 0; }
@@ -727,17 +899,23 @@ body.dark-page footer.site-foot {
 
 
 def page_shell(title, desc, active, body_html, links, script_html="", dark=False, mobile_bar_html=""):
+    lc_url = escape(links["socials"].get("latte-city", "https://cafe.ejmercado.com"))
     nav_items = [
-        ("/tokyo", "Tokyo 32", "Tokyo", "tokyo"),
-        ("/bangkok", "Bangkok 27", "Bangkok", "bangkok"),
-        ("/japan-cost", "Japan Cost", "Cost", "japan-cost"),
-        ("/luts", "LUTs & Presets", "LUTs", "luts"),
-        ("/gear", "Gear", "Gear", "gear"),
+        ("/tokyo", "Tokyo 32", "Tokyo", "tokyo", False),
+        ("/bangkok", "Bangkok 27", "Bangkok", "bangkok", False),
+        (lc_url, "Latte City &#8599;", "Cafés &#8599;", "latte-city", True),
+        ("/japan-cost", "Japan Cost", "Cost", "japan-cost", False),
+        ("/luts", "LUTs & Presets", "LUTs", "luts", False),
+        ("/gear", "Gear", "Gear", "gear", False),
     ]
-    nav_html = "".join(
-        f'<a href="{href}" class="{"active" if key == active else ""}"><span class="nav-full">{full}</span><span class="nav-short">{short}</span></a>'
-        for href, full, short, key in nav_items
-    )
+    nav_parts = []
+    for href, full, short, key, ext in nav_items:
+        cls = "active" if key == active else ""
+        ext_attr = ' target="_blank" rel="noopener"' if ext else ""
+        nav_parts.append(
+            f'<a href="{href}" class="{cls}"{ext_attr}><span class="nav-full">{full}</span><span class="nav-short">{short}</span></a>'
+        )
+    nav_html = "".join(nav_parts)
     yt = escape(links["socials"]["youtube"])
     tt = escape(links["socials"]["tiktok"])
     body_cls = []
@@ -777,6 +955,7 @@ def page_shell(title, desc, active, body_html, links, script_html="", dark=False
     </div>
     <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
       <a class="{tip_cls}" href="/go/tip-jar" target="_blank" rel="noopener">Buy me a pour-over</a>
+      <a href="{lc_url}" target="_blank" rel="noopener">Latte City</a>
       <a href="{yt}" target="_blank" rel="noopener">YouTube</a>
       <a href="{tt}" target="_blank" rel="noopener">TikTok</a>
     </div>
@@ -789,12 +968,54 @@ def page_shell(title, desc, active, body_html, links, script_html="", dark=False
 """
 
 
-def render_home(cdn, links):
+def render_cup_card(lc, subline, attrs="", extra_cls=""):
+    badge_html = ""
+    if lc.get("rating") == "top_pick":
+        badge_html = '<span class="cup-badge top">&#9733; Top pick</span>'
+    elif lc.get("rating") == "worth_a_visit":
+        badge_html = '<span class="cup-badge">Worth a visit</span>'
+    film_html = '<span class="cup-film">FILM</span>' if lc.get("has_film") else ""
+    price_part = f" · {escape(lc['price'])}" if lc.get("price") else ""
+    cls = f"cup-card {extra_cls}".strip()
+    return f"""
+  <a class="{cls}" href="{escape(lc['url'])}" target="_blank" rel="noopener" {attrs}>
+    <div class="cup-tile">
+      <img src="{escape(lc['card'])}" alt="{escape(lc['order'])} at {escape(lc['name'])}" width="480" height="480" loading="lazy" decoding="async">
+      {badge_html}
+      {film_html}
+    </div>
+    <div class="cup-meta">
+      <h3 class="cup-title">{escape(lc['name'])}</h3>
+      <div class="cup-sub">{subline}</div>
+      <p class="cup-order">{escape(lc['order'])}{price_part}</p>
+      <span class="cup-cta">Cup &amp; film on Latte City &#8599;</span>
+    </div>
+  </a>
+"""
+
+
+def render_home(cdn, links, latte_city):
     rain = cdn.get("hero/tokyo-rain.jpg", "")
-    p_leaves = cdn.get("cafes/leaves.jpg", "")
-    p_nadoya = cdn.get("cafes/nadoya.jpg", "")
-    p_glitch = cdn.get("cafes/glitch.jpg", "")
-    p_fuglen = cdn.get("cafes/fuglen.jpg", "")
+    lc_site = escape(latte_city["site_url"])
+    top_cards = [
+        render_cup_card(tp, f"{escape(tp['area'])} · {escape(tp['city'])}")
+        for tp in latte_city["top_picks"]
+    ]
+    portal_imgs = "".join(
+        f'<img src="{escape(u)}" alt="" width="44" height="44" loading="lazy" decoding="async">'
+        for u in latte_city["portal_thumbs"]
+    )
+    portal_card = f"""
+  <a class="cup-portal" href="{lc_site}" target="_blank" rel="noopener">
+    <div>
+      <div class="mono" style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#e2a45b;margin-bottom:12px;">Latte City · Coffee Archive</div>
+      <div class="portal-thumbs">{portal_imgs}</div>
+      <h3 class="serif" style="font-size:28px;font-weight:400;line-height:1.1;margin:14px 0 8px;color:#faf8f4;">Explore all 51 cafés, spinning cups &amp; films.</h3>
+      <p style="margin:0;font-size:13.5px;color:#b8b3aa;">Overhead RAW latte cutouts, 2 to 5 second silent café clips, prices, and an interactive pin map.</p>
+    </div>
+    <span class="btn amber" style="width:100%;">Open Latte City &#8599;</span>
+  </a>
+"""
     body = f"""
 <section class="bento-hero">
   <div class="hero-photo">
@@ -844,17 +1065,20 @@ def render_home(cdn, links):
 </section>
 
 <div class="band-head">
-  <h2>Four Cups Worth Crossing Tokyo For</h2>
-  <a class="text-link" href="/tokyo">See all 32 stops &rarr;</a>
+  <h2>Latte City · Top Picks From Above</h2>
+  <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
+    <a class="text-link" href="{lc_site}" target="_blank" rel="noopener">All 51 Cafés &#8599;</a>
+    <a class="text-link" href="{lc_site}/map/" target="_blank" rel="noopener">Interactive Map &#8599;</a>
+    <a class="text-link" href="{lc_site}/tokyo/" target="_blank" rel="noopener">Tokyo &#8599;</a>
+    <a class="text-link" href="{lc_site}/bangkok/" target="_blank" rel="noopener">Bangkok &#8599;</a>
+  </div>
 </div>
-<div class="proof-4">
-  <a class="proof-item" href="/tokyo"><img src="{escape(p_leaves)}" alt="Leaves Coffee Roasters" loading="lazy"><div class="proof-cap"><strong>Leaves Coffee Roasters</strong><span>E11 Kuramae · ¥1,800</span></div></a>
-  <a class="proof-item" href="/tokyo"><img src="{escape(p_nadoya)}" alt="Nadoya no Katte" loading="lazy"><div class="proof-cap"><strong>Nadoya no Katte</strong><span>C01 Yoyogi-Uehara · Fri to Sun</span></div></a>
-  <a class="proof-item" href="/tokyo"><img src="{escape(p_glitch)}" alt="Glitch Coffee and Roasters" loading="lazy"><div class="proof-cap"><strong>Glitch Coffee &amp; Roasters</strong><span>Z07 Jimbocho · Melon Latte</span></div></a>
-  <a class="proof-item" href="/tokyo"><img src="{escape(p_fuglen)}" alt="Fuglen Tokyo" loading="lazy"><div class="proof-cap"><strong>Fuglen Tokyo</strong><span>C02 Tomigaya · ¥860 Oat</span></div></a>
+<div class="cup-grid">
+  {"".join(top_cards)}
+  {portal_card}
 </div>
 """
-    return page_shell("Justin · Asia Coffee Atlas, Film LUTs & Travel Notes", "Tokyo 32 cafés, Bangkok 27 cafés, film LUTs for Nikon N-Log and DJI D-Log M, and real Japan trip costs.", "home", body, links)
+    return page_shell("Justin · Asia Coffee Atlas, Film LUTs & Travel Notes", "Tokyo 32 cafés, Bangkok 27 cafés, Latte City overhead cups, film LUTs for Nikon N-Log and DJI D-Log M, and real Japan trip costs.", "home", body, links)
 
 
 def render_luts(cdn, links):
@@ -1024,7 +1248,9 @@ def render_luts(cdn, links):
     return page_shell("Asia Café Film: Video LUTs & Lightroom Presets", "18 original video LUTs for Nikon N-Log, DJI D-Log M, Rec.709 plus 6 Lightroom presets.", "luts", body, links, script, dark=True, mobile_bar_html=mobile_bar)
 
 
-def render_tokyo(cafes, cdn, links):
+def render_tokyo(cafes, cdn, links, latte_city):
+    lc_site = escape(latte_city["site_url"])
+    lc_map = latte_city["by_tokyo_name"]
     loops = sorted({c["loop"] for c in cafes})
     fbtns = [
         f'<button class="fbtn active" data-filter="all">All ({len(cafes)})</button>',
@@ -1036,9 +1262,11 @@ def render_tokyo(cafes, cdn, links):
 
     photo_cards = []
     index_rows = []
+    cup_cards = []
     for idx, c in enumerate(cafes, 1):
         price = f"¥{c['price_jpy']:,}"
         code = escape(c.get("station_code", ""))
+        lc = lc_map.get(c["name"])
         search_blob = f"{c['name']} {c['neighborhood']} {c['loop']} {c['order']} {c['verdict']} {code}".lower()
         attrs = f'data-tier="{escape(c.get("tier",""))}" data-cash="{"1" if c.get("cash_only") else "0"}" data-loop="{escape(c["loop"])}" data-search="{escape(search_blob)}"'
         stamps = []
@@ -1051,6 +1279,10 @@ def render_tokyo(cafes, cdn, links):
 
         if c.get("photo"):
             img_url = cdn.get(c["photo"], "")
+            lc_photo_link = (
+                f'<a class="text-link" style="font-size:13px;color:var(--accent);" href="{escape(lc["url"])}" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>'
+                if lc else ""
+            )
             photo_cards.append(f"""
   <article class="photo-cell filterable" {attrs}>
     <img src="{escape(img_url)}" alt="{escape(c['name'])}" loading="lazy">
@@ -1062,16 +1294,27 @@ def render_tokyo(cafes, cdn, links):
       <div class="mono" style="font-size:12px;color:#4a453e;"><span class="st-code">{code}</span>{escape(c['neighborhood'])}</div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;">{"".join(stamps)}</div>
       <p class="clamp-2">{escape(c['verdict'])}</p>
-      <div style="margin-top:auto;padding-top:6px;">
-        <a class="text-link" style="font-size:13px;" href="{escape(c['maps_url'])}" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+      <div class="card-actions">
+        {lc_photo_link}
+        <a class="text-link" style="font-size:13px;" href="{escape(c['maps_url'])}" target="_blank" rel="noopener">Google Maps &rarr;</a>
       </div>
     </div>
   </article>
 """)
 
+        if lc:
+            cup_cell = f'<a class="row-cup-link" href="{escape(lc["url"])}" target="_blank" rel="noopener" title="Open {escape(c["name"])} on Latte City"><img class="row-cup" src="{escape(lc["thumb"])}" alt="{escape(lc["order"])} at {escape(c["name"])}" width="48" height="48" loading="lazy" decoding="async"></a>'
+            lc_row_link = f'<a class="text-link" style="font-size:12px;color:var(--accent);display:block;margin-top:4px;" href="{escape(lc["url"])}" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>'
+            subline = f'<span class="st-code">{code}</span>{escape(c["neighborhood"])}' if code else escape(c["neighborhood"])
+            cup_cards.append(render_cup_card(lc, subline, attrs=attrs, extra_cls="filterable"))
+        else:
+            cup_cell = f'<span class="row-cup-empty">{idx:02d}</span>'
+            lc_row_link = ""
+
         index_rows.append(f"""
   <div class="index-row filterable" {attrs}>
     <div class="index-num">{idx:02d}</div>
+    <div>{cup_cell}</div>
     <div>
       <strong style="display:block;font-size:15px;">{escape(c['name'])}</strong>
       <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">{code}</span>{escape(c.get('station', c['neighborhood']))}</div>
@@ -1081,7 +1324,8 @@ def render_tokyo(cafes, cdn, links):
     <div class="col-hide" style="font-size:14px;color:#4a453e;">{escape(c['verdict'])}</div>
     <div class="index-price">
       <div>{price}</div>
-      <a class="text-link" style="font-size:12px;margin-top:6px;" href="{escape(c['maps_url'])}" target="_blank" rel="noopener">Maps &rarr;</a>
+      {lc_row_link}
+      <a class="text-link" style="font-size:12px;display:block;margin-top:4px;" href="{escape(c['maps_url'])}" target="_blank" rel="noopener">Maps &rarr;</a>
     </div>
   </div>
 """)
@@ -1106,29 +1350,56 @@ def render_tokyo(cafes, cdn, links):
   </div>
 </section>
 
+<div class="lc-banner">
+  <div>
+    <span class="kicker" style="margin-bottom:2px;display:block;">Companion Archive · Latte City</span>
+    <span style="font-size:14px;color:#4a453e;">28 of these 32 Tokyo stops have overhead RAW latte cutouts, 2 to 5 second silent café films, and map pins.</span>
+  </div>
+  <div class="lc-banner-links">
+    <a class="btn subtle" href="{lc_site}/tokyo/" target="_blank" rel="noopener">28 Tokyo Cups on Latte City &#8599;</a>
+    <a class="btn subtle" href="{lc_site}/map/?city=Tokyo" target="_blank" rel="noopener">Interactive Tokyo Map &#8599;</a>
+  </div>
+</div>
+
 <div class="filter-bar">
   <div class="filter-inner">
     <input class="search-in" id="cafeSearch" type="search" placeholder="Search café, station, drink...">
     {"".join(fbtns)}
+    <div class="view-switch" role="group" aria-label="View mode">
+      <button class="vbtn active" data-view="index" type="button">Index</button>
+      <button class="vbtn" data-view="cups" type="button">Overhead Cups ({len(cup_cards)})</button>
+    </div>
   </div>
 </div>
 
-<div id="photoBandWrap">
+<div id="cupGridWrap" hidden>
   <div class="band-head">
-    <h2>Visual Highlights · 12 Photographed Stops</h2>
-    <span class="mono" style="font-size:12px;color:#4a453e;">SHOT ON NIKON Z50 II</span>
+    <h2>Tokyo Overhead Cups · Latte City View</h2>
+    <span class="mono" style="font-size:12px;color:#4a453e;" id="cupCount">{len(cup_cards)} CUPS</span>
   </div>
-  <div class="photo-band-grid" id="photoBandGrid">
-    {"".join(photo_cards)}
+  <div class="cup-grid" id="cupGrid">
+    {"".join(cup_cards)}
   </div>
 </div>
 
-<div class="band-head">
-  <h2>Complete 32-Stop Field Index</h2>
-  <span class="mono" style="font-size:12px;color:#4a453e;" id="matchCount">32 STOPS</span>
-</div>
-<div class="index-list" id="indexList">
-  {"".join(index_rows)}
+<div id="indexViewWrap">
+  <div id="photoBandWrap">
+    <div class="band-head">
+      <h2>Visual Highlights · 12 Photographed Stops</h2>
+      <span class="mono" style="font-size:12px;color:#4a453e;">SHOT ON NIKON Z50 II</span>
+    </div>
+    <div class="photo-band-grid" id="photoBandGrid">
+      {"".join(photo_cards)}
+    </div>
+  </div>
+
+  <div class="band-head">
+    <h2>Complete 32-Stop Field Index</h2>
+    <span class="mono" style="font-size:12px;color:#4a453e;" id="matchCount">32 STOPS</span>
+  </div>
+  <div class="index-list" id="indexList">
+    {"".join(index_rows)}
+  </div>
 </div>
 
 <h2>Where I Stayed &amp; Tokyo Essentials</h2>
@@ -1160,11 +1431,16 @@ def render_tokyo(cafes, cdn, links):
     script = """<script>
 (function(){
   var photoWrap = document.getElementById('photoBandWrap');
+  var indexWrap = document.getElementById('indexViewWrap');
+  var cupWrap = document.getElementById('cupGridWrap');
   var photoCards = Array.from(document.querySelectorAll('#photoBandGrid .filterable'));
   var rows = Array.from(document.querySelectorAll('#indexList .filterable'));
+  var cupCards = Array.from(document.querySelectorAll('#cupGrid .filterable'));
   var btns = Array.from(document.querySelectorAll('.fbtn'));
+  var vbtns = Array.from(document.querySelectorAll('.vbtn'));
   var search = document.getElementById('cafeSearch');
   var countEl = document.getElementById('matchCount');
+  var cupCountEl = document.getElementById('cupCount');
   var mode = 'all';
   var loopVal = '';
 
@@ -1192,6 +1468,13 @@ def render_tokyo(cafes, cdn, links):
       if (ok) rShown++;
     });
     countEl.textContent = rShown + ' STOPS';
+    var cShown = 0;
+    cupCards.forEach(function(c){
+      var ok = matches(c, q);
+      c.style.display = ok ? '' : 'none';
+      if (ok) cShown++;
+    });
+    cupCountEl.textContent = cShown + ' CUPS';
   }
   btns.forEach(function(b){
     b.addEventListener('click', function(){
@@ -1200,6 +1483,14 @@ def render_tokyo(cafes, cdn, links):
       if (b.dataset.loop) { mode = 'loop'; loopVal = b.dataset.loop; }
       else { mode = b.dataset.filter; loopVal = ''; }
       apply();
+    });
+  });
+  vbtns.forEach(function(v){
+    v.addEventListener('click', function(){
+      vbtns.forEach(function(x){ x.classList.toggle('active', x === v); });
+      var cupsMode = v.dataset.view === 'cups';
+      cupWrap.hidden = !cupsMode;
+      indexWrap.hidden = cupsMode;
     });
   });
   search.addEventListener('input', apply);
@@ -1214,10 +1505,12 @@ def render_tokyo(cafes, cdn, links):
   }
 })();
 </script>"""
-    return page_shell("Tokyo 32 Cafés: Specialty Coffee Atlas", "All 32 specialty cafés visited in Tokyo with station codes, prices, orders, and Google Maps links.", "tokyo", body, links, script, mobile_bar_html=mobile_bar)
+    return page_shell("Tokyo 32 Cafés: Specialty Coffee Atlas", "All 32 specialty cafés visited in Tokyo with station codes, Latte City overhead cups, prices, orders, and Google Maps links.", "tokyo", body, links, script, mobile_bar_html=mobile_bar)
 
 
-def render_bangkok(cafes, links):
+def render_bangkok(cafes, links, latte_city):
+    lc_site = escape(latte_city["site_url"])
+    lc_map = latte_city["by_bangkok_name"]
     loops = sorted({c["loop"] for c in cafes})
     fbtns = [
         f'<button class="fbtn active" data-filter="all">All ({len(cafes)})</button>',
@@ -1228,26 +1521,44 @@ def render_bangkok(cafes, links):
         fbtns.append(f'<button class="fbtn" data-loop="{escape(lp)}">{escape(lp)}</button>')
 
     cells = []
+    cup_cards = []
     for idx, c in enumerate(cafes, 1):
         price = f"฿{c['price_thb']}" if c.get("price_thb") else "Included"
+        lc = lc_map.get(c["name"])
         search_blob = f"{c['name']} {c['neighborhood']} {c['loop']} {c['order']} {c['verdict']}".lower()
+        attrs = f'data-tier="{escape(c.get("tier",""))}" data-work="{"1" if c.get("work_friendly") else "0"}" data-loop="{escape(c["loop"])}" data-search="{escape(search_blob)}"'
         stamps = []
         if c.get("tier") == "top":
             stamps.append('<span class="stamp top">TOP PICK</span>')
         if c.get("work_friendly"):
             stamps.append('<span class="stamp">LAPTOP OK</span>')
+
+        if lc:
+            cup_thumb = f'<a class="row-cup-link" href="{escape(lc["url"])}" target="_blank" rel="noopener" title="Open {escape(c["name"])} on Latte City"><img class="row-cup" src="{escape(lc["thumb"])}" alt="{escape(lc["order"])} at {escape(c["name"])}" width="48" height="48" loading="lazy" decoding="async"></a>'
+            lc_action = f'<a class="text-link" style="font-size:13px;color:var(--accent);" href="{escape(lc["url"])}" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>'
+            cup_cards.append(render_cup_card(lc, f"{escape(c['neighborhood'])} · {escape(c['loop'])}", attrs=attrs, extra_cls="filterable"))
+        else:
+            cup_thumb = f'<span class="row-cup-empty">{idx:02d}</span>'
+            lc_action = ""
+
         cells.append(f"""
-  <article class="bkk-cell filterable" data-tier="{escape(c.get('tier',''))}" data-work="{'1' if c.get('work_friendly') else '0'}" data-loop="{escape(c['loop'])}" data-search="{escape(search_blob)}">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">{idx:02d}</span>{escape(c['name'])}</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">{price}</span>
+  <article class="bkk-cell filterable" {attrs}>
+    <div class="bkk-top">
+      {cup_thumb}
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">{idx:02d}</span>{escape(c['name'])}</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">{price}</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">{escape(c['neighborhood'])} · {escape(c['loop'])}</div>
+      </div>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">{escape(c['neighborhood'])} · {escape(c['loop'])}</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;">{"".join(stamps)}</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;">{"".join(stamps)}</div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> {escape(c['order'])}</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">{escape(c['verdict'])}</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="{escape(c['maps_url'])}" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      {lc_action}
+      <a class="text-link" style="font-size:13px;" href="{escape(c['maps_url'])}" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 """)
@@ -1272,19 +1583,46 @@ def render_bangkok(cafes, links):
   </div>
 </section>
 
+<div class="lc-banner">
+  <div>
+    <span class="kicker" style="margin-bottom:2px;display:block;">Companion Archive · Latte City</span>
+    <span style="font-size:14px;color:#4a453e;">23 of these 27 Bangkok stops have overhead RAW latte cutouts, 2 to 5 second silent café films, and map pins.</span>
+  </div>
+  <div class="lc-banner-links">
+    <a class="btn subtle" href="{lc_site}/bangkok/" target="_blank" rel="noopener">23 Bangkok Cups on Latte City &#8599;</a>
+    <a class="btn subtle" href="{lc_site}/map/?city=Bangkok" target="_blank" rel="noopener">Interactive Bangkok Map &#8599;</a>
+  </div>
+</div>
+
 <div class="filter-bar">
   <div class="filter-inner">
     <input class="search-in" id="cafeSearch" type="search" placeholder="Search café, area, drink...">
     {"".join(fbtns)}
+    <div class="view-switch" role="group" aria-label="View mode">
+      <button class="vbtn active" data-view="cards" type="button">All 27 Details</button>
+      <button class="vbtn" data-view="cups" type="button">Overhead Cups ({len(cup_cards)})</button>
+    </div>
   </div>
 </div>
 
-<div class="band-head">
-  <h2>Bangkok 27-Stop Pocket Index</h2>
-  <span class="mono" style="font-size:12px;color:#4a453e;" id="matchCount">27 STOPS</span>
+<div id="cupGridWrap" hidden>
+  <div class="band-head">
+    <h2>Bangkok Overhead Cups · Latte City View</h2>
+    <span class="mono" style="font-size:12px;color:#4a453e;" id="cupCount">{len(cup_cards)} CUPS</span>
+  </div>
+  <div class="cup-grid" id="cupGrid">
+    {"".join(cup_cards)}
+  </div>
 </div>
-<div class="bkk-grid" id="bkkGrid">
-  {"".join(cells)}
+
+<div id="cardsViewWrap">
+  <div class="band-head">
+    <h2>Bangkok 27-Stop Pocket Index</h2>
+    <span class="mono" style="font-size:12px;color:#4a453e;" id="matchCount">27 STOPS</span>
+  </div>
+  <div class="bkk-grid" id="bkkGrid">
+    {"".join(cells)}
+  </div>
 </div>
 
 <h2>Bangkok Trip Essentials</h2>
@@ -1318,26 +1656,42 @@ def render_bangkok(cafes, links):
 """
     script = """<script>
 (function(){
+  var cardsWrap = document.getElementById('cardsViewWrap');
+  var cupWrap = document.getElementById('cupGridWrap');
   var cells = Array.from(document.querySelectorAll('#bkkGrid .filterable'));
+  var cupCards = Array.from(document.querySelectorAll('#cupGrid .filterable'));
   var btns = Array.from(document.querySelectorAll('.fbtn'));
+  var vbtns = Array.from(document.querySelectorAll('.vbtn'));
   var search = document.getElementById('cafeSearch');
   var countEl = document.getElementById('matchCount');
+  var cupCountEl = document.getElementById('cupCount');
   var mode = 'all';
   var loopVal = '';
 
+  function matches(el, q){
+    var ok = true;
+    if (mode === 'top') ok = el.dataset.tier === 'top';
+    else if (mode === 'work') ok = el.dataset.work === '1';
+    else if (mode === 'loop') ok = el.dataset.loop === loopVal;
+    if (ok && q) ok = el.dataset.search.indexOf(q) !== -1;
+    return ok;
+  }
   function apply(){
     var q = (search.value || '').trim().toLowerCase();
     var shown = 0;
     cells.forEach(function(c){
-      var ok = true;
-      if (mode === 'top') ok = c.dataset.tier === 'top';
-      else if (mode === 'work') ok = c.dataset.work === '1';
-      else if (mode === 'loop') ok = c.dataset.loop === loopVal;
-      if (ok && q) ok = c.dataset.search.indexOf(q) !== -1;
+      var ok = matches(c, q);
       c.style.display = ok ? '' : 'none';
       if (ok) shown++;
     });
     countEl.textContent = shown + ' STOPS';
+    var cShown = 0;
+    cupCards.forEach(function(c){
+      var ok = matches(c, q);
+      c.style.display = ok ? '' : 'none';
+      if (ok) cShown++;
+    });
+    cupCountEl.textContent = cShown + ' CUPS';
   }
   btns.forEach(function(b){
     b.addEventListener('click', function(){
@@ -1346,6 +1700,14 @@ def render_bangkok(cafes, links):
       if (b.dataset.loop) { mode = 'loop'; loopVal = b.dataset.loop; }
       else { mode = b.dataset.filter; loopVal = ''; }
       apply();
+    });
+  });
+  vbtns.forEach(function(v){
+    v.addEventListener('click', function(){
+      vbtns.forEach(function(x){ x.classList.toggle('active', x === v); });
+      var cupsMode = v.dataset.view === 'cups';
+      cupWrap.hidden = !cupsMode;
+      cardsWrap.hidden = cupsMode;
     });
   });
   search.addEventListener('input', apply);
@@ -1360,7 +1722,7 @@ def render_bangkok(cafes, links):
   }
 })();
 </script>"""
-    return page_shell("Bangkok 27 Cafés: Specialty Coffee Atlas", "All 27 specialty cafés visited in Bangkok with prices, orders, and Google Maps links.", "bangkok", body, links, script, mobile_bar_html=mobile_bar)
+    return page_shell("Bangkok 27 Cafés: Specialty Coffee Atlas", "All 27 specialty cafés visited in Bangkok with Latte City overhead cups, prices, orders, and Google Maps links.", "bangkok", body, links, script, mobile_bar_html=mobile_bar)
 
 
 def render_japan_cost(links):
@@ -1565,11 +1927,12 @@ def main():
     tokyo = json.loads((DATA / "tokyo_cafes.json").read_text(encoding="utf-8"))
     bangkok = json.loads((DATA / "bangkok_cafes.json").read_text(encoding="utf-8"))
     gear = json.loads((DATA / "gear.json").read_text(encoding="utf-8"))
+    latte_city = json.loads((DATA / "latte_city.json").read_text(encoding="utf-8"))
 
-    (DIST / "index.html").write_text(render_home(cdn, links), encoding="utf-8")
+    (DIST / "index.html").write_text(render_home(cdn, links, latte_city), encoding="utf-8")
     (DIST / "luts.html").write_text(render_luts(cdn, links), encoding="utf-8")
-    (DIST / "tokyo.html").write_text(render_tokyo(tokyo, cdn, links), encoding="utf-8")
-    (DIST / "bangkok.html").write_text(render_bangkok(bangkok, links), encoding="utf-8")
+    (DIST / "tokyo.html").write_text(render_tokyo(tokyo, cdn, links, latte_city), encoding="utf-8")
+    (DIST / "bangkok.html").write_text(render_bangkok(bangkok, links, latte_city), encoding="utf-8")
     (DIST / "japan-cost.html").write_text(render_japan_cost(links), encoding="utf-8")
     (DIST / "gear.html").write_text(render_gear(gear, cdn, links), encoding="utf-8")
 

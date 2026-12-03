@@ -11,7 +11,8 @@
   },
   "socials": {
     "youtube": "https://www.youtube.com/@justinemmanuelmercado",
-    "tiktok": "https://www.tiktok.com/@brimblyr"
+    "tiktok": "https://www.tiktok.com/@brimblyr",
+    "latte-city": "https://cafe.ejmercado.com"
   },
   "redirects": {
     "resol-asakusa": "https://www.agoda.com/search?city=5085&text=Hotel+Resol+Poshtel+Tokyo+Asakusa",
@@ -34,6 +35,7 @@
     "tokyo-map": "https://travel.ejmercado.com/tokyo",
     "bangkok-map": "https://travel.ejmercado.com/bangkok",
     "all-asia-pass": "https://travel.ejmercado.com/tokyo#pass",
+    "latte-city": "https://cafe.ejmercado.com",
     "tip-jar": "https://buymeacoffee.com"
   }
 }

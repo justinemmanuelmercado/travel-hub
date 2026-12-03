@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Bangkok 27 Cafés: Specialty Coffee Atlas</title>
-<meta name="description" content="All 27 specialty cafés visited in Bangkok with prices, orders, and Google Maps links.">
+<meta name="description" content="All 27 specialty cafés visited in Bangkok with Latte City overhead cups, prices, orders, and Google Maps links.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -368,16 +368,187 @@ body.dark-page .text-link { color: var(--dark-muted); }
 .index-list { border-top: 1px solid var(--line); background: var(--surface); }
 .index-row {
   display: grid;
-  grid-template-columns: 42px 1.25fr 1fr 1.6fr 96px;
+  grid-template-columns: 36px 56px 1.25fr 1fr 1.45fr 116px;
   gap: 14px;
   padding: 14px 16px;
   border-bottom: 1px solid var(--line);
   border-left: 1px solid var(--line);
   border-right: 1px solid var(--line);
-  align-items: start;
+  align-items: center;
 }
 .index-num { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--muted); }
 .index-price { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 600; text-align: right; white-space: nowrap; }
+.row-cup-link { display: inline-flex; align-items: center; justify-content: center; }
+.row-cup {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: var(--recess);
+  padding: 4px;
+  flex-shrink: 0;
+  transition: transform 0.35s ease;
+}
+.index-row:hover .row-cup, .bkk-cell:hover .row-cup { transform: rotate(-14deg); }
+.row-cup-empty {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px dashed var(--line);
+  background: var(--bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.lc-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  margin-top: 20px;
+}
+.lc-banner-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.cup-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.cup-card {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  text-decoration: none;
+  color: inherit;
+}
+.cup-card:hover { opacity: 1; }
+.cup-card:hover .cup-title { text-decoration: underline; text-underline-offset: 3px; }
+.cup-tile {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 13%;
+  background: var(--recess);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.cup-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.45s ease;
+}
+.cup-card:hover .cup-tile img { transform: rotate(-12deg) scale(0.97); }
+.cup-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+}
+.cup-badge.top { background: var(--ink); color: var(--bg); }
+.cup-film {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  padding: 2px 6px;
+  background: rgba(20, 18, 16, 0.82);
+  color: #faf8f4;
+}
+.cup-meta {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.cup-title { font-size: 15px; font-weight: 600; line-height: 1.3; margin: 0; }
+.cup-sub { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); }
+.cup-order { font-size: 13.5px; color: var(--muted); margin: 2px 0 0; }
+.cup-cta {
+  margin-top: auto;
+  padding-top: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  color: var(--accent);
+}
+.cup-portal {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 22px;
+  background: var(--ink);
+  color: var(--bg);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.cup-portal:hover { opacity: 0.96; }
+.portal-thumbs { display: flex; align-items: center; }
+.portal-thumbs img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--recess);
+  padding: 3px;
+  margin-left: -10px;
+  border: 2px solid var(--ink);
+  object-fit: contain;
+}
+.portal-thumbs img:first-child { margin-left: 0; }
+.view-switch {
+  display: inline-flex;
+  margin-left: auto;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.vbtn {
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: inherit;
+}
+.vbtn.active { background: var(--ink); color: var(--bg); }
+.card-actions {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.bkk-top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.bkk-top-meta { flex: 1; min-width: 0; }
 
 .bkk-grid {
   display: grid;
@@ -688,10 +859,10 @@ body.dark-page footer.site-foot {
   .strip-3, .stays-grid, .dark-grid-3, .photo-band-grid { grid-template-columns: 1fr; }
   .strip-cell { border-right: 0; border-bottom: 1px solid var(--line); }
   .strip-cell:last-child { border-bottom: 0; }
-  .proof-4 { grid-template-columns: repeat(2, 1fr); }
+  .proof-4, .cup-grid { grid-template-columns: repeat(2, 1fr); }
   .bkk-grid { grid-template-columns: 1fr; }
-  .index-row { grid-template-columns: 34px 1fr 78px; gap: 8px; }
-  .index-row .col-hide { display: none; }
+  .index-row { grid-template-columns: 48px 1fr 94px; gap: 10px; }
+  .index-row .col-hide, .index-row .index-num { display: none; }
   .spec-row { grid-template-columns: 1fr; gap: 10px; }
 }
 @media (max-width: 640px) {
@@ -701,11 +872,12 @@ body.dark-page footer.site-foot {
   .nav-row { flex-direction: column; align-items: stretch; padding: 12px 0; gap: 10px; }
   .nav-links {
     display: grid;
-    grid-template-columns: repeat(5, auto);
+    grid-template-columns: repeat(6, auto);
     justify-content: space-between;
-    gap: 6px;
-    font-size: 13px;
+    gap: 4px;
+    font-size: 12.5px;
   }
+  .view-switch { margin-left: 0; }
   .nav-full { display: none; }
   .nav-short { display: inline; }
   .filter-bar { top: 0; padding: 8px 0; }
@@ -719,7 +891,7 @@ body.dark-page footer.site-foot {
 <header class="site-head">
   <div class="wrap nav-row">
     <a class="brand" href="/">Justin · Field Notes</a>
-    <nav class="nav-links"><a href="/tokyo" class=""><span class="nav-full">Tokyo 32</span><span class="nav-short">Tokyo</span></a><a href="/bangkok" class="active"><span class="nav-full">Bangkok 27</span><span class="nav-short">Bangkok</span></a><a href="/japan-cost" class=""><span class="nav-full">Japan Cost</span><span class="nav-short">Cost</span></a><a href="/luts" class=""><span class="nav-full">LUTs & Presets</span><span class="nav-short">LUTs</span></a><a href="/gear" class=""><span class="nav-full">Gear</span><span class="nav-short">Gear</span></a></nav>
+    <nav class="nav-links"><a href="/tokyo" class=""><span class="nav-full">Tokyo 32</span><span class="nav-short">Tokyo</span></a><a href="/bangkok" class="active"><span class="nav-full">Bangkok 27</span><span class="nav-short">Bangkok</span></a><a href="https://cafe.ejmercado.com" class="" target="_blank" rel="noopener"><span class="nav-full">Latte City &#8599;</span><span class="nav-short">Cafés &#8599;</span></a><a href="/japan-cost" class=""><span class="nav-full">Japan Cost</span><span class="nav-short">Cost</span></a><a href="/luts" class=""><span class="nav-full">LUTs & Presets</span><span class="nav-short">LUTs</span></a><a href="/gear" class=""><span class="nav-full">Gear</span><span class="nav-short">Gear</span></a></nav>
   </div>
 </header>
 <main class="wrap">
@@ -741,397 +913,908 @@ body.dark-page footer.site-foot {
   </div>
 </section>
 
+<div class="lc-banner">
+  <div>
+    <span class="kicker" style="margin-bottom:2px;display:block;">Companion Archive · Latte City</span>
+    <span style="font-size:14px;color:#4a453e;">23 of these 27 Bangkok stops have overhead RAW latte cutouts, 2 to 5 second silent café films, and map pins.</span>
+  </div>
+  <div class="lc-banner-links">
+    <a class="btn subtle" href="https://cafe.ejmercado.com/bangkok/" target="_blank" rel="noopener">23 Bangkok Cups on Latte City &#8599;</a>
+    <a class="btn subtle" href="https://cafe.ejmercado.com/map/?city=Bangkok" target="_blank" rel="noopener">Interactive Bangkok Map &#8599;</a>
+  </div>
+</div>
+
 <div class="filter-bar">
   <div class="filter-inner">
     <input class="search-in" id="cafeSearch" type="search" placeholder="Search café, area, drink...">
     <button class="fbtn active" data-filter="all">All (27)</button><button class="fbtn" data-filter="top">Top Picks</button><button class="fbtn" data-filter="work">Laptop OK</button><button class="fbtn" data-loop="Ari">Ari</button><button class="fbtn" data-loop="Central &amp; Ratchathewi">Central &amp; Ratchathewi</button><button class="fbtn" data-loop="Chinatown &amp; Talat Noi">Chinatown &amp; Talat Noi</button><button class="fbtn" data-loop="North Bangkok &amp; Lat Phrao">North Bangkok &amp; Lat Phrao</button><button class="fbtn" data-loop="Sukhumvit &amp; Asok">Sukhumvit &amp; Asok</button><button class="fbtn" data-loop="Thong Lo &amp; Phrom Phong">Thong Lo &amp; Phrom Phong</button>
+    <div class="view-switch" role="group" aria-label="View mode">
+      <button class="vbtn active" data-view="cards" type="button">All 27 Details</button>
+      <button class="vbtn" data-view="cups" type="button">Overhead Cups (23)</button>
+    </div>
   </div>
 </div>
 
-<div class="band-head">
-  <h2>Bangkok 27-Stop Pocket Index</h2>
-  <span class="mono" style="font-size:12px;color:#4a453e;" id="matchCount">27 STOPS</span>
-</div>
-<div class="bkk-grid" id="bkkGrid">
-  
-  <article class="bkk-cell filterable" data-tier="top" data-work="0" data-loop="Sukhumvit &amp; Asok" data-search="wwaportal sukhumvit 19, asok sukhumvit &amp; asok dirty patagonia best dirty latte i had in bangkok, bar none. spotless all-white clinic aesthetic with baristas in white lab coats; layered espresso-milk-espresso finish served with sparkling water.">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">01</span>WWAPORTAL</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿175</span>
+<div id="cupGridWrap" hidden>
+  <div class="band-head">
+    <h2>Bangkok Overhead Cups · Latte City View</h2>
+    <span class="mono" style="font-size:12px;color:#4a453e;" id="cupCount">23 CUPS</span>
+  </div>
+  <div class="cup-grid" id="cupGrid">
+    
+  <a class="cup-card filterable" href="https://cafe.ejmercado.com/cafe/wwaportal/" target="_blank" rel="noopener" data-tier="top" data-work="0" data-loop="Sukhumvit &amp; Asok" data-search="wwaportal sukhumvit 19, asok sukhumvit &amp; asok dirty patagonia best dirty latte i had in bangkok, bar none. spotless all-white clinic aesthetic with baristas in white lab coats; layered espresso-milk-espresso finish served with sparkling water.">
+    <div class="cup-tile">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-04-wwaportal-pic-3607-wb-bd45bee54a-480.webp" alt="Dirty Patagonia at WWAPORTAL" width="480" height="480" loading="lazy" decoding="async">
+      <span class="cup-badge top">&#9733; Top pick</span>
+      <span class="cup-film">FILM</span>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">Sukhumvit 19, Asok · Sukhumvit &amp; Asok</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp top">TOP PICK</span></div>
+    <div class="cup-meta">
+      <h3 class="cup-title">WWAPORTAL</h3>
+      <div class="cup-sub">Sukhumvit 19, Asok · Sukhumvit &amp; Asok</div>
+      <p class="cup-order">Dirty Patagonia · ฿175</p>
+      <span class="cup-cta">Cup &amp; film on Latte City &#8599;</span>
+    </div>
+  </a>
+
+  <a class="cup-card filterable" href="https://cafe.ejmercado.com/cafe/ceresia-coffee-roasters/" target="_blank" rel="noopener" data-tier="top" data-work="1" data-loop="Sukhumvit &amp; Asok" data-search="ceresia coffee roasters sukhumvit 41, phrom phong sukhumvit &amp; asok oat latte the first café i go to every time i land in bangkok. laid out like a welcoming house with a big communal table, wall of freshly roasted beans, and a nutty, chocolatey oat latte.">
+    <div class="cup-tile">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-24-ceresia-coffee-roasters-pic-3292-wb-ae3ca6bc74-480.webp" alt="Plain latte at Ceresia Coffee Roasters" width="480" height="480" loading="lazy" decoding="async">
+      <span class="cup-badge">Worth a visit</span>
+      <span class="cup-film">FILM</span>
+    </div>
+    <div class="cup-meta">
+      <h3 class="cup-title">Ceresia Coffee Roasters</h3>
+      <div class="cup-sub">Sukhumvit 41, Phrom Phong · Sukhumvit &amp; Asok</div>
+      <p class="cup-order">Plain latte · ฿150</p>
+      <span class="cup-cta">Cup &amp; film on Latte City &#8599;</span>
+    </div>
+  </a>
+
+  <a class="cup-card filterable" href="https://cafe.ejmercado.com/cafe/the-first-coffee-roasters/" target="_blank" rel="noopener" data-tier="top" data-work="1" data-loop="North Bangkok &amp; Lat Phrao" data-search="the first espresso roaster vibhavadi soi 2, din daeng north bangkok &amp; lat phrao hot latte (lightest roast #1) &amp; cheesecake unpolished, deeply local hidden gem packed with students. at 80 thb it was one of the cheapest and best lattes of the trip, sweet toffee and cocoa with zero bitterness (skip the dark #5 roast).">
+    <div class="cup-tile">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-06-the-first-espresso-roasters-pic-3724-wb-5b550bf7bf-480.webp" alt="Medium café latte at The First Espresso Roasters" width="480" height="480" loading="lazy" decoding="async">
+      <span class="cup-badge top">&#9733; Top pick</span>
+      <span class="cup-film">FILM</span>
+    </div>
+    <div class="cup-meta">
+      <h3 class="cup-title">The First Espresso Roasters</h3>
+      <div class="cup-sub">Vibhavadi Soi 2, Din Daeng · North Bangkok &amp; Lat Phrao</div>
+      <p class="cup-order">Medium café latte · ฿80</p>
+      <span class="cup-cta">Cup &amp; film on Latte City &#8599;</span>
+    </div>
+  </a>
+
+  <a class="cup-card filterable" href="https://cafe.ejmercado.com/cafe/hacking-coffee/" target="_blank" rel="noopener" data-tier="top" data-work="1" data-loop="North Bangkok &amp; Lat Phrao" data-search="hacking coffee flagship wang hin 63, lat phrao north bangkok &amp; lat phrao medium-roast latte (85 thb) &amp; yemen dirty latte (155 thb) massive brutalist space with circuit-board columns, bean smelling stations, and shockingly affordable 85 thb lattes. far from central sukhumvit, completely worth the half-day trip.">
+    <div class="cup-tile">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-06-hacking-coffee-pic-3707-wb-6c05de0aa9-480.webp" alt="Café latte at Hacking Coffee Flagship" width="480" height="480" loading="lazy" decoding="async">
+      <span class="cup-badge top">&#9733; Top pick</span>
+      <span class="cup-film">FILM</span>
+    </div>
+    <div class="cup-meta">
+      <h3 class="cup-title">Hacking Coffee Flagship</h3>
+      <div class="cup-sub">Wang Hin 63, Lat Phrao · North Bangkok &amp; Lat Phrao</div>
+      <p class="cup-order">Café latte · ฿85</p>
+      <span class="cup-cta">Cup &amp; film on Latte City &#8599;</span>
+    </div>
+  </a>
+
+  <a class="cup-card filterable" href="https://cafe.ejmercado.com/cafe/poonypoonypoony/" target="_blank" rel="noopener" data-tier="top" data-work="1" data-loop="North Bangkok &amp; Lat Phrao" data-search="poony poony coffee sutthisan, huai khwang north bangkok &amp; lat phrao dirty latte &amp; ham sandwich quirky residential brunch-and-coffee hideout best reached by grab. cozy couches, fast wi-fi, great dirty latte, and easily one of the best ham sandwiches i have ever had.">
+    <div class="cup-tile">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-05-poonypoonypoony-pic-3690-wb-a7306cba7e-480.webp" alt="Dirty latte at Poonypoonypoony" width="480" height="480" loading="lazy" decoding="async">
+      <span class="cup-badge">Worth a visit</span>
+      <span class="cup-film">FILM</span>
+    </div>
+    <div class="cup-meta">
+      <h3 class="cup-title">Poonypoonypoony</h3>
+      <div class="cup-sub">Sutthisan, Huai Khwang · North Bangkok &amp; Lat Phrao</div>
+      <p class="cup-order">Dirty latte · ฿100</p>
+      <span class="cup-cta">Cup &amp; film on Latte City &#8599;</span>
+    </div>
+  </a>
+
+  <a class="cup-card filterable" href="https://cafe.ejmercado.com/cafe/la-cabra/" target="_blank" rel="noopener" data-tier="top" data-work="1" data-loop="Chinatown &amp; Talat Noi" data-search="la cabra talat noi chinatown &amp; talat noi hot latte dimly lit, beautifully designed danish roaster in talat noi. memorable floral light-roast latte with creamy milk and plenty of back-room seating.">
+    <div class="cup-tile">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-03-la-cabra-pic-3572-wb-11a2896176-480.webp" alt="Hot latte at La Cabra Coffee" width="480" height="480" loading="lazy" decoding="async">
+      <span class="cup-badge">Worth a visit</span>
+      <span class="cup-film">FILM</span>
+    </div>
+    <div class="cup-meta">
+      <h3 class="cup-title">La Cabra Coffee</h3>
+      <div class="cup-sub">Talat Noi · Chinatown &amp; Talat Noi</div>
+      <p class="cup-order">Hot latte · ฿170-175</p>
+      <span class="cup-cta">Cup &amp; film on Latte City &#8599;</span>
+    </div>
+  </a>
+
+  <a class="cup-card filterable" href="https://cafe.ejmercado.com/cafe/piccolo-viccolo/" target="_blank" rel="noopener" data-tier="top" data-work="0" data-loop="Central &amp; Ratchathewi" data-search="piccolo vicolo ratchathewi central &amp; ratchathewi light-roast oat latte &amp; blueberry cheesecake rare aesthetic hotspot where the coffee actually lives up to the photos. light-roast oat latte tasted like creamy cereal milk; great little shops right beside it.">
+    <div class="cup-tile">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-07-piccolo-viccolo-pic-3752-wb-b774e8b927-480.webp" alt="Oat latte at Piccolo Viccolo" width="480" height="480" loading="lazy" decoding="async">
+      <span class="cup-badge">Worth a visit</span>
+      <span class="cup-film">FILM</span>
+    </div>
+    <div class="cup-meta">
+      <h3 class="cup-title">Piccolo Viccolo</h3>
+      <div class="cup-sub">Ratchathewi · Central &amp; Ratchathewi</div>
+      <p class="cup-order">Oat latte · ฿120-140</p>
+      <span class="cup-cta">Cup &amp; film on Latte City &#8599;</span>
+    </div>
+  </a>
+
+  <a class="cup-card filterable" href="https://cafe.ejmercado.com/cafe/terroir/" target="_blank" rel="noopener" data-tier="top" data-work="0" data-loop="Chinatown &amp; Talat Noi" data-search="terroir song wat road, chinatown chinatown &amp; talat noi filter of the day &amp; milk coffee first truly bright, fruity coffee i tasted in bangkok, lychee and cherry notes that drank almost like sweet fruit juice.">
+    <div class="cup-tile">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-30-terroir-pic-3488-wb-6173a7cef4-480.webp" alt="Milk coffee at Terroir" width="480" height="480" loading="lazy" decoding="async">
+      <span class="cup-badge">Worth a visit</span>
+      <span class="cup-film">FILM</span>
+    </div>
+    <div class="cup-meta">
+      <h3 class="cup-title">Terroir</h3>
+      <div class="cup-sub">Song Wat Road, Chinatown · Chinatown &amp; Talat Noi</div>
+      <p class="cup-order">Milk coffee</p>
+      <span class="cup-cta">Cup &amp; film on Latte City &#8599;</span>
+    </div>
+  </a>
+
+  <a class="cup-card filterable" href="https://cafe.ejmercado.com/cafe/paga-microroastery/" target="_blank" rel="noopener" data-tier="good" data-work="0" data-loop="Thong Lo &amp; Phrom Phong" data-search="paga microroastery sukhumvit 31, phrom phong thong lo &amp; phrom phong hot latte minimalist white-and-chrome roastery built for sitting, sipping, and leaving rather than laptop work. floral, fragrant espresso with thick creamy milk.">
+    <div class="cup-tile">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-05-paga-microroastery-pic-3676-wb-d3a1206b3f-480.webp" alt="Latte at Paga Microroastery" width="480" height="480" loading="lazy" decoding="async">
+      <span class="cup-badge">Worth a visit</span>
+      <span class="cup-film">FILM</span>
+    </div>
+    <div class="cup-meta">
+      <h3 class="cup-title">Paga Microroastery</h3>
+      <div class="cup-sub">Sukhumvit 31, Phrom Phong · Thong Lo &amp; Phrom Phong</div>
+      <p class="cup-order">Latte · ฿150</p>
+      <span class="cup-cta">Cup &amp; film on Latte City &#8599;</span>
+    </div>
+  </a>
+
+  <a class="cup-card filterable" href="https://cafe.ejmercado.com/cafe/nana-coffee-roasters-ari/" target="_blank" rel="noopener" data-tier="good" data-work="0" data-loop="Ari" data-search="nana coffee roasters ari ari ari dirty latte busy garden space with loud music and fast-moving lines. dark-chocolatey roast balanced smoothly by sweet creamy milk; not built for laptops.">
+    <div class="cup-tile">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-29-nana-coffee-roasters-pic-3449-wb-3450a0f3b9-480.webp" alt="Dirty latte at Nana Coffee Roasters, Ari" width="480" height="480" loading="lazy" decoding="async">
+      <span class="cup-badge">Worth a visit</span>
+      <span class="cup-film">FILM</span>
+    </div>
+    <div class="cup-meta">
+      <h3 class="cup-title">Nana Coffee Roasters, Ari</h3>
+      <div class="cup-sub">Ari · Ari</div>
+      <p class="cup-order">Dirty latte · ฿150</p>
+      <span class="cup-cta">Cup &amp; film on Latte City &#8599;</span>
+    </div>
+  </a>
+
+  <a class="cup-card filterable" href="https://cafe.ejmercado.com/cafe/kaizen-espresso-bar/" target="_blank" rel="noopener" data-tier="good" data-work="0" data-loop="Thong Lo &amp; Phrom Phong" data-search="kaizen espresso bar sukhumvit 49, thong lo thong lo &amp; phrom phong classic dirty latte quiet bar-style interior with chilled glasses and rich dark-chocolate espresso. stick to the regular dirty latte, the lavender version is too sweet.">
+    <div class="cup-tile">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-01-kaizen-espresso-bar-pic-3534-wb-f825289092-480.webp" alt="Dirty latte at Kaizen Espresso Bar" width="480" height="480" loading="lazy" decoding="async">
+      <span class="cup-badge">Worth a visit</span>
+      <span class="cup-film">FILM</span>
+    </div>
+    <div class="cup-meta">
+      <h3 class="cup-title">Kaizen Espresso Bar</h3>
+      <div class="cup-sub">Sukhumvit 49, Thong Lo · Thong Lo &amp; Phrom Phong</div>
+      <p class="cup-order">Dirty latte · ฿130</p>
+      <span class="cup-cta">Cup &amp; film on Latte City &#8599;</span>
+    </div>
+  </a>
+
+  <a class="cup-card filterable" href="https://cafe.ejmercado.com/cafe/song-wat-coffee-roasters/" target="_blank" rel="noopener" data-tier="good" data-work="1" data-loop="Chinatown &amp; Talat Noi" data-search="song wat coffee roasters song wat road, chinatown chinatown &amp; talat noi dirty latte wide roastery space good for working, serving a smooth nutty dirty latte cooled with frozen milk chunks.">
+    <div class="cup-tile">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-30-song-wat-coffee-roasters-pic-3521-wb-cb515f48fd-480.webp" alt="Dirty latte at Song Wat Coffee Roasters" width="480" height="480" loading="lazy" decoding="async">
+      
+      <span class="cup-film">FILM</span>
+    </div>
+    <div class="cup-meta">
+      <h3 class="cup-title">Song Wat Coffee Roasters</h3>
+      <div class="cup-sub">Song Wat Road, Chinatown · Chinatown &amp; Talat Noi</div>
+      <p class="cup-order">Dirty latte · ฿150</p>
+      <span class="cup-cta">Cup &amp; film on Latte City &#8599;</span>
+    </div>
+  </a>
+
+  <a class="cup-card filterable" href="https://cafe.ejmercado.com/cafe/lilou-and-laliart/" target="_blank" rel="noopener" data-tier="good" data-work="1" data-loop="Ari" data-search="lilou &amp; laliart ari samphan 10, ari ari hot latte &amp; sourdough brutalist design meets artisan sourdough bakery with cool stationery and merch. go for the bread and atmosphere alongside a solid 100 thb latte.">
+    <div class="cup-tile">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-29-lilou-and-laliart-pic-3469-wb-2f995be4e8-480.webp" alt="Hot latte at Lilou and Laliart" width="480" height="480" loading="lazy" decoding="async">
+      
+      <span class="cup-film">FILM</span>
+    </div>
+    <div class="cup-meta">
+      <h3 class="cup-title">Lilou and Laliart</h3>
+      <div class="cup-sub">Ari Samphan 10, Ari · Ari</div>
+      <p class="cup-order">Hot latte · ฿100</p>
+      <span class="cup-cta">Cup &amp; film on Latte City &#8599;</span>
+    </div>
+  </a>
+
+  <a class="cup-card filterable" href="https://cafe.ejmercado.com/cafe/cum-coffee-thong-lo/" target="_blank" rel="noopener" data-tier="good" data-work="1" data-loop="Thong Lo &amp; Phrom Phong" data-search="cum coffee the office, thong lo thong lo &amp; phrom phong hot latte provocative name tucked inside a polished co-working complex with free wi-fi, outlets, and spacious outdoor seating. very nutty medium-dark latte.">
+    <div class="cup-tile">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-01-cum-coffee-pic-3548-wb-953e83d6a4-480.webp" alt="Hot latte at Cum Coffee, Thong Lo" width="480" height="480" loading="lazy" decoding="async">
+      
+      <span class="cup-film">FILM</span>
+    </div>
+    <div class="cup-meta">
+      <h3 class="cup-title">Cum Coffee, Thong Lo</h3>
+      <div class="cup-sub">The Office, Thong Lo · Thong Lo &amp; Phrom Phong</div>
+      <p class="cup-order">Hot latte · ฿140</p>
+      <span class="cup-cta">Cup &amp; film on Latte City &#8599;</span>
+    </div>
+  </a>
+
+  <a class="cup-card filterable" href="https://cafe.ejmercado.com/cafe/sarnies-roastery/" target="_blank" rel="noopener" data-tier="good" data-work="1" data-loop="Central &amp; Ratchathewi" data-search="sarnies roastery soi ton son, chit lom central &amp; ratchathewi dirty latte &amp; reuben sandwich brunch restaurant first, coffee second, with laptop-friendly seating and indie music. pricey food (460 thb reuben) but genuinely delicious alongside a nutty dirty latte.">
+    <div class="cup-tile">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-26-sarnies-roastery-pic-3337-wb-a21ca24fde-480.webp" alt="Dirty latte at Sarnies Roastery" width="480" height="480" loading="lazy" decoding="async">
+      
+      <span class="cup-film">FILM</span>
+    </div>
+    <div class="cup-meta">
+      <h3 class="cup-title">Sarnies Roastery</h3>
+      <div class="cup-sub">Soi Ton Son, Chit Lom · Central &amp; Ratchathewi</div>
+      <p class="cup-order">Dirty latte · ฿140</p>
+      <span class="cup-cta">Cup &amp; film on Latte City &#8599;</span>
+    </div>
+  </a>
+
+  <a class="cup-card filterable" href="https://cafe.ejmercado.com/cafe/rise-coffee-flagship/" target="_blank" rel="noopener" data-tier="good" data-work="1" data-loop="Central &amp; Ratchathewi" data-search="rise coffee flagship mahatun plaza, phloen chit central &amp; ratchathewi regular dirty latte (or dirty cereal killer) wide open space built around a central barista island. the dirty cereal killer leans dessert-sweet; order a classic dirty latte to taste their nutty chocolatey espresso.">
+    <div class="cup-tile">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-04-rise-coffee-flagship-pic-3643-wb-b3c99e8f09-480.webp" alt="Dirty Cereal Killer at Rise Coffee Flagship" width="480" height="480" loading="lazy" decoding="async">
+      
+      <span class="cup-film">FILM</span>
+    </div>
+    <div class="cup-meta">
+      <h3 class="cup-title">Rise Coffee Flagship</h3>
+      <div class="cup-sub">Mahatun Plaza, Phloen Chit · Central &amp; Ratchathewi</div>
+      <p class="cup-order">Dirty Cereal Killer</p>
+      <span class="cup-cta">Cup &amp; film on Latte City &#8599;</span>
+    </div>
+  </a>
+
+  <a class="cup-card filterable" href="https://cafe.ejmercado.com/cafe/as-is-coffee/" target="_blank" rel="noopener" data-tier="okay" data-work="0" data-loop="Chinatown &amp; Talat Noi" data-search="as is coffee hua lamphong chinatown &amp; talat noi light-roast latte &amp; bagel sandwich cool retro-diner aesthetic with cakes and sandwiches. friendly staff, though the light-roast iced latte was a bit subtle.">
+    <div class="cup-tile">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-03-as-is-coffee-pic-3595-wb-ce27f49fec-480.webp" alt="Iced latte (hot latte ordered) at As Is Coffee" width="480" height="480" loading="lazy" decoding="async">
+      
+      <span class="cup-film">FILM</span>
+    </div>
+    <div class="cup-meta">
+      <h3 class="cup-title">As Is Coffee</h3>
+      <div class="cup-sub">Hua Lamphong · Chinatown &amp; Talat Noi</div>
+      <p class="cup-order">Iced latte (hot latte ordered) · ฿105</p>
+      <span class="cup-cta">Cup &amp; film on Latte City &#8599;</span>
+    </div>
+  </a>
+
+  <a class="cup-card filterable" href="https://cafe.ejmercado.com/cafe/chata-specialty-coffee/" target="_blank" rel="noopener" data-tier="okay" data-work="0" data-loop="Chinatown &amp; Talat Noi" data-search="chata specialty coffee baan 2459, chinatown chinatown &amp; talat noi house latte calm open-air garden courtyard in chinatown for 90 thb. pleasant atmosphere on mild days, skip if raining or midday heat.">
+    <div class="cup-tile">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-03-chata-specialty-coffee-pic-3563-wb-fae322d32e-480.webp" alt="Latte at Chata Specialty Coffee" width="480" height="480" loading="lazy" decoding="async">
+      
+      <span class="cup-film">FILM</span>
+    </div>
+    <div class="cup-meta">
+      <h3 class="cup-title">Chata Specialty Coffee</h3>
+      <div class="cup-sub">Baan 2459, Chinatown · Chinatown &amp; Talat Noi</div>
+      <p class="cup-order">Latte · ฿90</p>
+      <span class="cup-cta">Cup &amp; film on Latte City &#8599;</span>
+    </div>
+  </a>
+
+  <a class="cup-card filterable" href="https://cafe.ejmercado.com/cafe/ristr8to/" target="_blank" rel="noopener" data-tier="okay" data-work="0" data-loop="Chinatown &amp; Talat Noi" data-search="ristr8to song wat road, chinatown chinatown &amp; talat noi dirty latte dim, moody little shop with cool merch on song wat road; default beans ran too bitter for my preference.">
+    <div class="cup-tile">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-30-ristr8to-pic-3510-wb-09fc68451c-480.webp" alt="Dirty latte at Ristr8to" width="480" height="480" loading="lazy" decoding="async">
+      
+      <span class="cup-film">FILM</span>
+    </div>
+    <div class="cup-meta">
+      <h3 class="cup-title">Ristr8to</h3>
+      <div class="cup-sub">Song Wat Road, Chinatown · Chinatown &amp; Talat Noi</div>
+      <p class="cup-order">Dirty latte · ฿128</p>
+      <span class="cup-cta">Cup &amp; film on Latte City &#8599;</span>
+    </div>
+  </a>
+
+  <a class="cup-card filterable" href="https://cafe.ejmercado.com/cafe/roots-saladaeng/" target="_blank" rel="noopener" data-tier="okay" data-work="1" data-loop="Central &amp; Ratchathewi" data-search="roots the commons, sala daeng central &amp; ratchathewi house latte easy stop inside the commons sala daeng, though the default latte leaned darker and more bitter than i prefer.">
+    <div class="cup-tile">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-28-roots-pic-3421-wb-19cdc28861-480.webp" alt="Latte at Roots, Saladaeng" width="480" height="480" loading="lazy" decoding="async">
+      
+      <span class="cup-film">FILM</span>
+    </div>
+    <div class="cup-meta">
+      <h3 class="cup-title">Roots, Saladaeng</h3>
+      <div class="cup-sub">The Commons, Sala Daeng · Central &amp; Ratchathewi</div>
+      <p class="cup-order">Latte · ฿130</p>
+      <span class="cup-cta">Cup &amp; film on Latte City &#8599;</span>
+    </div>
+  </a>
+
+  <a class="cup-card filterable" href="https://cafe.ejmercado.com/cafe/roast-emquartier/" target="_blank" rel="noopener" data-tier="okay" data-work="0" data-loop="Sukhumvit &amp; Asok" data-search="roast emquartier, phrom phong sukhumvit &amp; asok eggs benedict (skip espresso) go here for the brunch and house bread with butter, not for specialty espresso, the roast was too dark.">
+    <div class="cup-tile">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-27-roast-pic-3375-wb-d8f9f0a4b9-480.webp" alt="Dirty latte at Roast, EmQuartier" width="480" height="480" loading="lazy" decoding="async">
+      
+      <span class="cup-film">FILM</span>
+    </div>
+    <div class="cup-meta">
+      <h3 class="cup-title">Roast, EmQuartier</h3>
+      <div class="cup-sub">EmQuartier, Phrom Phong · Sukhumvit &amp; Asok</div>
+      <p class="cup-order">Dirty latte</p>
+      <span class="cup-cta">Cup &amp; film on Latte City &#8599;</span>
+    </div>
+  </a>
+
+  <a class="cup-card filterable" href="https://cafe.ejmercado.com/cafe/wanwanwan-coffee/" target="_blank" rel="noopener" data-tier="okay" data-work="0" data-loop="North Bangkok &amp; Lat Phrao" data-search="wanwan coffee roasters nak niwat, lat phrao north bangkok &amp; lat phrao wanwan dirty two-floor neighborhood roaster off the main road; sweet milk and slightly over-extracted bitter shot on my visit.">
+    <div class="cup-tile">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-05-wanwanwan-coffee-pic-3700-wb-3e57c6f6b4-480.webp" alt="Latte at WANWAN Coffee Roasters" width="480" height="480" loading="lazy" decoding="async">
+      
+      <span class="cup-film">FILM</span>
+    </div>
+    <div class="cup-meta">
+      <h3 class="cup-title">WANWAN Coffee Roasters</h3>
+      <div class="cup-sub">Nak Niwat, Lat Phrao · North Bangkok &amp; Lat Phrao</div>
+      <p class="cup-order">Latte</p>
+      <span class="cup-cta">Cup &amp; film on Latte City &#8599;</span>
+    </div>
+  </a>
+
+  <a class="cup-card filterable" href="https://cafe.ejmercado.com/cafe/cavernes/" target="_blank" rel="noopener" data-tier="okay" data-work="0" data-loop="Central &amp; Ratchathewi" data-search="cavernes yen akat, sathorn central &amp; ratchathewi haircut &amp; facial (iced coffee included) really a top-tier barbershop and facial spa rather than a café, fantastic haircut, forgettable complimentary iced coffee.">
+    <div class="cup-tile">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-28-cavernes-pic-3404-wb-a84d232327-480.webp" alt="Iced latte at Cavernes" width="480" height="480" loading="lazy" decoding="async">
+      
+      <span class="cup-film">FILM</span>
+    </div>
+    <div class="cup-meta">
+      <h3 class="cup-title">Cavernes</h3>
+      <div class="cup-sub">Yen Akat, Sathorn · Central &amp; Ratchathewi</div>
+      <p class="cup-order">Iced latte</p>
+      <span class="cup-cta">Cup &amp; film on Latte City &#8599;</span>
+    </div>
+  </a>
+
+  </div>
+</div>
+
+<div id="cardsViewWrap">
+  <div class="band-head">
+    <h2>Bangkok 27-Stop Pocket Index</h2>
+    <span class="mono" style="font-size:12px;color:#4a453e;" id="matchCount">27 STOPS</span>
+  </div>
+  <div class="bkk-grid" id="bkkGrid">
+    
+  <article class="bkk-cell filterable" data-tier="top" data-work="0" data-loop="Sukhumvit &amp; Asok" data-search="wwaportal sukhumvit 19, asok sukhumvit &amp; asok dirty patagonia best dirty latte i had in bangkok, bar none. spotless all-white clinic aesthetic with baristas in white lab coats; layered espresso-milk-espresso finish served with sparkling water.">
+    <div class="bkk-top">
+      <a class="row-cup-link" href="https://cafe.ejmercado.com/cafe/wwaportal/" target="_blank" rel="noopener" title="Open WWAPORTAL on Latte City"><img class="row-cup" src="https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-04-wwaportal-pic-3607-wb-bd45bee54a-160.webp" alt="Dirty Patagonia at WWAPORTAL" width="48" height="48" loading="lazy" decoding="async"></a>
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">01</span>WWAPORTAL</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿175</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">Sukhumvit 19, Asok · Sukhumvit &amp; Asok</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"><span class="stamp top">TOP PICK</span></div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Dirty Patagonia</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">Best dirty latte I had in Bangkok, bar none. Spotless all-white clinic aesthetic with baristas in white lab coats; layered espresso-milk-espresso finish served with sparkling water.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=WWAPORTAL+Sukhumvit+19+Bangkok" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      <a class="text-link" style="font-size:13px;color:var(--accent);" href="https://cafe.ejmercado.com/cafe/wwaportal/" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>
+      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=WWAPORTAL+Sukhumvit+19+Bangkok" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 
   <article class="bkk-cell filterable" data-tier="top" data-work="1" data-loop="Sukhumvit &amp; Asok" data-search="ceresia coffee roasters sukhumvit 41, phrom phong sukhumvit &amp; asok oat latte the first café i go to every time i land in bangkok. laid out like a welcoming house with a big communal table, wall of freshly roasted beans, and a nutty, chocolatey oat latte.">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">02</span>Ceresia Coffee Roasters</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿160</span>
+    <div class="bkk-top">
+      <a class="row-cup-link" href="https://cafe.ejmercado.com/cafe/ceresia-coffee-roasters/" target="_blank" rel="noopener" title="Open Ceresia Coffee Roasters on Latte City"><img class="row-cup" src="https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-24-ceresia-coffee-roasters-pic-3292-wb-ae3ca6bc74-160.webp" alt="Plain latte at Ceresia Coffee Roasters" width="48" height="48" loading="lazy" decoding="async"></a>
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">02</span>Ceresia Coffee Roasters</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿160</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">Sukhumvit 41, Phrom Phong · Sukhumvit &amp; Asok</div>
+      </div>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">Sukhumvit 41, Phrom Phong · Sukhumvit &amp; Asok</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp top">TOP PICK</span><span class="stamp">LAPTOP OK</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"><span class="stamp top">TOP PICK</span><span class="stamp">LAPTOP OK</span></div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Oat latte</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">The first café I go to every time I land in Bangkok. Laid out like a welcoming house with a big communal table, wall of freshly roasted beans, and a nutty, chocolatey oat latte.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Ceresia+Coffee+Roasters+Sukhumvit+41+Bangkok" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      <a class="text-link" style="font-size:13px;color:var(--accent);" href="https://cafe.ejmercado.com/cafe/ceresia-coffee-roasters/" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>
+      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Ceresia+Coffee+Roasters+Sukhumvit+41+Bangkok" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 
   <article class="bkk-cell filterable" data-tier="top" data-work="1" data-loop="North Bangkok &amp; Lat Phrao" data-search="the first espresso roaster vibhavadi soi 2, din daeng north bangkok &amp; lat phrao hot latte (lightest roast #1) &amp; cheesecake unpolished, deeply local hidden gem packed with students. at 80 thb it was one of the cheapest and best lattes of the trip, sweet toffee and cocoa with zero bitterness (skip the dark #5 roast).">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">03</span>The First Espresso Roaster</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿80</span>
+    <div class="bkk-top">
+      <a class="row-cup-link" href="https://cafe.ejmercado.com/cafe/the-first-coffee-roasters/" target="_blank" rel="noopener" title="Open The First Espresso Roaster on Latte City"><img class="row-cup" src="https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-06-the-first-espresso-roasters-pic-3724-wb-5b550bf7bf-160.webp" alt="Medium café latte at The First Espresso Roaster" width="48" height="48" loading="lazy" decoding="async"></a>
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">03</span>The First Espresso Roaster</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿80</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">Vibhavadi Soi 2, Din Daeng · North Bangkok &amp; Lat Phrao</div>
+      </div>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">Vibhavadi Soi 2, Din Daeng · North Bangkok &amp; Lat Phrao</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp top">TOP PICK</span><span class="stamp">LAPTOP OK</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"><span class="stamp top">TOP PICK</span><span class="stamp">LAPTOP OK</span></div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Hot latte (lightest roast #1) &amp; cheesecake</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">Unpolished, deeply local hidden gem packed with students. At 80 THB it was one of the cheapest and best lattes of the trip, sweet toffee and cocoa with zero bitterness (skip the dark #5 roast).</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=The+First+Espresso+Roaster+Vibhavadi+Bangkok" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      <a class="text-link" style="font-size:13px;color:var(--accent);" href="https://cafe.ejmercado.com/cafe/the-first-coffee-roasters/" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>
+      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=The+First+Espresso+Roaster+Vibhavadi+Bangkok" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 
   <article class="bkk-cell filterable" data-tier="top" data-work="1" data-loop="North Bangkok &amp; Lat Phrao" data-search="hacking coffee flagship wang hin 63, lat phrao north bangkok &amp; lat phrao medium-roast latte (85 thb) &amp; yemen dirty latte (155 thb) massive brutalist space with circuit-board columns, bean smelling stations, and shockingly affordable 85 thb lattes. far from central sukhumvit, completely worth the half-day trip.">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">04</span>Hacking Coffee Flagship</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿85</span>
+    <div class="bkk-top">
+      <a class="row-cup-link" href="https://cafe.ejmercado.com/cafe/hacking-coffee/" target="_blank" rel="noopener" title="Open Hacking Coffee Flagship on Latte City"><img class="row-cup" src="https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-06-hacking-coffee-pic-3707-wb-6c05de0aa9-160.webp" alt="Café latte at Hacking Coffee Flagship" width="48" height="48" loading="lazy" decoding="async"></a>
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">04</span>Hacking Coffee Flagship</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿85</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">Wang Hin 63, Lat Phrao · North Bangkok &amp; Lat Phrao</div>
+      </div>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">Wang Hin 63, Lat Phrao · North Bangkok &amp; Lat Phrao</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp top">TOP PICK</span><span class="stamp">LAPTOP OK</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"><span class="stamp top">TOP PICK</span><span class="stamp">LAPTOP OK</span></div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Medium-roast latte (85 THB) &amp; Yemen dirty latte (155 THB)</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">Massive brutalist space with circuit-board columns, bean smelling stations, and shockingly affordable 85 THB lattes. Far from central Sukhumvit, completely worth the half-day trip.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Hacking+Coffee+Flagship+Wang+Hin+Bangkok" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      <a class="text-link" style="font-size:13px;color:var(--accent);" href="https://cafe.ejmercado.com/cafe/hacking-coffee/" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>
+      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Hacking+Coffee+Flagship+Wang+Hin+Bangkok" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 
   <article class="bkk-cell filterable" data-tier="top" data-work="1" data-loop="North Bangkok &amp; Lat Phrao" data-search="poony poony coffee sutthisan, huai khwang north bangkok &amp; lat phrao dirty latte &amp; ham sandwich quirky residential brunch-and-coffee hideout best reached by grab. cozy couches, fast wi-fi, great dirty latte, and easily one of the best ham sandwiches i have ever had.">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">05</span>Poony Poony Coffee</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿100</span>
+    <div class="bkk-top">
+      <a class="row-cup-link" href="https://cafe.ejmercado.com/cafe/poonypoonypoony/" target="_blank" rel="noopener" title="Open Poony Poony Coffee on Latte City"><img class="row-cup" src="https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-05-poonypoonypoony-pic-3690-wb-a7306cba7e-160.webp" alt="Dirty latte at Poony Poony Coffee" width="48" height="48" loading="lazy" decoding="async"></a>
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">05</span>Poony Poony Coffee</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿100</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">Sutthisan, Huai Khwang · North Bangkok &amp; Lat Phrao</div>
+      </div>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">Sutthisan, Huai Khwang · North Bangkok &amp; Lat Phrao</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp top">TOP PICK</span><span class="stamp">LAPTOP OK</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"><span class="stamp top">TOP PICK</span><span class="stamp">LAPTOP OK</span></div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Dirty latte &amp; ham sandwich</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">Quirky residential brunch-and-coffee hideout best reached by Grab. Cozy couches, fast Wi-Fi, great dirty latte, and easily one of the best ham sandwiches I have ever had.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Poony+Poony+Coffee+Sutthisan+Bangkok" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      <a class="text-link" style="font-size:13px;color:var(--accent);" href="https://cafe.ejmercado.com/cafe/poonypoonypoony/" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>
+      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Poony+Poony+Coffee+Sutthisan+Bangkok" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 
   <article class="bkk-cell filterable" data-tier="top" data-work="1" data-loop="Chinatown &amp; Talat Noi" data-search="la cabra talat noi chinatown &amp; talat noi hot latte dimly lit, beautifully designed danish roaster in talat noi. memorable floral light-roast latte with creamy milk and plenty of back-room seating.">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">06</span>La Cabra</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿175</span>
+    <div class="bkk-top">
+      <a class="row-cup-link" href="https://cafe.ejmercado.com/cafe/la-cabra/" target="_blank" rel="noopener" title="Open La Cabra on Latte City"><img class="row-cup" src="https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-03-la-cabra-pic-3572-wb-11a2896176-160.webp" alt="Hot latte at La Cabra" width="48" height="48" loading="lazy" decoding="async"></a>
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">06</span>La Cabra</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿175</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">Talat Noi · Chinatown &amp; Talat Noi</div>
+      </div>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">Talat Noi · Chinatown &amp; Talat Noi</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp top">TOP PICK</span><span class="stamp">LAPTOP OK</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"><span class="stamp top">TOP PICK</span><span class="stamp">LAPTOP OK</span></div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Hot latte</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">Dimly lit, beautifully designed Danish roaster in Talat Noi. Memorable floral light-roast latte with creamy milk and plenty of back-room seating.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=La+Cabra+Talat+Noi+Bangkok" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      <a class="text-link" style="font-size:13px;color:var(--accent);" href="https://cafe.ejmercado.com/cafe/la-cabra/" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>
+      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=La+Cabra+Talat+Noi+Bangkok" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 
   <article class="bkk-cell filterable" data-tier="top" data-work="0" data-loop="Central &amp; Ratchathewi" data-search="piccolo vicolo ratchathewi central &amp; ratchathewi light-roast oat latte &amp; blueberry cheesecake rare aesthetic hotspot where the coffee actually lives up to the photos. light-roast oat latte tasted like creamy cereal milk; great little shops right beside it.">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">07</span>Piccolo Vicolo</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿120</span>
+    <div class="bkk-top">
+      <a class="row-cup-link" href="https://cafe.ejmercado.com/cafe/piccolo-viccolo/" target="_blank" rel="noopener" title="Open Piccolo Vicolo on Latte City"><img class="row-cup" src="https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-07-piccolo-viccolo-pic-3752-wb-b774e8b927-160.webp" alt="Oat latte at Piccolo Vicolo" width="48" height="48" loading="lazy" decoding="async"></a>
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">07</span>Piccolo Vicolo</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿120</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">Ratchathewi · Central &amp; Ratchathewi</div>
+      </div>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">Ratchathewi · Central &amp; Ratchathewi</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp top">TOP PICK</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"><span class="stamp top">TOP PICK</span></div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Light-roast oat latte &amp; blueberry cheesecake</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">Rare aesthetic hotspot where the coffee actually lives up to the photos. Light-roast oat latte tasted like creamy cereal milk; great little shops right beside it.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Piccolo+Vicolo+Ratchathewi+Bangkok" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      <a class="text-link" style="font-size:13px;color:var(--accent);" href="https://cafe.ejmercado.com/cafe/piccolo-viccolo/" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>
+      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Piccolo+Vicolo+Ratchathewi+Bangkok" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 
   <article class="bkk-cell filterable" data-tier="top" data-work="1" data-loop="Thong Lo &amp; Phrom Phong" data-search="samadool sukhumvit 49, thong lo thong lo &amp; phrom phong hot latte &amp; shokupan with miso butter house-style roastery with exposed green beans and strict no-video policy inside. balanced chocolatey medium-roast latte and awesome toasted shokupan.">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">08</span>Samadool</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿140</span>
+    <div class="bkk-top">
+      <span class="row-cup-empty">08</span>
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">08</span>Samadool</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿140</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">Sukhumvit 49, Thong Lo · Thong Lo &amp; Phrom Phong</div>
+      </div>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">Sukhumvit 49, Thong Lo · Thong Lo &amp; Phrom Phong</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp top">TOP PICK</span><span class="stamp">LAPTOP OK</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"><span class="stamp top">TOP PICK</span><span class="stamp">LAPTOP OK</span></div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Hot latte &amp; shokupan with miso butter</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">House-style roastery with exposed green beans and strict no-video policy inside. Balanced chocolatey medium-roast latte and awesome toasted shokupan.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Samadool+Coffee+Sukhumvit+49+Bangkok" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      
+      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Samadool+Coffee+Sukhumvit+49+Bangkok" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 
   <article class="bkk-cell filterable" data-tier="top" data-work="0" data-loop="Chinatown &amp; Talat Noi" data-search="terroir song wat road, chinatown chinatown &amp; talat noi filter of the day &amp; milk coffee first truly bright, fruity coffee i tasted in bangkok, lychee and cherry notes that drank almost like sweet fruit juice.">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">09</span>Terroir</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿155</span>
+    <div class="bkk-top">
+      <a class="row-cup-link" href="https://cafe.ejmercado.com/cafe/terroir/" target="_blank" rel="noopener" title="Open Terroir on Latte City"><img class="row-cup" src="https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-30-terroir-pic-3488-wb-6173a7cef4-160.webp" alt="Milk coffee at Terroir" width="48" height="48" loading="lazy" decoding="async"></a>
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">09</span>Terroir</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿155</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">Song Wat Road, Chinatown · Chinatown &amp; Talat Noi</div>
+      </div>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">Song Wat Road, Chinatown · Chinatown &amp; Talat Noi</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp top">TOP PICK</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"><span class="stamp top">TOP PICK</span></div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Filter of the day &amp; milk coffee</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">First truly bright, fruity coffee I tasted in Bangkok, lychee and cherry notes that drank almost like sweet fruit juice.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Terroir+Coffee+Song+Wat+Bangkok" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      <a class="text-link" style="font-size:13px;color:var(--accent);" href="https://cafe.ejmercado.com/cafe/terroir/" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>
+      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Terroir+Coffee+Song+Wat+Bangkok" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 
   <article class="bkk-cell filterable" data-tier="good" data-work="0" data-loop="Thong Lo &amp; Phrom Phong" data-search="paga microroastery sukhumvit 31, phrom phong thong lo &amp; phrom phong hot latte minimalist white-and-chrome roastery built for sitting, sipping, and leaving rather than laptop work. floral, fragrant espresso with thick creamy milk.">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">10</span>Paga Microroastery</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿150</span>
+    <div class="bkk-top">
+      <a class="row-cup-link" href="https://cafe.ejmercado.com/cafe/paga-microroastery/" target="_blank" rel="noopener" title="Open Paga Microroastery on Latte City"><img class="row-cup" src="https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-05-paga-microroastery-pic-3676-wb-d3a1206b3f-160.webp" alt="Latte at Paga Microroastery" width="48" height="48" loading="lazy" decoding="async"></a>
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">10</span>Paga Microroastery</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿150</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">Sukhumvit 31, Phrom Phong · Thong Lo &amp; Phrom Phong</div>
+      </div>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">Sukhumvit 31, Phrom Phong · Thong Lo &amp; Phrom Phong</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"></div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Hot latte</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">Minimalist white-and-chrome roastery built for sitting, sipping, and leaving rather than laptop work. Floral, fragrant espresso with thick creamy milk.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Paga+Microroastery+Sukhumvit+31+Bangkok" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      <a class="text-link" style="font-size:13px;color:var(--accent);" href="https://cafe.ejmercado.com/cafe/paga-microroastery/" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>
+      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Paga+Microroastery+Sukhumvit+31+Bangkok" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 
   <article class="bkk-cell filterable" data-tier="good" data-work="0" data-loop="Ari" data-search="nana coffee roasters ari ari ari dirty latte busy garden space with loud music and fast-moving lines. dark-chocolatey roast balanced smoothly by sweet creamy milk; not built for laptops.">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">11</span>Nana Coffee Roasters Ari</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿150</span>
+    <div class="bkk-top">
+      <a class="row-cup-link" href="https://cafe.ejmercado.com/cafe/nana-coffee-roasters-ari/" target="_blank" rel="noopener" title="Open Nana Coffee Roasters Ari on Latte City"><img class="row-cup" src="https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-29-nana-coffee-roasters-pic-3449-wb-3450a0f3b9-160.webp" alt="Dirty latte at Nana Coffee Roasters Ari" width="48" height="48" loading="lazy" decoding="async"></a>
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">11</span>Nana Coffee Roasters Ari</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿150</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">Ari · Ari</div>
+      </div>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">Ari · Ari</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"></div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Dirty latte</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">Busy garden space with loud music and fast-moving lines. Dark-chocolatey roast balanced smoothly by sweet creamy milk; not built for laptops.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Nana+Coffee+Roasters+Ari+Bangkok" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      <a class="text-link" style="font-size:13px;color:var(--accent);" href="https://cafe.ejmercado.com/cafe/nana-coffee-roasters-ari/" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>
+      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Nana+Coffee+Roasters+Ari+Bangkok" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 
   <article class="bkk-cell filterable" data-tier="good" data-work="1" data-loop="Sukhumvit &amp; Asok" data-search="artis coffee sukhumvit 18, asok sukhumvit &amp; asok dirty latte &amp; custom sandwich busy laptop-friendly hangout with generous outdoor seating. ultra-creamy dirty latte that went down in almost one gulp.">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">12</span>Artis Coffee</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿110</span>
+    <div class="bkk-top">
+      <span class="row-cup-empty">12</span>
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">12</span>Artis Coffee</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿110</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">Sukhumvit 18, Asok · Sukhumvit &amp; Asok</div>
+      </div>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">Sukhumvit 18, Asok · Sukhumvit &amp; Asok</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp">LAPTOP OK</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"><span class="stamp">LAPTOP OK</span></div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Dirty latte &amp; custom sandwich</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">Busy laptop-friendly hangout with generous outdoor seating. Ultra-creamy dirty latte that went down in almost one gulp.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Artis+Coffee+Sukhumvit+18+Bangkok" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      
+      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Artis+Coffee+Sukhumvit+18+Bangkok" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 
   <article class="bkk-cell filterable" data-tier="good" data-work="0" data-loop="Thong Lo &amp; Phrom Phong" data-search="kaizen espresso bar sukhumvit 49, thong lo thong lo &amp; phrom phong classic dirty latte quiet bar-style interior with chilled glasses and rich dark-chocolate espresso. stick to the regular dirty latte, the lavender version is too sweet.">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">13</span>Kaizen Espresso Bar</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿130</span>
+    <div class="bkk-top">
+      <a class="row-cup-link" href="https://cafe.ejmercado.com/cafe/kaizen-espresso-bar/" target="_blank" rel="noopener" title="Open Kaizen Espresso Bar on Latte City"><img class="row-cup" src="https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-01-kaizen-espresso-bar-pic-3534-wb-f825289092-160.webp" alt="Dirty latte at Kaizen Espresso Bar" width="48" height="48" loading="lazy" decoding="async"></a>
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">13</span>Kaizen Espresso Bar</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿130</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">Sukhumvit 49, Thong Lo · Thong Lo &amp; Phrom Phong</div>
+      </div>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">Sukhumvit 49, Thong Lo · Thong Lo &amp; Phrom Phong</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"></div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Classic dirty latte</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">Quiet bar-style interior with chilled glasses and rich dark-chocolate espresso. Stick to the regular dirty latte, the lavender version is too sweet.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Kaizen+Espresso+Bar+Sukhumvit+49+Bangkok" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      <a class="text-link" style="font-size:13px;color:var(--accent);" href="https://cafe.ejmercado.com/cafe/kaizen-espresso-bar/" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>
+      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Kaizen+Espresso+Bar+Sukhumvit+49+Bangkok" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 
   <article class="bkk-cell filterable" data-tier="good" data-work="1" data-loop="Chinatown &amp; Talat Noi" data-search="song wat coffee roasters song wat road, chinatown chinatown &amp; talat noi dirty latte wide roastery space good for working, serving a smooth nutty dirty latte cooled with frozen milk chunks.">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">14</span>Song Wat Coffee Roasters</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿150</span>
+    <div class="bkk-top">
+      <a class="row-cup-link" href="https://cafe.ejmercado.com/cafe/song-wat-coffee-roasters/" target="_blank" rel="noopener" title="Open Song Wat Coffee Roasters on Latte City"><img class="row-cup" src="https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-30-song-wat-coffee-roasters-pic-3521-wb-cb515f48fd-160.webp" alt="Dirty latte at Song Wat Coffee Roasters" width="48" height="48" loading="lazy" decoding="async"></a>
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">14</span>Song Wat Coffee Roasters</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿150</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">Song Wat Road, Chinatown · Chinatown &amp; Talat Noi</div>
+      </div>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">Song Wat Road, Chinatown · Chinatown &amp; Talat Noi</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp">LAPTOP OK</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"><span class="stamp">LAPTOP OK</span></div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Dirty latte</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">Wide roastery space good for working, serving a smooth nutty dirty latte cooled with frozen milk chunks.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Song+Wat+Coffee+Roasters+Bangkok" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      <a class="text-link" style="font-size:13px;color:var(--accent);" href="https://cafe.ejmercado.com/cafe/song-wat-coffee-roasters/" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>
+      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Song+Wat+Coffee+Roasters+Bangkok" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 
   <article class="bkk-cell filterable" data-tier="good" data-work="1" data-loop="Ari" data-search="lilou &amp; laliart ari samphan 10, ari ari hot latte &amp; sourdough brutalist design meets artisan sourdough bakery with cool stationery and merch. go for the bread and atmosphere alongside a solid 100 thb latte.">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">15</span>Lilou &amp; Laliart</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿100</span>
+    <div class="bkk-top">
+      <a class="row-cup-link" href="https://cafe.ejmercado.com/cafe/lilou-and-laliart/" target="_blank" rel="noopener" title="Open Lilou &amp; Laliart on Latte City"><img class="row-cup" src="https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-29-lilou-and-laliart-pic-3469-wb-2f995be4e8-160.webp" alt="Hot latte at Lilou &amp; Laliart" width="48" height="48" loading="lazy" decoding="async"></a>
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">15</span>Lilou &amp; Laliart</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿100</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">Ari Samphan 10, Ari · Ari</div>
+      </div>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">Ari Samphan 10, Ari · Ari</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp">LAPTOP OK</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"><span class="stamp">LAPTOP OK</span></div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Hot latte &amp; sourdough</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">Brutalist design meets artisan sourdough bakery with cool stationery and merch. Go for the bread and atmosphere alongside a solid 100 THB latte.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Lilou+and+Laliart+Ari+Bangkok" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      <a class="text-link" style="font-size:13px;color:var(--accent);" href="https://cafe.ejmercado.com/cafe/lilou-and-laliart/" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>
+      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Lilou+and+Laliart+Ari+Bangkok" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 
   <article class="bkk-cell filterable" data-tier="good" data-work="1" data-loop="Central &amp; Ratchathewi" data-search="brave roasters siam discovery, siam central &amp; ratchathewi brave &amp; dirty surrounded by local design shops with charging ports everywhere. nutty, sweet-milk dirty latte and one of the easiest mall spots to work from.">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">16</span>Brave Roasters</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿150</span>
+    <div class="bkk-top">
+      <span class="row-cup-empty">16</span>
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">16</span>Brave Roasters</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿150</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">Siam Discovery, Siam · Central &amp; Ratchathewi</div>
+      </div>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">Siam Discovery, Siam · Central &amp; Ratchathewi</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp">LAPTOP OK</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"><span class="stamp">LAPTOP OK</span></div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Brave &amp; Dirty</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">Surrounded by local design shops with charging ports everywhere. Nutty, sweet-milk dirty latte and one of the easiest mall spots to work from.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Brave+Roasters+Siam+Discovery+Bangkok" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      
+      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Brave+Roasters+Siam+Discovery+Bangkok" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 
   <article class="bkk-cell filterable" data-tier="good" data-work="1" data-loop="Thong Lo &amp; Phrom Phong" data-search="cum coffee the office, thong lo thong lo &amp; phrom phong hot latte provocative name tucked inside a polished co-working complex with free wi-fi, outlets, and spacious outdoor seating. very nutty medium-dark latte.">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">17</span>Cum Coffee</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿140</span>
+    <div class="bkk-top">
+      <a class="row-cup-link" href="https://cafe.ejmercado.com/cafe/cum-coffee-thong-lo/" target="_blank" rel="noopener" title="Open Cum Coffee on Latte City"><img class="row-cup" src="https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-01-cum-coffee-pic-3548-wb-953e83d6a4-160.webp" alt="Hot latte at Cum Coffee" width="48" height="48" loading="lazy" decoding="async"></a>
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">17</span>Cum Coffee</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿140</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">The Office, Thong Lo · Thong Lo &amp; Phrom Phong</div>
+      </div>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">The Office, Thong Lo · Thong Lo &amp; Phrom Phong</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp">LAPTOP OK</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"><span class="stamp">LAPTOP OK</span></div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Hot latte</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">Provocative name tucked inside a polished co-working complex with free Wi-Fi, outlets, and spacious outdoor seating. Very nutty medium-dark latte.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Cum+Coffee+Thong+Lo+Bangkok" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      <a class="text-link" style="font-size:13px;color:var(--accent);" href="https://cafe.ejmercado.com/cafe/cum-coffee-thong-lo/" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>
+      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Cum+Coffee+Thong+Lo+Bangkok" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 
   <article class="bkk-cell filterable" data-tier="good" data-work="1" data-loop="Central &amp; Ratchathewi" data-search="sarnies roastery soi ton son, chit lom central &amp; ratchathewi dirty latte &amp; reuben sandwich brunch restaurant first, coffee second, with laptop-friendly seating and indie music. pricey food (460 thb reuben) but genuinely delicious alongside a nutty dirty latte.">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">18</span>Sarnies Roastery</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿140</span>
+    <div class="bkk-top">
+      <a class="row-cup-link" href="https://cafe.ejmercado.com/cafe/sarnies-roastery/" target="_blank" rel="noopener" title="Open Sarnies Roastery on Latte City"><img class="row-cup" src="https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-26-sarnies-roastery-pic-3337-wb-a21ca24fde-160.webp" alt="Dirty latte at Sarnies Roastery" width="48" height="48" loading="lazy" decoding="async"></a>
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">18</span>Sarnies Roastery</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿140</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">Soi Ton Son, Chit Lom · Central &amp; Ratchathewi</div>
+      </div>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">Soi Ton Son, Chit Lom · Central &amp; Ratchathewi</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp">LAPTOP OK</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"><span class="stamp">LAPTOP OK</span></div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Dirty latte &amp; Reuben sandwich</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">Brunch restaurant first, coffee second, with laptop-friendly seating and indie music. Pricey food (460 THB Reuben) but genuinely delicious alongside a nutty dirty latte.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Sarnies+Roastery+Soi+Ton+Son+Bangkok" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      <a class="text-link" style="font-size:13px;color:var(--accent);" href="https://cafe.ejmercado.com/cafe/sarnies-roastery/" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>
+      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Sarnies+Roastery+Soi+Ton+Son+Bangkok" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 
   <article class="bkk-cell filterable" data-tier="good" data-work="1" data-loop="Central &amp; Ratchathewi" data-search="rise coffee flagship mahatun plaza, phloen chit central &amp; ratchathewi regular dirty latte (or dirty cereal killer) wide open space built around a central barista island. the dirty cereal killer leans dessert-sweet; order a classic dirty latte to taste their nutty chocolatey espresso.">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">19</span>Rise Coffee Flagship</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿100</span>
+    <div class="bkk-top">
+      <a class="row-cup-link" href="https://cafe.ejmercado.com/cafe/rise-coffee-flagship/" target="_blank" rel="noopener" title="Open Rise Coffee Flagship on Latte City"><img class="row-cup" src="https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-04-rise-coffee-flagship-pic-3643-wb-b3c99e8f09-160.webp" alt="Dirty Cereal Killer at Rise Coffee Flagship" width="48" height="48" loading="lazy" decoding="async"></a>
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">19</span>Rise Coffee Flagship</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿100</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">Mahatun Plaza, Phloen Chit · Central &amp; Ratchathewi</div>
+      </div>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">Mahatun Plaza, Phloen Chit · Central &amp; Ratchathewi</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp">LAPTOP OK</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"><span class="stamp">LAPTOP OK</span></div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Regular dirty latte (or Dirty Cereal Killer)</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">Wide open space built around a central barista island. The Dirty Cereal Killer leans dessert-sweet; order a classic dirty latte to taste their nutty chocolatey espresso.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Rise+Coffee+Mahatun+Plaza+Bangkok" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      <a class="text-link" style="font-size:13px;color:var(--accent);" href="https://cafe.ejmercado.com/cafe/rise-coffee-flagship/" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>
+      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Rise+Coffee+Mahatun+Plaza+Bangkok" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 
   <article class="bkk-cell filterable" data-tier="okay" data-work="0" data-loop="Chinatown &amp; Talat Noi" data-search="as is coffee hua lamphong chinatown &amp; talat noi light-roast latte &amp; bagel sandwich cool retro-diner aesthetic with cakes and sandwiches. friendly staff, though the light-roast iced latte was a bit subtle.">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">20</span>As Is Coffee</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿105</span>
+    <div class="bkk-top">
+      <a class="row-cup-link" href="https://cafe.ejmercado.com/cafe/as-is-coffee/" target="_blank" rel="noopener" title="Open As Is Coffee on Latte City"><img class="row-cup" src="https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-03-as-is-coffee-pic-3595-wb-ce27f49fec-160.webp" alt="Iced latte (hot latte ordered) at As Is Coffee" width="48" height="48" loading="lazy" decoding="async"></a>
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">20</span>As Is Coffee</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿105</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">Hua Lamphong · Chinatown &amp; Talat Noi</div>
+      </div>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">Hua Lamphong · Chinatown &amp; Talat Noi</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"></div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Light-roast latte &amp; bagel sandwich</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">Cool retro-diner aesthetic with cakes and sandwiches. Friendly staff, though the light-roast iced latte was a bit subtle.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=As+Is+Coffee+Hua+Lamphong+Bangkok" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      <a class="text-link" style="font-size:13px;color:var(--accent);" href="https://cafe.ejmercado.com/cafe/as-is-coffee/" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>
+      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=As+Is+Coffee+Hua+Lamphong+Bangkok" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 
   <article class="bkk-cell filterable" data-tier="okay" data-work="0" data-loop="Chinatown &amp; Talat Noi" data-search="chata specialty coffee baan 2459, chinatown chinatown &amp; talat noi house latte calm open-air garden courtyard in chinatown for 90 thb. pleasant atmosphere on mild days, skip if raining or midday heat.">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">21</span>Chata Specialty Coffee</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿90</span>
+    <div class="bkk-top">
+      <a class="row-cup-link" href="https://cafe.ejmercado.com/cafe/chata-specialty-coffee/" target="_blank" rel="noopener" title="Open Chata Specialty Coffee on Latte City"><img class="row-cup" src="https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-03-chata-specialty-coffee-pic-3563-wb-fae322d32e-160.webp" alt="Latte at Chata Specialty Coffee" width="48" height="48" loading="lazy" decoding="async"></a>
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">21</span>Chata Specialty Coffee</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿90</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">Baan 2459, Chinatown · Chinatown &amp; Talat Noi</div>
+      </div>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">Baan 2459, Chinatown · Chinatown &amp; Talat Noi</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"></div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> House latte</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">Calm open-air garden courtyard in Chinatown for 90 THB. Pleasant atmosphere on mild days, skip if raining or midday heat.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Chata+Specialty+Coffee+Bangkok" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      <a class="text-link" style="font-size:13px;color:var(--accent);" href="https://cafe.ejmercado.com/cafe/chata-specialty-coffee/" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>
+      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Chata+Specialty+Coffee+Bangkok" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 
   <article class="bkk-cell filterable" data-tier="okay" data-work="0" data-loop="Chinatown &amp; Talat Noi" data-search="ristr8to song wat road, chinatown chinatown &amp; talat noi dirty latte dim, moody little shop with cool merch on song wat road; default beans ran too bitter for my preference.">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">22</span>Ristr8to</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿128</span>
+    <div class="bkk-top">
+      <a class="row-cup-link" href="https://cafe.ejmercado.com/cafe/ristr8to/" target="_blank" rel="noopener" title="Open Ristr8to on Latte City"><img class="row-cup" src="https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-30-ristr8to-pic-3510-wb-09fc68451c-160.webp" alt="Dirty latte at Ristr8to" width="48" height="48" loading="lazy" decoding="async"></a>
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">22</span>Ristr8to</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿128</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">Song Wat Road, Chinatown · Chinatown &amp; Talat Noi</div>
+      </div>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">Song Wat Road, Chinatown · Chinatown &amp; Talat Noi</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"></div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Dirty latte</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">Dim, moody little shop with cool merch on Song Wat Road; default beans ran too bitter for my preference.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Ristr8to+Song+Wat+Bangkok" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      <a class="text-link" style="font-size:13px;color:var(--accent);" href="https://cafe.ejmercado.com/cafe/ristr8to/" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>
+      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Ristr8to+Song+Wat+Bangkok" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 
   <article class="bkk-cell filterable" data-tier="okay" data-work="1" data-loop="Central &amp; Ratchathewi" data-search="roots the commons, sala daeng central &amp; ratchathewi house latte easy stop inside the commons sala daeng, though the default latte leaned darker and more bitter than i prefer.">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">23</span>Roots</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿130</span>
+    <div class="bkk-top">
+      <a class="row-cup-link" href="https://cafe.ejmercado.com/cafe/roots-saladaeng/" target="_blank" rel="noopener" title="Open Roots on Latte City"><img class="row-cup" src="https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-28-roots-pic-3421-wb-19cdc28861-160.webp" alt="Latte at Roots" width="48" height="48" loading="lazy" decoding="async"></a>
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">23</span>Roots</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿130</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">The Commons, Sala Daeng · Central &amp; Ratchathewi</div>
+      </div>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">The Commons, Sala Daeng · Central &amp; Ratchathewi</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp">LAPTOP OK</span></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"><span class="stamp">LAPTOP OK</span></div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> House latte</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">Easy stop inside The Commons Sala Daeng, though the default latte leaned darker and more bitter than I prefer.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Roots+Coffee+The+Commons+Saladaeng+Bangkok" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      <a class="text-link" style="font-size:13px;color:var(--accent);" href="https://cafe.ejmercado.com/cafe/roots-saladaeng/" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>
+      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Roots+Coffee+The+Commons+Saladaeng+Bangkok" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 
   <article class="bkk-cell filterable" data-tier="okay" data-work="0" data-loop="Sukhumvit &amp; Asok" data-search="roast emquartier, phrom phong sukhumvit &amp; asok eggs benedict (skip espresso) go here for the brunch and house bread with butter, not for specialty espresso, the roast was too dark.">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">24</span>Roast</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿110</span>
+    <div class="bkk-top">
+      <a class="row-cup-link" href="https://cafe.ejmercado.com/cafe/roast-emquartier/" target="_blank" rel="noopener" title="Open Roast on Latte City"><img class="row-cup" src="https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-27-roast-pic-3375-wb-d8f9f0a4b9-160.webp" alt="Dirty latte at Roast" width="48" height="48" loading="lazy" decoding="async"></a>
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">24</span>Roast</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿110</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">EmQuartier, Phrom Phong · Sukhumvit &amp; Asok</div>
+      </div>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">EmQuartier, Phrom Phong · Sukhumvit &amp; Asok</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"></div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Eggs Benedict (skip espresso)</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">Go here for the brunch and house bread with butter, not for specialty espresso, the roast was too dark.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Roast+EmQuartier+Bangkok" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      <a class="text-link" style="font-size:13px;color:var(--accent);" href="https://cafe.ejmercado.com/cafe/roast-emquartier/" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>
+      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Roast+EmQuartier+Bangkok" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 
   <article class="bkk-cell filterable" data-tier="okay" data-work="0" data-loop="North Bangkok &amp; Lat Phrao" data-search="wanwan coffee roasters nak niwat, lat phrao north bangkok &amp; lat phrao wanwan dirty two-floor neighborhood roaster off the main road; sweet milk and slightly over-extracted bitter shot on my visit.">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">25</span>Wanwan Coffee Roasters</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿130</span>
+    <div class="bkk-top">
+      <a class="row-cup-link" href="https://cafe.ejmercado.com/cafe/wanwanwan-coffee/" target="_blank" rel="noopener" title="Open Wanwan Coffee Roasters on Latte City"><img class="row-cup" src="https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-05-wanwanwan-coffee-pic-3700-wb-3e57c6f6b4-160.webp" alt="Latte at Wanwan Coffee Roasters" width="48" height="48" loading="lazy" decoding="async"></a>
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">25</span>Wanwan Coffee Roasters</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿130</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">Nak Niwat, Lat Phrao · North Bangkok &amp; Lat Phrao</div>
+      </div>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">Nak Niwat, Lat Phrao · North Bangkok &amp; Lat Phrao</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"></div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Wanwan Dirty</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">Two-floor neighborhood roaster off the main road; sweet milk and slightly over-extracted bitter shot on my visit.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Wanwan+Coffee+Roasters+Nak+Niwat+Bangkok" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      <a class="text-link" style="font-size:13px;color:var(--accent);" href="https://cafe.ejmercado.com/cafe/wanwanwan-coffee/" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>
+      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Wanwan+Coffee+Roasters+Nak+Niwat+Bangkok" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 
   <article class="bkk-cell filterable" data-tier="okay" data-work="0" data-loop="Central &amp; Ratchathewi" data-search="bagel shop yen akat, sathorn central &amp; ratchathewi bagels &amp; cookies (skip coffee) spacious eatery with genuinely great bagels and free cookie samples, but skip the espresso.">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">26</span>Bagel Shop</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿140</span>
+    <div class="bkk-top">
+      <span class="row-cup-empty">26</span>
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">26</span>Bagel Shop</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">฿140</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">Yen Akat, Sathorn · Central &amp; Ratchathewi</div>
+      </div>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">Yen Akat, Sathorn · Central &amp; Ratchathewi</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"></div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Bagels &amp; cookies (skip coffee)</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">Spacious eatery with genuinely great bagels and free cookie samples, but skip the espresso.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Bagel+Shop+Yen+Akat+Bangkok" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      
+      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Bagel+Shop+Yen+Akat+Bangkok" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 
   <article class="bkk-cell filterable" data-tier="okay" data-work="0" data-loop="Central &amp; Ratchathewi" data-search="cavernes yen akat, sathorn central &amp; ratchathewi haircut &amp; facial (iced coffee included) really a top-tier barbershop and facial spa rather than a café, fantastic haircut, forgettable complimentary iced coffee.">
-    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
-      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">27</span>Cavernes</h3>
-      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">Included</span>
+    <div class="bkk-top">
+      <a class="row-cup-link" href="https://cafe.ejmercado.com/cafe/cavernes/" target="_blank" rel="noopener" title="Open Cavernes on Latte City"><img class="row-cup" src="https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-28-cavernes-pic-3404-wb-a84d232327-160.webp" alt="Iced latte at Cavernes" width="48" height="48" loading="lazy" decoding="async"></a>
+      <div class="bkk-top-meta">
+        <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+          <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:6px;">27</span>Cavernes</h3>
+          <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">Included</span>
+        </div>
+        <div class="mono" style="font-size:12px;color:#4a453e;">Yen Akat, Sathorn · Central &amp; Ratchathewi</div>
+      </div>
     </div>
-    <div class="mono" style="font-size:12px;color:#4a453e;">Yen Akat, Sathorn · Central &amp; Ratchathewi</div>
-    <div style="display:flex;gap:6px;flex-wrap:wrap;"></div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px;"></div>
     <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Haircut &amp; facial (iced coffee included)</p>
     <p style="margin:0;font-size:14px;color:#4a453e;">Really a top-tier barbershop and facial spa rather than a café, fantastic haircut, forgettable complimentary iced coffee.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Cavernes+Yen+Akat+Bangkok" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="card-actions">
+      <a class="text-link" style="font-size:13px;color:var(--accent);" href="https://cafe.ejmercado.com/cafe/cavernes/" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>
+      <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Cavernes+Yen+Akat+Bangkok" target="_blank" rel="noopener">Google Maps &rarr;</a>
     </div>
   </article>
 
+  </div>
 </div>
 
 <h2>Bangkok Trip Essentials</h2>
@@ -1166,6 +1849,7 @@ body.dark-page footer.site-foot {
     </div>
     <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
       <a class="btn subtle" href="/go/tip-jar" target="_blank" rel="noopener">Buy me a pour-over</a>
+      <a href="https://cafe.ejmercado.com" target="_blank" rel="noopener">Latte City</a>
       <a href="https://www.youtube.com/@justinemmanuelmercado" target="_blank" rel="noopener">YouTube</a>
       <a href="https://www.tiktok.com/@brimblyr" target="_blank" rel="noopener">TikTok</a>
     </div>
@@ -1179,26 +1863,42 @@ body.dark-page footer.site-foot {
 
 <script>
 (function(){
+  var cardsWrap = document.getElementById('cardsViewWrap');
+  var cupWrap = document.getElementById('cupGridWrap');
   var cells = Array.from(document.querySelectorAll('#bkkGrid .filterable'));
+  var cupCards = Array.from(document.querySelectorAll('#cupGrid .filterable'));
   var btns = Array.from(document.querySelectorAll('.fbtn'));
+  var vbtns = Array.from(document.querySelectorAll('.vbtn'));
   var search = document.getElementById('cafeSearch');
   var countEl = document.getElementById('matchCount');
+  var cupCountEl = document.getElementById('cupCount');
   var mode = 'all';
   var loopVal = '';
 
+  function matches(el, q){
+    var ok = true;
+    if (mode === 'top') ok = el.dataset.tier === 'top';
+    else if (mode === 'work') ok = el.dataset.work === '1';
+    else if (mode === 'loop') ok = el.dataset.loop === loopVal;
+    if (ok && q) ok = el.dataset.search.indexOf(q) !== -1;
+    return ok;
+  }
   function apply(){
     var q = (search.value || '').trim().toLowerCase();
     var shown = 0;
     cells.forEach(function(c){
-      var ok = true;
-      if (mode === 'top') ok = c.dataset.tier === 'top';
-      else if (mode === 'work') ok = c.dataset.work === '1';
-      else if (mode === 'loop') ok = c.dataset.loop === loopVal;
-      if (ok && q) ok = c.dataset.search.indexOf(q) !== -1;
+      var ok = matches(c, q);
       c.style.display = ok ? '' : 'none';
       if (ok) shown++;
     });
     countEl.textContent = shown + ' STOPS';
+    var cShown = 0;
+    cupCards.forEach(function(c){
+      var ok = matches(c, q);
+      c.style.display = ok ? '' : 'none';
+      if (ok) cShown++;
+    });
+    cupCountEl.textContent = cShown + ' CUPS';
   }
   btns.forEach(function(b){
     b.addEventListener('click', function(){
@@ -1207,6 +1907,14 @@ body.dark-page footer.site-foot {
       if (b.dataset.loop) { mode = 'loop'; loopVal = b.dataset.loop; }
       else { mode = b.dataset.filter; loopVal = ''; }
       apply();
+    });
+  });
+  vbtns.forEach(function(v){
+    v.addEventListener('click', function(){
+      vbtns.forEach(function(x){ x.classList.toggle('active', x === v); });
+      var cupsMode = v.dataset.view === 'cups';
+      cupWrap.hidden = !cupsMode;
+      cardsWrap.hidden = cupsMode;
     });
   });
   search.addEventListener('input', apply);

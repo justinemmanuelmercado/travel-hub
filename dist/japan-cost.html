@@ -368,16 +368,187 @@ body.dark-page .text-link { color: var(--dark-muted); }
 .index-list { border-top: 1px solid var(--line); background: var(--surface); }
 .index-row {
   display: grid;
-  grid-template-columns: 42px 1.25fr 1fr 1.6fr 96px;
+  grid-template-columns: 36px 56px 1.25fr 1fr 1.45fr 116px;
   gap: 14px;
   padding: 14px 16px;
   border-bottom: 1px solid var(--line);
   border-left: 1px solid var(--line);
   border-right: 1px solid var(--line);
-  align-items: start;
+  align-items: center;
 }
 .index-num { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--muted); }
 .index-price { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 600; text-align: right; white-space: nowrap; }
+.row-cup-link { display: inline-flex; align-items: center; justify-content: center; }
+.row-cup {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  object-fit: contain;
+  background: var(--recess);
+  padding: 4px;
+  flex-shrink: 0;
+  transition: transform 0.35s ease;
+}
+.index-row:hover .row-cup, .bkk-cell:hover .row-cup { transform: rotate(-14deg); }
+.row-cup-empty {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  border: 1px dashed var(--line);
+  background: var(--bg);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  color: var(--muted);
+  flex-shrink: 0;
+}
+.lc-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  margin-top: 20px;
+}
+.lc-banner-links { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+.cup-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.cup-card {
+  display: flex;
+  flex-direction: column;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  text-decoration: none;
+  color: inherit;
+}
+.cup-card:hover { opacity: 1; }
+.cup-card:hover .cup-title { text-decoration: underline; text-underline-offset: 3px; }
+.cup-tile {
+  position: relative;
+  aspect-ratio: 1;
+  padding: 13%;
+  background: var(--recess);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.cup-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.45s ease;
+}
+.cup-card:hover .cup-tile img { transform: rotate(-12deg) scale(0.97); }
+.cup-badge {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  padding: 2px 6px;
+  border: 1px solid var(--ink);
+  background: var(--bg);
+  color: var(--ink);
+}
+.cup-badge.top { background: var(--ink); color: var(--bg); }
+.cup-film {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  padding: 2px 6px;
+  background: rgba(20, 18, 16, 0.82);
+  color: #faf8f4;
+}
+.cup-meta {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  flex: 1;
+}
+.cup-title { font-size: 15px; font-weight: 600; line-height: 1.3; margin: 0; }
+.cup-sub { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); }
+.cup-order { font-size: 13.5px; color: var(--muted); margin: 2px 0 0; }
+.cup-cta {
+  margin-top: auto;
+  padding-top: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11.5px;
+  color: var(--accent);
+}
+.cup-portal {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 22px;
+  background: var(--ink);
+  color: var(--bg);
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+}
+.cup-portal:hover { opacity: 0.96; }
+.portal-thumbs { display: flex; align-items: center; }
+.portal-thumbs img {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--recess);
+  padding: 3px;
+  margin-left: -10px;
+  border: 2px solid var(--ink);
+  object-fit: contain;
+}
+.portal-thumbs img:first-child { margin-left: 0; }
+.view-switch {
+  display: inline-flex;
+  margin-left: auto;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  border-radius: 2px;
+  overflow: hidden;
+}
+.vbtn {
+  padding: 7px 12px;
+  font-size: 13px;
+  font-weight: 500;
+  border: 0;
+  background: transparent;
+  color: var(--muted);
+  cursor: pointer;
+  font-family: inherit;
+}
+.vbtn.active { background: var(--ink); color: var(--bg); }
+.card-actions {
+  margin-top: auto;
+  padding-top: 8px;
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.bkk-top {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+.bkk-top-meta { flex: 1; min-width: 0; }
 
 .bkk-grid {
   display: grid;
@@ -688,10 +859,10 @@ body.dark-page footer.site-foot {
   .strip-3, .stays-grid, .dark-grid-3, .photo-band-grid { grid-template-columns: 1fr; }
   .strip-cell { border-right: 0; border-bottom: 1px solid var(--line); }
   .strip-cell:last-child { border-bottom: 0; }
-  .proof-4 { grid-template-columns: repeat(2, 1fr); }
+  .proof-4, .cup-grid { grid-template-columns: repeat(2, 1fr); }
   .bkk-grid { grid-template-columns: 1fr; }
-  .index-row { grid-template-columns: 34px 1fr 78px; gap: 8px; }
-  .index-row .col-hide { display: none; }
+  .index-row { grid-template-columns: 48px 1fr 94px; gap: 10px; }
+  .index-row .col-hide, .index-row .index-num { display: none; }
   .spec-row { grid-template-columns: 1fr; gap: 10px; }
 }
 @media (max-width: 640px) {
@@ -701,11 +872,12 @@ body.dark-page footer.site-foot {
   .nav-row { flex-direction: column; align-items: stretch; padding: 12px 0; gap: 10px; }
   .nav-links {
     display: grid;
-    grid-template-columns: repeat(5, auto);
+    grid-template-columns: repeat(6, auto);
     justify-content: space-between;
-    gap: 6px;
-    font-size: 13px;
+    gap: 4px;
+    font-size: 12.5px;
   }
+  .view-switch { margin-left: 0; }
   .nav-full { display: none; }
   .nav-short { display: inline; }
   .filter-bar { top: 0; padding: 8px 0; }
@@ -719,7 +891,7 @@ body.dark-page footer.site-foot {
 <header class="site-head">
   <div class="wrap nav-row">
     <a class="brand" href="/">Justin · Field Notes</a>
-    <nav class="nav-links"><a href="/tokyo" class=""><span class="nav-full">Tokyo 32</span><span class="nav-short">Tokyo</span></a><a href="/bangkok" class=""><span class="nav-full">Bangkok 27</span><span class="nav-short">Bangkok</span></a><a href="/japan-cost" class="active"><span class="nav-full">Japan Cost</span><span class="nav-short">Cost</span></a><a href="/luts" class=""><span class="nav-full">LUTs & Presets</span><span class="nav-short">LUTs</span></a><a href="/gear" class=""><span class="nav-full">Gear</span><span class="nav-short">Gear</span></a></nav>
+    <nav class="nav-links"><a href="/tokyo" class=""><span class="nav-full">Tokyo 32</span><span class="nav-short">Tokyo</span></a><a href="/bangkok" class=""><span class="nav-full">Bangkok 27</span><span class="nav-short">Bangkok</span></a><a href="https://cafe.ejmercado.com" class="" target="_blank" rel="noopener"><span class="nav-full">Latte City &#8599;</span><span class="nav-short">Cafés &#8599;</span></a><a href="/japan-cost" class="active"><span class="nav-full">Japan Cost</span><span class="nav-short">Cost</span></a><a href="/luts" class=""><span class="nav-full">LUTs & Presets</span><span class="nav-short">LUTs</span></a><a href="/gear" class=""><span class="nav-full">Gear</span><span class="nav-short">Gear</span></a></nav>
   </div>
 </header>
 <main class="wrap">
@@ -831,6 +1003,7 @@ body.dark-page footer.site-foot {
     </div>
     <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
       <a class="btn subtle" href="/go/tip-jar" target="_blank" rel="noopener">Buy me a pour-over</a>
+      <a href="https://cafe.ejmercado.com" target="_blank" rel="noopener">Latte City</a>
       <a href="https://www.youtube.com/@justinemmanuelmercado" target="_blank" rel="noopener">YouTube</a>
       <a href="https://www.tiktok.com/@brimblyr" target="_blank" rel="noopener">TikTok</a>
     </div>
