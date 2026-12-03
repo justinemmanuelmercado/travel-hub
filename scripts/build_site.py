@@ -162,275 +162,151 @@ body.dark-page .lead { color: var(--dark-muted); }
 }
 body.dark-page .text-link { color: var(--dark-muted); }
 
-.hub-intro {
-  padding: 28px 0 6px;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px 24px;
-  flex-wrap: wrap;
+.home-lead {
+  padding: 40px 0 28px;
+  max-width: 680px;
 }
-.hub-intro h1 {
-  font-size: clamp(30px, 4vw, 44px);
+.home-lead h1 {
+  font-size: clamp(32px, 4.4vw, 48px);
+  line-height: 1.08;
   margin: 0;
 }
-.sec-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin: 34px 0 14px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--ink);
-}
-.sec-label {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink);
-  margin: 0;
-}
-.sec-meta {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 12px;
-  color: var(--muted);
-}
-.hub-grid-2 {
+.story-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 24px;
 }
-.hub-card {
-  display: flex;
-  flex-direction: column;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  overflow: hidden;
-  box-shadow: 0 1px 2px rgba(20, 18, 16, 0.05);
-  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+.story-card {
+  display: block;
   text-decoration: none;
   color: inherit;
 }
-.hub-card:hover {
-  opacity: 1;
-  transform: translateY(-2px);
-  border-color: var(--ink);
-  box-shadow: 0 10px 24px -14px rgba(20, 18, 16, 0.28);
-}
-.hub-card.dark {
-  background: var(--dark-bg);
-  color: var(--dark-ink);
-  border-color: #2c2c33;
-}
-.hub-card.dark:hover { border-color: var(--amber); }
-.hub-card-body {
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  flex: 1;
-}
-.hub-card-foot {
-  margin-top: auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 18px;
-  border-top: 1px solid var(--line);
-  background: var(--bg);
-  font-size: 13.5px;
-  font-weight: 600;
-}
-.hub-card.dark .hub-card-foot {
-  border-top-color: var(--dark-line);
-  background: var(--dark-surface);
-}
-.hub-arrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--accent);
-  transition: transform 0.16s ease;
-}
-.hub-card.dark .hub-arrow { color: var(--amber); }
-.hub-card:hover .hub-arrow { transform: translateX(3px); }
-.guide-media {
+.story-card:hover { opacity: 1; }
+.story-media {
   position: relative;
-  aspect-ratio: 16 / 10;
-  background: var(--recess);
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-bottom: 1px solid var(--line);
+  background: var(--recess);
+  border-radius: 2px;
 }
-.guide-media > img {
+.story-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.4s ease;
+  transition: transform 0.5s ease;
 }
-.hub-card:hover .guide-media > img { transform: scale(1.02); }
-.media-pill {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 4px 9px;
-  background: rgba(20, 18, 16, 0.86);
-  color: #faf8f4;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  z-index: 3;
-}
-.bkk-cups-stage {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-  background: var(--recess);
-}
-.bkk-cups-stage img {
-  width: 34%;
-  max-width: 150px;
-  aspect-ratio: 1;
-  object-fit: contain;
-  margin-left: -18px;
-  filter: drop-shadow(0 8px 14px rgba(20, 18, 16, 0.16));
-  transition: transform 0.4s ease;
-}
-.bkk-cups-stage img:first-child { margin-left: 0; }
-.bkk-cups-stage img:nth-child(2) { transform: scale(1.1); z-index: 2; }
-.hub-card:hover .bkk-cups-stage img:first-child { transform: rotate(-10deg); }
-.hub-card:hover .bkk-cups-stage img:nth-child(2) { transform: scale(1.12) rotate(-8deg); }
-.hub-card:hover .bkk-cups-stage img:last-child { transform: rotate(10deg); }
-.chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.chip {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 11.5px;
-  padding: 3px 8px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--muted);
-}
-.hub-card.dark .chip {
-  border-color: var(--dark-line);
-  background: var(--dark-surface);
-  color: var(--dark-muted);
-}
-.mini-receipt {
-  padding: 14px 16px;
-  background: #faf8f4;
-  border: 1px dashed #bfb7a8;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 12.5px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.mr-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  color: var(--muted);
-}
-.mr-row.total {
-  border-top: 1.5px solid var(--ink);
-  padding-top: 8px;
-  margin-top: 2px;
-  color: var(--ink);
-  font-weight: 700;
-  font-size: 14px;
-}
-.mini-spec {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--line);
-}
-.ms-row {
-  display: grid;
-  grid-template-columns: 82px 1fr;
-  gap: 10px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 13.5px;
-  align-items: baseline;
-}
-.ms-k {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-}
-.ms-v { font-weight: 600; color: var(--ink); }
-.lut-split-thumb {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: #000000;
-  border-bottom: 1px solid var(--dark-line);
-}
-.lut-split-thumb img {
+.story-card:hover .story-media img { transform: scale(1.03); }
+.story-media.split img {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
-.lut-split-thumb img.lut-after-img { clip-path: inset(0 0 0 50%); }
-.lut-split-line {
+.story-media.split img.split-after { clip-path: inset(0 0 0 50%); }
+.story-media.split .split-line {
   position: absolute;
   top: 0;
   bottom: 0;
   left: 50%;
-  width: 2px;
-  background: #faf8f4;
-  z-index: 3;
+  width: 1px;
+  background: rgba(250, 248, 244, 0.9);
+  z-index: 2;
 }
-.lut-split-tag {
-  position: absolute;
-  bottom: 10px;
-  padding: 3px 7px;
-  background: rgba(13, 13, 14, 0.84);
-  color: #faf8f4;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
-  z-index: 4;
-}
-.lut-split-tag.left { left: 10px; }
-.lut-split-tag.right { right: 10px; }
-.mini-list {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--line);
-}
-.ml-row {
+.story-head {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 13.5px;
   align-items: baseline;
+  gap: 10px;
+  margin-top: 12px;
 }
-.ml-meta {
+.story-title {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0;
+}
+.story-card:hover .story-title {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.story-arrow {
   font-family: "JetBrains Mono", monospace;
-  font-size: 11.5px;
+  font-size: 14px;
+  color: var(--accent);
+  transition: transform 0.16s ease;
+}
+.story-card:hover .story-arrow { transform: translateX(3px); }
+.story-meta {
+  margin-top: 4px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
   color: var(--muted);
-  white-space: nowrap;
+}
+.lc-section { margin-top: 64px; }
+.lc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.lc-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.lc-item {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+.lc-item:hover { opacity: 1; }
+.lc-tile {
+  aspect-ratio: 1;
+  padding: 13%;
+  background: var(--recess);
+  border-radius: 2px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.lc-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.45s ease;
+}
+.lc-item:hover .lc-tile img { transform: rotate(-12deg) scale(0.97); }
+.lc-tile.portal {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.lc-name {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.lc-item:hover .lc-name span:first-child {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lc-sub {
+  margin-top: 2px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--muted);
 }
 
 .split-header {
@@ -1065,9 +941,10 @@ body.dark-page footer.site-foot {
 }
 
 @media (max-width: 900px) {
-  .split-header, .cost-spread, .gear-hero, .pricing-2, .hub-grid-2 { grid-template-columns: 1fr; }
+  .split-header, .cost-spread, .gear-hero, .pricing-2 { grid-template-columns: 1fr; }
   .stays-grid, .dark-grid-3, .photo-band-grid { grid-template-columns: 1fr; }
-  .cup-grid { grid-template-columns: repeat(2, 1fr); }
+  .story-grid { grid-template-columns: repeat(2, 1fr); gap: 32px 18px; }
+  .cup-grid, .lc-row { grid-template-columns: repeat(2, 1fr); }
   .bkk-grid { grid-template-columns: 1fr; }
   .index-row { grid-template-columns: 48px 1fr 94px; gap: 10px; }
   .index-row .col-hide, .index-row .index-num { display: none; }
@@ -1076,6 +953,9 @@ body.dark-page footer.site-foot {
 @media (max-width: 640px) {
   body { font-size: 15px; }
   .wrap { padding: 0 16px; }
+  .home-lead { padding: 28px 0 20px; }
+  .story-grid { grid-template-columns: 1fr; gap: 28px; }
+  .lc-row { gap: 16px; }
   header.site-head { position: static; }
   .nav-row { flex-direction: column; align-items: stretch; padding: 12px 0; gap: 10px; }
   .nav-links {
@@ -1172,7 +1052,6 @@ def render_cup_card(lc, subline, attrs="", extra_cls=""):
         badge_html = '<span class="cup-badge top">&#9733; Top pick</span>'
     elif lc.get("rating") == "worth_a_visit":
         badge_html = '<span class="cup-badge">Worth a visit</span>'
-    film_html = '<span class="cup-film">FILM</span>' if lc.get("has_film") else ""
     price_part = f" · {escape(lc['price'])}" if lc.get("price") else ""
     cls = f"cup-card {extra_cls}".strip()
     return f"""
@@ -1180,7 +1059,6 @@ def render_cup_card(lc, subline, attrs="", extra_cls=""):
     <div class="cup-tile">
       <img src="{escape(lc['card'])}" alt="{escape(lc['order'])} at {escape(lc['name'])}" width="480" height="480" loading="lazy" decoding="async">
       {badge_html}
-      {film_html}
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1195,187 +1073,105 @@ def render_cup_card(lc, subline, attrs="", extra_cls=""):
 
 
 def render_home(cdn, links, latte_city):
-    rain = cdn.get("hero/tokyo-rain.jpg", "")
+    tokyo_img = cdn.get("hero/tokyo-night.jpg", "")
+    bkk_img = cdn.get("hero/bangkok-rain.jpg", "")
+    cost_img = cdn.get("hero/japan-cost.jpg", "")
+    gear_img = cdn.get("hero/gear-kit.jpg", "")
+    map_img = cdn.get("hero/tokyo-map.jpg", "")
     lut_before = cdn.get("luts/01_Kissaten_Warm_before.jpg", "")
     lut_after = cdn.get("luts/01_Kissaten_Warm_after.jpg", "")
     lc_site = escape(latte_city["site_url"])
-    bkk_map = latte_city["by_bangkok_name"]
-    bkk_cups = [
-        bkk_map["WWAPORTAL"],
-        bkk_map["The First Espresso Roaster"],
-        bkk_map["Hacking Coffee Flagship"],
+    pass_url = escape(links["products"]["all-asia-pass"])
+
+    featured_cups = [
+        latte_city["by_tokyo_name"]["Leaves Coffee Roasters"],
+        latte_city["by_tokyo_name"]["Glitch Coffee & Roasters"],
+        latte_city["by_bangkok_name"]["WWAPORTAL"],
     ]
-    bkk_stage_imgs = "".join(
-        f'<img src="{escape(c["card"])}" alt="{escape(c["order"])} at {escape(c["name"])}" width="480" height="480" loading="lazy" decoding="async">'
-        for c in bkk_cups
-    )
-    top_cards = [
-        render_cup_card(tp, f"{escape(tp['area'])} · {escape(tp['city'])}")
-        for tp in latte_city["top_picks"]
-    ]
+    lc_items = []
+    for c in featured_cups:
+        price_part = f" · {escape(c['price'])}" if c.get("price") else ""
+        lc_items.append(f"""
+    <a class="lc-item" href="{escape(c['url'])}" target="_blank" rel="noopener">
+      <div class="lc-tile">
+        <img src="{escape(c['card'])}" alt="{escape(c['order'])} at {escape(c['name'])}" width="480" height="480" loading="lazy" decoding="async">
+      </div>
+      <div class="lc-name"><span>{escape(c['name'])}</span><span class="cup-ext" aria-hidden="true">&#8599;</span></div>
+      <div class="lc-sub">{escape(c['city'])}{price_part}</div>
+    </a>
+""")
+
     portal_imgs = "".join(
         f'<img src="{escape(u)}" alt="" width="44" height="44" loading="lazy" decoding="async">'
-        for u in latte_city["portal_thumbs"]
+        for u in latte_city["portal_thumbs"][:3]
     )
-    portal_card = f"""
-  <a class="cup-portal" href="{lc_site}" target="_blank" rel="noopener">
-    <div>
-      <div class="mono" style="font-size:11px;letter-spacing:0.1em;text-transform:uppercase;color:#e2a45b;margin-bottom:12px;">Latte City</div>
-      <div class="portal-thumbs">{portal_imgs}</div>
-      <h3 class="serif" style="font-size:28px;font-weight:400;line-height:1.1;margin:14px 0 0;color:#faf8f4;">All 51 cafés, spinning cups &amp; 2 to 5s films.</h3>
-    </div>
-    <span class="btn amber" style="width:100%;">Open Latte City &#8599;</span>
-  </a>
-"""
-    pass_url = escape(links["products"]["all-asia-pass"])
+    lc_items.append(f"""
+    <a class="lc-item" href="{lc_site}" target="_blank" rel="noopener">
+      <div class="lc-tile portal">
+        <div class="portal-thumbs">{portal_imgs}</div>
+        <span class="serif" style="font-size:26px;line-height:1.1;color:#faf8f4;">All 51 cafés &amp; films</span>
+      </div>
+      <div class="lc-name"><span>Open Latte City</span><span class="cup-ext" aria-hidden="true">&#8599;</span></div>
+      <div class="lc-sub">Tokyo &amp; Bangkok · Map</div>
+    </a>
+""")
+
     body = f"""
-<section class="hub-intro">
-  <h1>Travel Guides, Receipts &amp; Film LUTs</h1>
-  <p class="lead" style="margin:0;">Tokyo and Bangkok coffee stops, exact trip costs, camera kit, and color grades.</p>
+<section class="home-lead">
+  <h1>Coffee guides, trip costs, gear &amp; film LUTs.</h1>
 </section>
 
-<div class="sec-head">
-  <p class="sec-label">City Guides</p>
-  <span class="sec-meta">2 CITIES · 59 STOPS</span>
-</div>
-<div class="hub-grid-2">
-  <a class="hub-card" href="/tokyo">
-    <div class="guide-media">
-      <img src="{escape(rain)}" alt="Rainy evening in Tokyo">
-      <span class="media-pill">32 Cafés</span>
-    </div>
-    <div class="hub-card-body">
-      <h2 style="margin:0;font-size:30px;">Tokyo</h2>
-      <div class="chip-row">
-        <span class="chip">15 days</span>
-        <span class="chip">Station codes</span>
-        <span class="chip">Cash-only flags</span>
-        <span class="chip">12 photos</span>
-      </div>
-    </div>
-    <div class="hub-card-foot">
-      <span class="mono" style="font-size:12px;color:var(--muted);">Free guide</span>
-      <span class="hub-arrow">Open Tokyo guide &rarr;</span>
-    </div>
+<div class="story-grid">
+  <a class="story-card" href="/tokyo">
+    <div class="story-media"><img src="{escape(tokyo_img)}" alt="Tokyo street at night"></div>
+    <div class="story-head"><h2 class="story-title">Tokyo</h2><span class="story-arrow">&rarr;</span></div>
+    <div class="story-meta">Guide · 32 cafés</div>
   </a>
 
-  <a class="hub-card" href="/bangkok">
-    <div class="guide-media">
-      <div class="bkk-cups-stage">{bkk_stage_imgs}</div>
-      <span class="media-pill">27 Cafés</span>
+  <a class="story-card" href="/bangkok">
+    <div class="story-media"><img src="{escape(bkk_img)}" alt="Rainy street in Bangkok"></div>
+    <div class="story-head"><h2 class="story-title">Bangkok</h2><span class="story-arrow">&rarr;</span></div>
+    <div class="story-meta">Guide · 27 cafés</div>
+  </a>
+
+  <a class="story-card" href="/japan-cost">
+    <div class="story-media"><img src="{escape(cost_img)}" alt="Tokyo subway station escalator"></div>
+    <div class="story-head"><h2 class="story-title">Japan Cost</h2><span class="story-arrow">&rarr;</span></div>
+    <div class="story-meta">Notes · $2,300 · 15 nights</div>
+  </a>
+
+  <a class="story-card" href="/gear">
+    <div class="story-media"><img src="{escape(gear_img)}" alt="Minimal travel camera and carry kit" loading="lazy"></div>
+    <div class="story-head"><h2 class="story-title">Camera &amp; Gear</h2><span class="story-arrow">&rarr;</span></div>
+    <div class="story-meta">Kit · Z50 II &amp; Pocket 4P</div>
+  </a>
+
+  <a class="story-card" href="/luts">
+    <div class="story-media split">
+      <img src="{escape(lut_before)}" alt="Neutral camera conversion" loading="lazy">
+      <img class="split-after" src="{escape(lut_after)}" alt="Kissaten Warm graded look" loading="lazy">
+      <div class="split-line"></div>
     </div>
-    <div class="hub-card-body">
-      <h2 style="margin:0;font-size:30px;">Bangkok</h2>
-      <div class="chip-row">
-        <span class="chip">14 days</span>
-        <span class="chip">Dirty lattes</span>
-        <span class="chip">Laptop-friendly</span>
-        <span class="chip">23 cup photos</span>
-      </div>
-    </div>
-    <div class="hub-card-foot">
-      <span class="mono" style="font-size:12px;color:var(--muted);">Free guide</span>
-      <span class="hub-arrow">Open Bangkok guide &rarr;</span>
-    </div>
+    <div class="story-head"><h2 class="story-title">Film LUTs</h2><span class="story-arrow">&rarr;</span></div>
+    <div class="story-meta">Download · 18 LUTs · $19</div>
+  </a>
+
+  <a class="story-card" href="{pass_url}" target="_blank" rel="noopener">
+    <div class="story-media"><img src="{escape(map_img)}" alt="Dark Tokyo café map with pin" loading="lazy"></div>
+    <div class="story-head"><h2 class="story-title">Offline Maps</h2><span class="story-arrow">&#8599;</span></div>
+    <div class="story-meta">Download · Tokyo + Bangkok · $29</div>
   </a>
 </div>
 
-<div class="sec-head">
-  <p class="sec-label">Trip Notes &amp; Gear</p>
-  <span class="sec-meta">COSTS &amp; KIT</span>
-</div>
-<div class="hub-grid-2">
-  <a class="hub-card" href="/japan-cost">
-    <div class="hub-card-body">
-      <h2 style="margin:0;font-size:28px;">Japan 15-Day Cost</h2>
-      <div class="mini-receipt">
-        <div class="mr-row"><span>Capsule hotels (15n)</span><span>$896</span></div>
-        <div class="mr-row"><span>Food &amp; 32 cafés</span><span>$726</span></div>
-        <div class="mr-row"><span>Flights, trains, visa &amp; eSIM</span><span>$678</span></div>
-        <div class="mr-row total"><span>TOTAL CORE TRIP</span><span>$2,300</span></div>
-      </div>
-    </div>
-    <div class="hub-card-foot">
-      <span class="mono" style="font-size:12px;color:var(--muted);">~$153 / day · Solo</span>
-      <span class="hub-arrow">Inspect full receipt &rarr;</span>
-    </div>
-  </a>
-
-  <a class="hub-card" href="/gear">
-    <div class="hub-card-body">
-      <h2 style="margin:0;font-size:28px;">Camera &amp; Packing Gear</h2>
-      <div class="mini-spec">
-        <div class="ms-row"><span class="ms-k">Camera</span><span class="ms-v">Nikon Z50 II</span></div>
-        <div class="ms-row"><span class="ms-k">Pocket</span><span class="ms-v">DJI Osmo Pocket 4 Pro</span></div>
-        <div class="ms-row"><span class="ms-k">Storage</span><span class="ms-v">Samsung T9 Portable SSD</span></div>
-        <div class="ms-row"><span class="ms-k">Carry</span><span class="ms-v">One backpack + Japan/TH eSIM</span></div>
-      </div>
-    </div>
-    <div class="hub-card-foot">
-      <span class="mono" style="font-size:12px;color:var(--muted);">6 items used on trip</span>
-      <span class="hub-arrow">See full gear list &rarr;</span>
-    </div>
-  </a>
-</div>
-
-<div class="sec-head">
-  <p class="sec-label">Latte City · Top Picks From Above</p>
-  <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
-    <a class="text-link" href="{lc_site}" target="_blank" rel="noopener">All 51 Cafés &#8599;</a>
-    <a class="text-link" href="{lc_site}/map/" target="_blank" rel="noopener">Map &#8599;</a>
-    <a class="text-link" href="{lc_site}/tokyo/" target="_blank" rel="noopener">Tokyo &#8599;</a>
-    <a class="text-link" href="{lc_site}/bangkok/" target="_blank" rel="noopener">Bangkok &#8599;</a>
+<section class="lc-section">
+  <div class="lc-head">
+    <h2 style="margin:0;font-size:28px;">Latte City</h2>
+    <a class="text-link" href="{lc_site}" target="_blank" rel="noopener">All 51 cafés &amp; map &#8599;</a>
   </div>
-</div>
-<div class="cup-grid">
-  {"".join(top_cards)}
-  {portal_card}
-</div>
-
-<div class="sec-head">
-  <p class="sec-label">Downloads</p>
-  <span class="sec-meta">LUTS &amp; OFFLINE MAPS</span>
-</div>
-<div class="hub-grid-2">
-  <a class="hub-card dark" href="/luts">
-    <div class="lut-split-thumb">
-      <img src="{escape(lut_before)}" alt="Neutral N-Log conversion" loading="lazy">
-      <img class="lut-after-img" src="{escape(lut_after)}" alt="Kissaten Warm graded look" loading="lazy">
-      <div class="lut-split-line"></div>
-      <span class="lut-split-tag left">NEUTRAL</span>
-      <span class="lut-split-tag right">KISSATEN WARM</span>
-    </div>
-    <div class="hub-card-body">
-      <h2 style="margin:0;font-size:28px;color:var(--dark-ink);">Asia Café Film LUTs</h2>
-      <div class="chip-row">
-        <span class="chip">18 .cube LUTs</span>
-        <span class="chip">6 Lightroom .xmp</span>
-        <span class="chip">N-Log · D-Log M · Rec.709</span>
-        <span class="chip">Free sample ($0)</span>
-      </div>
-    </div>
-    <div class="hub-card-foot">
-      <span class="mono" style="font-size:13px;color:var(--dark-ink);">$19 Launch</span>
-      <span class="hub-arrow">Compare all 6 looks &rarr;</span>
-    </div>
-  </a>
-
-  <a class="hub-card" href="{pass_url}" target="_blank" rel="noopener">
-    <div class="hub-card-body">
-      <h2 style="margin:0;font-size:28px;">All-Asia Offline Map Pass</h2>
-      <div class="mini-list">
-        <div class="ml-row"><strong>Tokyo 32 Cafés</strong><span class="ml-meta">KML map + PDF</span></div>
-        <div class="ml-row"><strong>Bangkok 27 Cafés</strong><span class="ml-meta">KML map + PDF</span></div>
-        <div class="ml-row"><strong>Japan 15-Day Budget</strong><span class="ml-meta">CSV spreadsheet</span></div>
-        <div class="ml-row"><strong>Saigon 25 Cafés</strong><span class="ml-meta">Jan 2027 (included)</span></div>
-      </div>
-    </div>
-    <div class="hub-card-foot">
-      <span class="mono" style="font-size:13px;color:var(--ink);">$29 · Polar</span>
-      <span class="hub-arrow">Get All-Asia Pass &#8599;</span>
-    </div>
-  </a>
-</div>
+  <div class="lc-row">
+    {"".join(lc_items)}
+  </div>
+</section>
 """
     return page_shell("Justin · Asia Coffee Guides, Trip Costs & Film LUTs", "Tokyo 32 cafés, Bangkok 27 cafés, Latte City overhead cups, film LUTs for Nikon N-Log and DJI D-Log M, and real Japan trip costs.", "home", body, links)
 
@@ -1577,7 +1373,7 @@ def render_tokyo(cafes, cdn, links, latte_city):
             stamps.append('<span class="stamp">RESERVE</span>')
 
         if c.get("photo"):
-            img_url = cdn.get(c["photo"], "")
+            img_url = (lc["photo"] if lc and lc.get("photo") else cdn.get(c["photo"], ""))
             lc_photo_link = (
                 f'<a class="text-link" style="font-size:13px;color:var(--accent);" href="{escape(lc["url"])}" target="_blank" rel="noopener">Cup &amp; Film &#8599;</a>'
                 if lc else ""
@@ -2144,7 +1940,7 @@ def render_japan_cost(links):
 
 
 def render_gear(gear_items, cdn, links):
-    street = cdn.get("hero/tokyo-street.jpg", "")
+    street = cdn.get("hero/gear-kit.jpg", "")
     groups = []
     seen = []
     for g in gear_items:

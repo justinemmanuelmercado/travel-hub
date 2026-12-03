@@ -15,7 +15,8 @@
       "url": "https://cafe.ejmercado.com/cafe/leaves-coffee-roasters/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-08-30-leaves-coffee-roasters-pic-1531-wb-6f1143ad33-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-08-30-leaves-coffee-roasters-pic-1531-wb-6f1143ad33-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1531-wb-9290f9f401.jpg"
     },
     {
       "id": "nadoya-no-katte",
@@ -28,7 +29,8 @@
       "url": "https://cafe.ejmercado.com/cafe/nadoya-no-katte/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-04-nadoya-no-katte-pic-1923-wb-85ac342f32-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-04-nadoya-no-katte-pic-1923-wb-85ac342f32-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1923-wb-3ffc136152.jpg"
     },
     {
       "id": "glitch-coffee-jimbocho",
@@ -41,7 +43,8 @@
       "url": "https://cafe.ejmercado.com/cafe/glitch-coffee-jimbocho/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-01-glitch-coffee-jimbocho-pic-1642-wb-ed9674b00b-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-01-glitch-coffee-jimbocho-pic-1642-wb-ed9674b00b-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1642-wb-a39c23b1c0.jpg"
     },
     {
       "id": "philocoffea",
@@ -54,7 +57,8 @@
       "url": "https://cafe.ejmercado.com/cafe/philocoffea/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-03-philocoffea-pic-1824-wb-48a46c3c2d-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-03-philocoffea-pic-1824-wb-48a46c3c2d-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1824-wb-a9644b1f23.jpg"
     },
     {
       "id": "wwaportal",
@@ -67,7 +71,8 @@
       "url": "https://cafe.ejmercado.com/cafe/wwaportal/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-04-wwaportal-pic-3607-wb-bd45bee54a-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-04-wwaportal-pic-3607-wb-bd45bee54a-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3607-wb-533ee3064d.jpg"
     },
     {
       "id": "the-first-coffee-roasters",
@@ -80,7 +85,8 @@
       "url": "https://cafe.ejmercado.com/cafe/the-first-coffee-roasters/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-06-the-first-espresso-roasters-pic-3724-wb-5b550bf7bf-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-06-the-first-espresso-roasters-pic-3724-wb-5b550bf7bf-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3724-wb-d79fa03093.jpg"
     },
     {
       "id": "hacking-coffee",
@@ -93,7 +99,8 @@
       "url": "https://cafe.ejmercado.com/cafe/hacking-coffee/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-06-hacking-coffee-pic-3707-wb-6c05de0aa9-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-06-hacking-coffee-pic-3707-wb-6c05de0aa9-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3707-wb-a5a2634139.jpg"
     }
   ],
   "portal_thumbs": [
@@ -114,7 +121,8 @@
       "url": "https://cafe.ejmercado.com/cafe/leaves-coffee-roasters/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-08-30-leaves-coffee-roasters-pic-1531-wb-6f1143ad33-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-08-30-leaves-coffee-roasters-pic-1531-wb-6f1143ad33-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1531-wb-9290f9f401.jpg"
     },
     "Nadoya no Katte": {
       "id": "nadoya-no-katte",
@@ -127,7 +135,8 @@
       "url": "https://cafe.ejmercado.com/cafe/nadoya-no-katte/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-04-nadoya-no-katte-pic-1923-wb-85ac342f32-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-04-nadoya-no-katte-pic-1923-wb-85ac342f32-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1923-wb-3ffc136152.jpg"
     },
     "Glitch Coffee & Roasters": {
       "id": "glitch-coffee-jimbocho",
@@ -140,7 +149,8 @@
       "url": "https://cafe.ejmercado.com/cafe/glitch-coffee-jimbocho/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-01-glitch-coffee-jimbocho-pic-1642-wb-ed9674b00b-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-01-glitch-coffee-jimbocho-pic-1642-wb-ed9674b00b-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1642-wb-a39c23b1c0.jpg"
     },
     "Philocoffea Omotesando": {
       "id": "philocoffea",
@@ -153,7 +163,8 @@
       "url": "https://cafe.ejmercado.com/cafe/philocoffea/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-03-philocoffea-pic-1824-wb-48a46c3c2d-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-03-philocoffea-pic-1824-wb-48a46c3c2d-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1824-wb-a9644b1f23.jpg"
     },
     "Fuglen Tokyo": {
       "id": "fuglen-tokyo",
@@ -166,7 +177,8 @@
       "url": "https://cafe.ejmercado.com/cafe/fuglen-tokyo/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-05-fuglen-tokyo-pic-1976-wb-f60d346483-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-05-fuglen-tokyo-pic-1976-wb-f60d346483-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1976-wb-c700ef5421.jpg"
     },
     "Light Up Coffee": {
       "id": "light-up-coffee",
@@ -179,7 +191,8 @@
       "url": "https://cafe.ejmercado.com/cafe/light-up-coffee/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-10-light-up-coffee-pic-2580-wb-e3184311cf-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-10-light-up-coffee-pic-2580-wb-e3184311cf-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-2580-wb-475c28777c.jpg"
     },
     "Coffee AMP the Roaster": {
       "id": "coffee-amp-koenji",
@@ -192,7 +205,8 @@
       "url": "https://cafe.ejmercado.com/cafe/coffee-amp-koenji/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-08-coffee-amp-the-roaster-pic-2400-wb-46729db578-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-08-coffee-amp-the-roaster-pic-2400-wb-46729db578-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-2400-wb-54e1891425.jpg"
     },
     "Porta Coffee Stand": {
       "id": "porta-coffee-stand",
@@ -205,7 +219,8 @@
       "url": "https://cafe.ejmercado.com/cafe/porta-coffee-stand/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-08-porta-coffee-stand-pic-2411-wb-73bbc32aea-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-08-porta-coffee-stand-pic-2411-wb-73bbc32aea-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-2411-wb-e8ad4ed1c9.jpg"
     },
     "MAME Tokyo": {
       "id": "mame-tokyo-sendagaya",
@@ -218,7 +233,8 @@
       "url": "https://cafe.ejmercado.com/cafe/mame-tokyo-sendagaya/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-02-mame-tokyo-sendagaya-pic-1692-wb-282dfe5474-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-02-mame-tokyo-sendagaya-pic-1692-wb-282dfe5474-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1692-wb-ea2f591ebc.jpg"
     },
     "Little Nap Coffee Stand": {
       "id": "little-nap-coffee-stand",
@@ -231,7 +247,8 @@
       "url": "https://cafe.ejmercado.com/cafe/little-nap-coffee-stand/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-05-little-nap-coffee-stand-pic-2016-wb-843127e11c-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-05-little-nap-coffee-stand-pic-2016-wb-843127e11c-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-2016-wb-7ec7f0a7b9.jpg"
     },
     "Up to You Coffee": {
       "id": "up-to-you-coffee",
@@ -244,7 +261,8 @@
       "url": "https://cafe.ejmercado.com/cafe/up-to-you-coffee/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-08-28-up-to-you-coffee-pic-1365-wb-5372bdf317-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-08-28-up-to-you-coffee-pic-1365-wb-5372bdf317-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1365-wb-8874d66df9.jpg"
     },
     "Geshary Coffee": {
       "id": "geshary-ginza",
@@ -257,7 +275,8 @@
       "url": "https://cafe.ejmercado.com/cafe/geshary-ginza/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-06-geshary-coffee-pic-2197-wb-3a665ca00a-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-06-geshary-coffee-pic-2197-wb-3a665ca00a-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-2197-wb-0fae8b927b.jpg"
     },
     "Akha Ama Coffee": {
       "id": "akha-ama-coffee",
@@ -270,7 +289,8 @@
       "url": "https://cafe.ejmercado.com/cafe/akha-ama-coffee/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-08-31-akha-ama-coffee-pic-1570-wb-94ce48099b-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-08-31-akha-ama-coffee-pic-1570-wb-94ce48099b-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1570-wb-19dac20eb5.jpg"
     },
     "Roar Coffee": {
       "id": "roar-coffee",
@@ -283,7 +303,8 @@
       "url": "https://cafe.ejmercado.com/cafe/roar-coffee/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-06-roar-coffee-pic-2155-wb-9d83f4e8e5-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-06-roar-coffee-pic-2155-wb-9d83f4e8e5-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-2155-wb-b5752efd64.jpg"
     },
     "Connel Coffee": {
       "id": "connel-coffee",
@@ -296,7 +317,8 @@
       "url": "https://cafe.ejmercado.com/cafe/connel-coffee/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-03-connel-coffee-pic-1792-wb-8bb0250058-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-03-connel-coffee-pic-1792-wb-8bb0250058-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1792-wb-09d62e278f.jpg"
     },
     "Paddlers Coffee": {
       "id": "paddlers-coffee-hatagaya",
@@ -309,7 +331,8 @@
       "url": "https://cafe.ejmercado.com/cafe/paddlers-coffee-hatagaya/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-01-paddlers-coffee-pic-1664-wb-7799a82f62-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-01-paddlers-coffee-pic-1664-wb-7799a82f62-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1664-wb-a7f7ff2e3d.jpg"
     },
     "Onibus Coffee": {
       "id": "onibus-coffee",
@@ -322,7 +345,8 @@
       "url": "https://cafe.ejmercado.com/cafe/onibus-coffee/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-07-onibus-coffee-pic-2299-wb-0a2770d3b6-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-07-onibus-coffee-pic-2299-wb-0a2770d3b6-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-2299-wb-6c90f9037f.jpg"
     },
     "Allpress Espresso Tokyo": {
       "id": "allpress",
@@ -335,7 +359,8 @@
       "url": "https://cafe.ejmercado.com/cafe/allpress/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-08-29-allpress-espresso-pic-1382-wb-2e67256619-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-08-29-allpress-espresso-pic-1382-wb-2e67256619-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1382-wb-b933444e5c.jpg"
     },
     "Fuglen Asakusa": {
       "id": "fuglen-asakusa",
@@ -348,7 +373,8 @@
       "url": "https://cafe.ejmercado.com/cafe/fuglen-asakusa/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-08-30-fuglen-asakusa-pic-1457-wb-e3e0c444ce-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-08-30-fuglen-asakusa-pic-1457-wb-e3e0c444ce-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1457-wb-f68dc5f771.jpg"
     },
     "Single O Kanda Awajicho": {
       "id": "single-o-kanda-awajicho",
@@ -361,7 +387,8 @@
       "url": "https://cafe.ejmercado.com/cafe/single-o-kanda-awajicho/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-02-single-o-kanda-pic-1706-wb-3a403b3636-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-02-single-o-kanda-pic-1706-wb-3a403b3636-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1706-wb-1ac38f7f4b.jpg"
     },
     "Apollon's Gold": {
       "id": "apollons-gold-akasaka",
@@ -374,7 +401,8 @@
       "url": "https://cafe.ejmercado.com/cafe/apollons-gold-akasaka/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-02-apollons-gold-pic-1730-wb-bae018f716-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-02-apollons-gold-pic-1730-wb-bae018f716-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1730-wb-90811405f9.jpg"
     },
     "Vannelli Coffee": {
       "id": "vannelli-japan",
@@ -387,7 +415,8 @@
       "url": "https://cafe.ejmercado.com/cafe/vannelli-japan/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-03-vannelli-japan-pic-1751-wb-020e495de4-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-03-vannelli-japan-pic-1751-wb-020e495de4-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1751-wb-a5e8979e1b.jpg"
     },
     "The Roastery by Nozy Coffee": {
       "id": "the-roastery-by-nozy-coffee",
@@ -400,7 +429,8 @@
       "url": "https://cafe.ejmercado.com/cafe/the-roastery-by-nozy-coffee/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-03-the-roastery-by-nozy-pic-1871-wb-3305ed054d-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-03-the-roastery-by-nozy-pic-1871-wb-3305ed054d-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1871-wb-33bbebf9ea.jpg"
     },
     "Verve Coffee Roasters": {
       "id": "verve-coffee-shibuya",
@@ -413,7 +443,8 @@
       "url": "https://cafe.ejmercado.com/cafe/verve-coffee-shibuya/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-05-verve-coffee-pic-2026-wb-d5cb3086fd-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-05-verve-coffee-pic-2026-wb-d5cb3086fd-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-2026-wb-ec4dcc3387.jpg"
     },
     "Duct Coffee Lab": {
       "id": "duct-coffee-lab",
@@ -426,7 +457,8 @@
       "url": "https://cafe.ejmercado.com/cafe/duct-coffee-lab/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-07-duct-coffee-lab-pic-2323-wb-6446b7fa42-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-07-duct-coffee-lab-pic-2323-wb-6446b7fa42-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-2323-wb-8fec9345ae.jpg"
     },
     "Brooklyn Roasting Company": {
       "id": "brooklyn-roasting-company-shimokitazawa",
@@ -439,7 +471,8 @@
       "url": "https://cafe.ejmercado.com/cafe/brooklyn-roasting-company-shimokitazawa/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-07-brooklyn-roasting-company-pic-2337-wb-1c91a92568-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-07-brooklyn-roasting-company-pic-2337-wb-1c91a92568-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-2337-wb-8fd7a45e96.jpg"
     },
     "About Life Coffee Brewers": {
       "id": "about-life-shibuya",
@@ -452,7 +485,8 @@
       "url": "https://cafe.ejmercado.com/cafe/about-life-shibuya/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-09-about-life-coffee-brewers-pic-2512-wb-49607a5337-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-09-about-life-coffee-brewers-pic-2512-wb-49607a5337-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-2512-wb-a239454479.jpg"
     },
     "Sedai Coffee": {
       "id": "sedai-coffee-roasters",
@@ -465,7 +499,8 @@
       "url": "https://cafe.ejmercado.com/cafe/sedai-coffee-roasters/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-11-sedai-coffee-roasters-pic-2624-wb-e7bced80c9-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-11-sedai-coffee-roasters-pic-2624-wb-e7bced80c9-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-2624-wb-891f7c87c5.jpg"
     }
   },
   "by_bangkok_name": {
@@ -480,7 +515,8 @@
       "url": "https://cafe.ejmercado.com/cafe/wwaportal/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-04-wwaportal-pic-3607-wb-bd45bee54a-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-04-wwaportal-pic-3607-wb-bd45bee54a-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3607-wb-533ee3064d.jpg"
     },
     "Ceresia Coffee Roasters": {
       "id": "ceresia-coffee-roasters",
@@ -493,7 +529,8 @@
       "url": "https://cafe.ejmercado.com/cafe/ceresia-coffee-roasters/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-24-ceresia-coffee-roasters-pic-3292-wb-ae3ca6bc74-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-24-ceresia-coffee-roasters-pic-3292-wb-ae3ca6bc74-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3292-wb-a5c6a4c41e.jpg"
     },
     "The First Espresso Roaster": {
       "id": "the-first-coffee-roasters",
@@ -506,7 +543,8 @@
       "url": "https://cafe.ejmercado.com/cafe/the-first-coffee-roasters/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-06-the-first-espresso-roasters-pic-3724-wb-5b550bf7bf-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-06-the-first-espresso-roasters-pic-3724-wb-5b550bf7bf-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3724-wb-d79fa03093.jpg"
     },
     "Hacking Coffee Flagship": {
       "id": "hacking-coffee",
@@ -519,7 +557,8 @@
       "url": "https://cafe.ejmercado.com/cafe/hacking-coffee/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-06-hacking-coffee-pic-3707-wb-6c05de0aa9-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-06-hacking-coffee-pic-3707-wb-6c05de0aa9-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3707-wb-a5a2634139.jpg"
     },
     "Poony Poony Coffee": {
       "id": "poonypoonypoony",
@@ -532,7 +571,8 @@
       "url": "https://cafe.ejmercado.com/cafe/poonypoonypoony/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-05-poonypoonypoony-pic-3690-wb-a7306cba7e-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-05-poonypoonypoony-pic-3690-wb-a7306cba7e-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3690-wb-2b677b66c4.jpg"
     },
     "La Cabra": {
       "id": "la-cabra",
@@ -545,7 +585,8 @@
       "url": "https://cafe.ejmercado.com/cafe/la-cabra/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-03-la-cabra-pic-3572-wb-11a2896176-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-03-la-cabra-pic-3572-wb-11a2896176-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3572-wb-536b7bff01.jpg"
     },
     "Piccolo Vicolo": {
       "id": "piccolo-viccolo",
@@ -558,7 +599,8 @@
       "url": "https://cafe.ejmercado.com/cafe/piccolo-viccolo/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-07-piccolo-viccolo-pic-3752-wb-b774e8b927-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-07-piccolo-viccolo-pic-3752-wb-b774e8b927-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3752-wb-5fb27e7878.jpg"
     },
     "Terroir": {
       "id": "terroir",
@@ -571,7 +613,8 @@
       "url": "https://cafe.ejmercado.com/cafe/terroir/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-30-terroir-pic-3488-wb-6173a7cef4-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-30-terroir-pic-3488-wb-6173a7cef4-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3488-wb-195f8875db.jpg"
     },
     "Paga Microroastery": {
       "id": "paga-microroastery",
@@ -584,7 +627,8 @@
       "url": "https://cafe.ejmercado.com/cafe/paga-microroastery/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-05-paga-microroastery-pic-3676-wb-d3a1206b3f-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-05-paga-microroastery-pic-3676-wb-d3a1206b3f-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3676-wb-f1aecde2ea.jpg"
     },
     "Nana Coffee Roasters Ari": {
       "id": "nana-coffee-roasters-ari",
@@ -597,7 +641,8 @@
       "url": "https://cafe.ejmercado.com/cafe/nana-coffee-roasters-ari/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-29-nana-coffee-roasters-pic-3449-wb-3450a0f3b9-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-29-nana-coffee-roasters-pic-3449-wb-3450a0f3b9-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3449-wb-5abd5bc66a.jpg"
     },
     "Kaizen Espresso Bar": {
       "id": "kaizen-espresso-bar",
@@ -610,7 +655,8 @@
       "url": "https://cafe.ejmercado.com/cafe/kaizen-espresso-bar/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-01-kaizen-espresso-bar-pic-3534-wb-f825289092-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-01-kaizen-espresso-bar-pic-3534-wb-f825289092-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3534-wb-fa927d3e91.jpg"
     },
     "Song Wat Coffee Roasters": {
       "id": "song-wat-coffee-roasters",
@@ -623,7 +669,8 @@
       "url": "https://cafe.ejmercado.com/cafe/song-wat-coffee-roasters/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-30-song-wat-coffee-roasters-pic-3521-wb-cb515f48fd-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-30-song-wat-coffee-roasters-pic-3521-wb-cb515f48fd-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3521-wb-c5f8118962.jpg"
     },
     "Lilou & Laliart": {
       "id": "lilou-and-laliart",
@@ -636,7 +683,8 @@
       "url": "https://cafe.ejmercado.com/cafe/lilou-and-laliart/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-29-lilou-and-laliart-pic-3469-wb-2f995be4e8-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-29-lilou-and-laliart-pic-3469-wb-2f995be4e8-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3469-wb-629adad3da.jpg"
     },
     "Cum Coffee": {
       "id": "cum-coffee-thong-lo",
@@ -649,7 +697,8 @@
       "url": "https://cafe.ejmercado.com/cafe/cum-coffee-thong-lo/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-01-cum-coffee-pic-3548-wb-953e83d6a4-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-01-cum-coffee-pic-3548-wb-953e83d6a4-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3548-wb-bb8de86052.jpg"
     },
     "Sarnies Roastery": {
       "id": "sarnies-roastery",
@@ -662,7 +711,8 @@
       "url": "https://cafe.ejmercado.com/cafe/sarnies-roastery/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-26-sarnies-roastery-pic-3337-wb-a21ca24fde-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-26-sarnies-roastery-pic-3337-wb-a21ca24fde-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3337-wb-beb7a2a6db.jpg"
     },
     "Rise Coffee Flagship": {
       "id": "rise-coffee-flagship",
@@ -675,7 +725,8 @@
       "url": "https://cafe.ejmercado.com/cafe/rise-coffee-flagship/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-04-rise-coffee-flagship-pic-3643-wb-b3c99e8f09-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-04-rise-coffee-flagship-pic-3643-wb-b3c99e8f09-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3643-wb-2d9d31c78a.jpg"
     },
     "As Is Coffee": {
       "id": "as-is-coffee",
@@ -688,7 +739,8 @@
       "url": "https://cafe.ejmercado.com/cafe/as-is-coffee/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-03-as-is-coffee-pic-3595-wb-ce27f49fec-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-03-as-is-coffee-pic-3595-wb-ce27f49fec-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3595-wb-cb77b0f082.jpg"
     },
     "Chata Specialty Coffee": {
       "id": "chata-specialty-coffee",
@@ -701,7 +753,8 @@
       "url": "https://cafe.ejmercado.com/cafe/chata-specialty-coffee/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-03-chata-specialty-coffee-pic-3563-wb-fae322d32e-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-03-chata-specialty-coffee-pic-3563-wb-fae322d32e-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3563-wb-9d80a6b9a3.jpg"
     },
     "Ristr8to": {
       "id": "ristr8to",
@@ -714,7 +767,8 @@
       "url": "https://cafe.ejmercado.com/cafe/ristr8to/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-30-ristr8to-pic-3510-wb-09fc68451c-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-30-ristr8to-pic-3510-wb-09fc68451c-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3510-wb-f5b76f4e26.jpg"
     },
     "Roots": {
       "id": "roots-saladaeng",
@@ -727,7 +781,8 @@
       "url": "https://cafe.ejmercado.com/cafe/roots-saladaeng/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-28-roots-pic-3421-wb-19cdc28861-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-28-roots-pic-3421-wb-19cdc28861-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3421-wb-426128e9a4.jpg"
     },
     "Roast": {
       "id": "roast-emquartier",
@@ -740,7 +795,8 @@
       "url": "https://cafe.ejmercado.com/cafe/roast-emquartier/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-27-roast-pic-3375-wb-d8f9f0a4b9-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-27-roast-pic-3375-wb-d8f9f0a4b9-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3375-wb-63150fa1c3.jpg"
     },
     "Wanwan Coffee Roasters": {
       "id": "wanwanwan-coffee",
@@ -753,7 +809,8 @@
       "url": "https://cafe.ejmercado.com/cafe/wanwanwan-coffee/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-05-wanwanwan-coffee-pic-3700-wb-3e57c6f6b4-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-10-05-wanwanwan-coffee-pic-3700-wb-3e57c6f6b4-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3700-wb-df7e6c734c.jpg"
     },
     "Cavernes": {
       "id": "cavernes",
@@ -766,7 +823,8 @@
       "url": "https://cafe.ejmercado.com/cafe/cavernes/",
       "card": "https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-28-cavernes-pic-3404-wb-a84d232327-480.webp",
       "thumb": "https://cafe-haus-ejm.b-cdn.net/media/thumbs/2026-09-28-cavernes-pic-3404-wb-a84d232327-160.webp",
-      "has_film": true
+      "has_film": true,
+      "photo": "https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3404-wb-849097be78.jpg"
     }
   }
 }

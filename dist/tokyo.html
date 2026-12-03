@@ -152,275 +152,151 @@ body.dark-page .lead { color: var(--dark-muted); }
 }
 body.dark-page .text-link { color: var(--dark-muted); }
 
-.hub-intro {
-  padding: 28px 0 6px;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px 24px;
-  flex-wrap: wrap;
+.home-lead {
+  padding: 40px 0 28px;
+  max-width: 680px;
 }
-.hub-intro h1 {
-  font-size: clamp(30px, 4vw, 44px);
+.home-lead h1 {
+  font-size: clamp(32px, 4.4vw, 48px);
+  line-height: 1.08;
   margin: 0;
 }
-.sec-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin: 34px 0 14px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--ink);
-}
-.sec-label {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink);
-  margin: 0;
-}
-.sec-meta {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 12px;
-  color: var(--muted);
-}
-.hub-grid-2 {
+.story-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 24px;
 }
-.hub-card {
-  display: flex;
-  flex-direction: column;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  overflow: hidden;
-  box-shadow: 0 1px 2px rgba(20, 18, 16, 0.05);
-  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+.story-card {
+  display: block;
   text-decoration: none;
   color: inherit;
 }
-.hub-card:hover {
-  opacity: 1;
-  transform: translateY(-2px);
-  border-color: var(--ink);
-  box-shadow: 0 10px 24px -14px rgba(20, 18, 16, 0.28);
-}
-.hub-card.dark {
-  background: var(--dark-bg);
-  color: var(--dark-ink);
-  border-color: #2c2c33;
-}
-.hub-card.dark:hover { border-color: var(--amber); }
-.hub-card-body {
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  flex: 1;
-}
-.hub-card-foot {
-  margin-top: auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 18px;
-  border-top: 1px solid var(--line);
-  background: var(--bg);
-  font-size: 13.5px;
-  font-weight: 600;
-}
-.hub-card.dark .hub-card-foot {
-  border-top-color: var(--dark-line);
-  background: var(--dark-surface);
-}
-.hub-arrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--accent);
-  transition: transform 0.16s ease;
-}
-.hub-card.dark .hub-arrow { color: var(--amber); }
-.hub-card:hover .hub-arrow { transform: translateX(3px); }
-.guide-media {
+.story-card:hover { opacity: 1; }
+.story-media {
   position: relative;
-  aspect-ratio: 16 / 10;
-  background: var(--recess);
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-bottom: 1px solid var(--line);
+  background: var(--recess);
+  border-radius: 2px;
 }
-.guide-media > img {
+.story-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.4s ease;
+  transition: transform 0.5s ease;
 }
-.hub-card:hover .guide-media > img { transform: scale(1.02); }
-.media-pill {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 4px 9px;
-  background: rgba(20, 18, 16, 0.86);
-  color: #faf8f4;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  z-index: 3;
-}
-.bkk-cups-stage {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-  background: var(--recess);
-}
-.bkk-cups-stage img {
-  width: 34%;
-  max-width: 150px;
-  aspect-ratio: 1;
-  object-fit: contain;
-  margin-left: -18px;
-  filter: drop-shadow(0 8px 14px rgba(20, 18, 16, 0.16));
-  transition: transform 0.4s ease;
-}
-.bkk-cups-stage img:first-child { margin-left: 0; }
-.bkk-cups-stage img:nth-child(2) { transform: scale(1.1); z-index: 2; }
-.hub-card:hover .bkk-cups-stage img:first-child { transform: rotate(-10deg); }
-.hub-card:hover .bkk-cups-stage img:nth-child(2) { transform: scale(1.12) rotate(-8deg); }
-.hub-card:hover .bkk-cups-stage img:last-child { transform: rotate(10deg); }
-.chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.chip {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 11.5px;
-  padding: 3px 8px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--muted);
-}
-.hub-card.dark .chip {
-  border-color: var(--dark-line);
-  background: var(--dark-surface);
-  color: var(--dark-muted);
-}
-.mini-receipt {
-  padding: 14px 16px;
-  background: #faf8f4;
-  border: 1px dashed #bfb7a8;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 12.5px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.mr-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  color: var(--muted);
-}
-.mr-row.total {
-  border-top: 1.5px solid var(--ink);
-  padding-top: 8px;
-  margin-top: 2px;
-  color: var(--ink);
-  font-weight: 700;
-  font-size: 14px;
-}
-.mini-spec {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--line);
-}
-.ms-row {
-  display: grid;
-  grid-template-columns: 82px 1fr;
-  gap: 10px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 13.5px;
-  align-items: baseline;
-}
-.ms-k {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-}
-.ms-v { font-weight: 600; color: var(--ink); }
-.lut-split-thumb {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: #000000;
-  border-bottom: 1px solid var(--dark-line);
-}
-.lut-split-thumb img {
+.story-card:hover .story-media img { transform: scale(1.03); }
+.story-media.split img {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
-.lut-split-thumb img.lut-after-img { clip-path: inset(0 0 0 50%); }
-.lut-split-line {
+.story-media.split img.split-after { clip-path: inset(0 0 0 50%); }
+.story-media.split .split-line {
   position: absolute;
   top: 0;
   bottom: 0;
   left: 50%;
-  width: 2px;
-  background: #faf8f4;
-  z-index: 3;
+  width: 1px;
+  background: rgba(250, 248, 244, 0.9);
+  z-index: 2;
 }
-.lut-split-tag {
-  position: absolute;
-  bottom: 10px;
-  padding: 3px 7px;
-  background: rgba(13, 13, 14, 0.84);
-  color: #faf8f4;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
-  z-index: 4;
-}
-.lut-split-tag.left { left: 10px; }
-.lut-split-tag.right { right: 10px; }
-.mini-list {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--line);
-}
-.ml-row {
+.story-head {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 13.5px;
   align-items: baseline;
+  gap: 10px;
+  margin-top: 12px;
 }
-.ml-meta {
+.story-title {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0;
+}
+.story-card:hover .story-title {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.story-arrow {
   font-family: "JetBrains Mono", monospace;
-  font-size: 11.5px;
+  font-size: 14px;
+  color: var(--accent);
+  transition: transform 0.16s ease;
+}
+.story-card:hover .story-arrow { transform: translateX(3px); }
+.story-meta {
+  margin-top: 4px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
   color: var(--muted);
-  white-space: nowrap;
+}
+.lc-section { margin-top: 64px; }
+.lc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.lc-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.lc-item {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+.lc-item:hover { opacity: 1; }
+.lc-tile {
+  aspect-ratio: 1;
+  padding: 13%;
+  background: var(--recess);
+  border-radius: 2px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.lc-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.45s ease;
+}
+.lc-item:hover .lc-tile img { transform: rotate(-12deg) scale(0.97); }
+.lc-tile.portal {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.lc-name {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.lc-item:hover .lc-name span:first-child {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lc-sub {
+  margin-top: 2px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--muted);
 }
 
 .split-header {
@@ -1055,9 +931,10 @@ body.dark-page footer.site-foot {
 }
 
 @media (max-width: 900px) {
-  .split-header, .cost-spread, .gear-hero, .pricing-2, .hub-grid-2 { grid-template-columns: 1fr; }
+  .split-header, .cost-spread, .gear-hero, .pricing-2 { grid-template-columns: 1fr; }
   .stays-grid, .dark-grid-3, .photo-band-grid { grid-template-columns: 1fr; }
-  .cup-grid { grid-template-columns: repeat(2, 1fr); }
+  .story-grid { grid-template-columns: repeat(2, 1fr); gap: 32px 18px; }
+  .cup-grid, .lc-row { grid-template-columns: repeat(2, 1fr); }
   .bkk-grid { grid-template-columns: 1fr; }
   .index-row { grid-template-columns: 48px 1fr 94px; gap: 10px; }
   .index-row .col-hide, .index-row .index-num { display: none; }
@@ -1066,6 +943,9 @@ body.dark-page footer.site-foot {
 @media (max-width: 640px) {
   body { font-size: 15px; }
   .wrap { padding: 0 16px; }
+  .home-lead { padding: 28px 0 20px; }
+  .story-grid { grid-template-columns: 1fr; gap: 28px; }
+  .lc-row { gap: 16px; }
   header.site-head { position: static; }
   .nav-row { flex-direction: column; align-items: stretch; padding: 12px 0; gap: 10px; }
   .nav-links {
@@ -1144,7 +1024,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-08-30-leaves-coffee-roasters-pic-1531-wb-6f1143ad33-480.webp" alt="Latte at Leaves Coffee Roasters" width="480" height="480" loading="lazy" decoding="async">
       <span class="cup-badge top">&#9733; Top pick</span>
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1160,7 +1039,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-04-nadoya-no-katte-pic-1923-wb-85ac342f32-480.webp" alt="Hot café latte at Nadoya no Katte" width="480" height="480" loading="lazy" decoding="async">
       <span class="cup-badge top">&#9733; Top pick</span>
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1176,7 +1054,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-01-glitch-coffee-jimbocho-pic-1642-wb-ed9674b00b-480.webp" alt="Hot latte at Glitch Coffee, Jimbocho" width="480" height="480" loading="lazy" decoding="async">
       <span class="cup-badge top">&#9733; Top pick</span>
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1192,7 +1069,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-03-philocoffea-pic-1824-wb-48a46c3c2d-480.webp" alt="Hot oat latte at Philocoffea" width="480" height="480" loading="lazy" decoding="async">
       <span class="cup-badge top">&#9733; Top pick</span>
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1208,7 +1084,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-05-fuglen-tokyo-pic-1976-wb-f60d346483-480.webp" alt="Double-shot oat latte at Fuglen Tokyo" width="480" height="480" loading="lazy" decoding="async">
       <span class="cup-badge">Worth a visit</span>
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1224,7 +1099,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-10-light-up-coffee-pic-2580-wb-e3184311cf-480.webp" alt="Latte at Light Up Coffee" width="480" height="480" loading="lazy" decoding="async">
       <span class="cup-badge">Worth a visit</span>
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1240,7 +1114,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-08-coffee-amp-the-roaster-pic-2400-wb-46729db578-480.webp" alt="Latte at Amp Coffee, Koenji" width="480" height="480" loading="lazy" decoding="async">
       <span class="cup-badge">Worth a visit</span>
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1256,7 +1129,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-08-porta-coffee-stand-pic-2411-wb-73bbc32aea-480.webp" alt="Hot oat latte at Porta Coffee Stand" width="480" height="480" loading="lazy" decoding="async">
       <span class="cup-badge">Worth a visit</span>
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1272,7 +1144,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-02-mame-tokyo-sendagaya-pic-1692-wb-282dfe5474-480.webp" alt="Latte at MAME Tokyo, Sendagaya" width="480" height="480" loading="lazy" decoding="async">
       <span class="cup-badge">Worth a visit</span>
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1288,7 +1159,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-05-little-nap-coffee-stand-pic-2016-wb-843127e11c-480.webp" alt="Oat latte at Little Nap Coffee Stand, Shibuya" width="480" height="480" loading="lazy" decoding="async">
       <span class="cup-badge">Worth a visit</span>
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1304,7 +1174,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-08-28-up-to-you-coffee-pic-1365-wb-5372bdf317-480.webp" alt="Latte at Up to You Coffee" width="480" height="480" loading="lazy" decoding="async">
       <span class="cup-badge">Worth a visit</span>
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1320,7 +1189,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-06-geshary-coffee-pic-2197-wb-3a665ca00a-480.webp" alt="Latte at Geshary Coffee, Ginza" width="480" height="480" loading="lazy" decoding="async">
       <span class="cup-badge">Worth a visit</span>
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1336,7 +1204,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-08-31-akha-ama-coffee-pic-1570-wb-94ce48099b-480.webp" alt="Dirty latte at Akha Ama Coffee" width="480" height="480" loading="lazy" decoding="async">
       <span class="cup-badge">Worth a visit</span>
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1352,7 +1219,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-06-roar-coffee-pic-2155-wb-9d83f4e8e5-480.webp" alt="Latte at Roar Coffee" width="480" height="480" loading="lazy" decoding="async">
       <span class="cup-badge">Worth a visit</span>
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1368,7 +1234,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-03-connel-coffee-pic-1792-wb-8bb0250058-480.webp" alt="Café latte at Connel Coffee" width="480" height="480" loading="lazy" decoding="async">
       <span class="cup-badge">Worth a visit</span>
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1384,7 +1249,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-01-paddlers-coffee-pic-1664-wb-7799a82f62-480.webp" alt="Latte at Paddlers Coffee, Hatagaya" width="480" height="480" loading="lazy" decoding="async">
       
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1400,7 +1264,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-07-onibus-coffee-pic-2299-wb-0a2770d3b6-480.webp" alt="Latte at Onibus Coffee" width="480" height="480" loading="lazy" decoding="async">
       
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1416,7 +1279,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-08-29-allpress-espresso-pic-1382-wb-2e67256619-480.webp" alt="Latte at Allpress" width="480" height="480" loading="lazy" decoding="async">
       
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1432,7 +1294,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-08-30-fuglen-asakusa-pic-1457-wb-e3e0c444ce-480.webp" alt="Latte at Fuglen Asakusa" width="480" height="480" loading="lazy" decoding="async">
       
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1448,7 +1309,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-02-single-o-kanda-pic-1706-wb-3a403b3636-480.webp" alt="Latte at Single O, Kanda Awajicho" width="480" height="480" loading="lazy" decoding="async">
       
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1464,7 +1324,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-02-apollons-gold-pic-1730-wb-bae018f716-480.webp" alt="Latte at Apollon’s Gold, Akasaka" width="480" height="480" loading="lazy" decoding="async">
       
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1480,7 +1339,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-03-vannelli-japan-pic-1751-wb-020e495de4-480.webp" alt="Café latte at Vannelli Japan" width="480" height="480" loading="lazy" decoding="async">
       
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1496,7 +1354,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-03-the-roastery-by-nozy-pic-1871-wb-3305ed054d-480.webp" alt="Latte at The Roastery by Nozy Coffee" width="480" height="480" loading="lazy" decoding="async">
       
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1512,7 +1369,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-05-verve-coffee-pic-2026-wb-d5cb3086fd-480.webp" alt="Latte at Verve Coffee, Shibuya" width="480" height="480" loading="lazy" decoding="async">
       
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1528,7 +1384,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-07-duct-coffee-lab-pic-2323-wb-6446b7fa42-480.webp" alt="Latte at Duct Coffee Lab" width="480" height="480" loading="lazy" decoding="async">
       
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1544,7 +1399,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-07-brooklyn-roasting-company-pic-2337-wb-1c91a92568-480.webp" alt="Latte at Brooklyn Roasting Company, Shimokitazawa" width="480" height="480" loading="lazy" decoding="async">
       
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1560,7 +1414,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-09-about-life-coffee-brewers-pic-2512-wb-49607a5337-480.webp" alt="Latte at About Life Coffee Brewers, Shibuya" width="480" height="480" loading="lazy" decoding="async">
       
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1576,7 +1429,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-11-sedai-coffee-roasters-pic-2624-wb-e7bced80c9-480.webp" alt="Oat latte with upgraded espresso at Sedai Coffee and Roasters" width="480" height="480" loading="lazy" decoding="async">
       
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1600,7 +1452,7 @@ body.dark-page footer.site-foot {
     <div class="photo-band-grid" id="photoBandGrid">
       
   <article class="photo-cell filterable" data-tier="top" data-cash="1" data-loop="East Tokyo &amp; Kiyosumi" data-search="leaves coffee roasters honjo / kuramae east tokyo &amp; kiyosumi house latte &amp; milk brew my favorite latte of the entire tokyo trip. ex-boxer founder yasuo ishii roasts some of the cleanest beans in the city; multiple tokyo baristas told me to go here. e11">
-    <img src="/media/cafes/leaves.jpg" alt="Leaves Coffee Roasters" loading="lazy">
+    <img src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1531-wb-9290f9f401.jpg" alt="Leaves Coffee Roasters" loading="lazy">
     <div class="photo-body">
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
         <h3>Leaves Coffee Roasters</h3>
@@ -1617,7 +1469,7 @@ body.dark-page footer.site-foot {
   </article>
 
   <article class="photo-cell filterable" data-tier="top" data-cash="0" data-loop="Yoyogi &amp; Tomigaya" data-search="nadoya no katte yoyogi-uehara yoyogi &amp; tomigaya single-origin pour-over &amp; milk drink my second favorite latte in tokyo. set in a 60-year-old house and garden pouring glitch-roasted beans, open fridays to sundays only. c01">
-    <img src="/media/cafes/nadoya.jpg" alt="Nadoya no Katte" loading="lazy">
+    <img src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1923-wb-3ffc136152.jpg" alt="Nadoya no Katte" loading="lazy">
     <div class="photo-body">
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
         <h3>Nadoya no Katte</h3>
@@ -1634,7 +1486,7 @@ body.dark-page footer.site-foot {
   </article>
 
   <article class="photo-cell filterable" data-tier="top" data-cash="0" data-loop="Central &amp; Ginza" data-search="glitch coffee &amp; roasters jimbocho central &amp; ginza milan nitro-washed latte &amp; pour-over flight my third favorite latte and worth the splurge. the milan latte tasted genuinely like melon; expect a queue and guided bean selection. z07">
-    <img src="/media/cafes/glitch.jpg" alt="Glitch Coffee &amp; Roasters" loading="lazy">
+    <img src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1642-wb-a39c23b1c0.jpg" alt="Glitch Coffee &amp; Roasters" loading="lazy">
     <div class="photo-body">
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
         <h3>Glitch Coffee &amp; Roasters</h3>
@@ -1651,7 +1503,7 @@ body.dark-page footer.site-foot {
   </article>
 
   <article class="photo-cell filterable" data-tier="top" data-cash="1" data-loop="Shibuya &amp; Aoyama" data-search="philocoffea omotesando omotesando shibuya &amp; aoyama light-roast oat latte tucked in a basement space in omotesando. my first standout light-roast oat latte of the trip, almost tea-like with great balance. g02">
-    <img src="/media/cafes/philocoffea.jpg" alt="Philocoffea Omotesando" loading="lazy">
+    <img src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1824-wb-a9644b1f23.jpg" alt="Philocoffea Omotesando" loading="lazy">
     <div class="photo-body">
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
         <h3>Philocoffea Omotesando</h3>
@@ -1668,7 +1520,7 @@ body.dark-page footer.site-foot {
   </article>
 
   <article class="photo-cell filterable" data-tier="top" data-cash="0" data-loop="Yoyogi &amp; Tomigaya" data-search="fuglen tokyo tomigaya yoyogi &amp; tomigaya oat latte with extra shot the original 2012 tokyo branch from oslo. vintage norwegian furniture (most of it for sale) and a nutty, chocolatey oat latte that beat the asakusa branch. c02">
-    <img src="/media/cafes/fuglen.jpg" alt="Fuglen Tokyo" loading="lazy">
+    <img src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1976-wb-c700ef5421.jpg" alt="Fuglen Tokyo" loading="lazy">
     <div class="photo-body">
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
         <h3>Fuglen Tokyo</h3>
@@ -1685,7 +1537,7 @@ body.dark-page footer.site-foot {
   </article>
 
   <article class="photo-cell filterable" data-tier="top" data-cash="0" data-loop="West Tokyo (Koenji &amp; Kichijoji)" data-search="light up coffee kichijoji west tokyo (koenji &amp; kichijoji) kenyan single-origin latte bright, approachable light roasts in a relaxed kichijoji room. great value and easy to love even if you are new to light-roast espresso. jc11">
-    <img src="/media/cafes/lightup.jpg" alt="Light Up Coffee" loading="lazy">
+    <img src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-2580-wb-475c28777c.jpg" alt="Light Up Coffee" loading="lazy">
     <div class="photo-body">
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
         <h3>Light Up Coffee</h3>
@@ -1702,7 +1554,7 @@ body.dark-page footer.site-foot {
   </article>
 
   <article class="photo-cell filterable" data-tier="top" data-cash="0" data-loop="West Tokyo (Koenji &amp; Kichijoji)" data-search="coffee amp the roaster shin-koenji west tokyo (koenji &amp; kichijoji) house latte small neighborhood roastery you can smell from the street. standing counter only, medium-leaning espresso with real body and zero bitterness. m03">
-    <img src="/media/cafes/amp.jpg" alt="Coffee AMP the Roaster" loading="lazy">
+    <img src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-2400-wb-54e1891425.jpg" alt="Coffee AMP the Roaster" loading="lazy">
     <div class="photo-body">
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
         <h3>Coffee AMP the Roaster</h3>
@@ -1719,7 +1571,7 @@ body.dark-page footer.site-foot {
   </article>
 
   <article class="photo-cell filterable" data-tier="top" data-cash="0" data-loop="West Tokyo (Koenji &amp; Kichijoji)" data-search="porta coffee stand koenji west tokyo (koenji &amp; kichijoji) light-roast oat or rice-milk latte tiny warm wooden counter inside koenji&#x27;s covered shopping street with one of the friendliest baristas in tokyo. jc07">
-    <img src="/media/cafes/porta.jpg" alt="Porta Coffee Stand" loading="lazy">
+    <img src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-2411-wb-e8ad4ed1c9.jpg" alt="Porta Coffee Stand" loading="lazy">
     <div class="photo-body">
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
         <h3>Porta Coffee Stand</h3>
@@ -1736,7 +1588,7 @@ body.dark-page footer.site-foot {
   </article>
 
   <article class="photo-cell filterable" data-tier="top" data-cash="0" data-loop="Shibuya &amp; Aoyama" data-search="mame tokyo sendagaya shibuya &amp; aoyama floral house latte opened august 2026 by world-champion roasters. quiet, clean space with floral espresso and the window motto: the best coffee is the coffee you like. jb12">
-    <img src="/media/cafes/mame.jpg" alt="MAME Tokyo" loading="lazy">
+    <img src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1692-wb-ea2f591ebc.jpg" alt="MAME Tokyo" loading="lazy">
     <div class="photo-body">
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
         <h3>MAME Tokyo</h3>
@@ -1753,7 +1605,7 @@ body.dark-page footer.site-foot {
   </article>
 
   <article class="photo-cell filterable" data-tier="top" data-cash="0" data-loop="Yoyogi &amp; Tomigaya" data-search="little nap coffee stand yoyogi yoyogi &amp; tomigaya oat latte trackside neighborhood institution next to yoyogi park since 2011. tight interior, vinyl records spinning, dogs and locals outside. c02">
-    <img src="/media/cafes/littlenap.jpg" alt="Little Nap Coffee Stand" loading="lazy">
+    <img src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-2016-wb-7ec7f0a7b9.jpg" alt="Little Nap Coffee Stand" loading="lazy">
     <div class="photo-body">
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
         <h3>Little Nap Coffee Stand</h3>
@@ -1770,7 +1622,7 @@ body.dark-page footer.site-foot {
   </article>
 
   <article class="photo-cell filterable" data-tier="top" data-cash="1" data-loop="East Tokyo &amp; Kiyosumi" data-search="up to you coffee kappabashi / asakusa east tokyo &amp; kiyosumi house latte tiny counter across from kappa-dera with competition-level free-pour swan latte art and a super clean cup. tx03">
-    <img src="/media/cafes/uptoyou.jpg" alt="Up to You Coffee" loading="lazy">
+    <img src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1365-wb-8874d66df9.jpg" alt="Up to You Coffee" loading="lazy">
     <div class="photo-body">
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
         <h3>Up to You Coffee</h3>
@@ -1787,7 +1639,7 @@ body.dark-page footer.site-foot {
   </article>
 
   <article class="photo-cell filterable" data-tier="top" data-cash="0" data-loop="Central &amp; Ginza" data-search="geshary coffee hibiya central &amp; ginza gesha latte &amp; filter four-floor gesha specialist right outside hibiya station. easily the comfiest chairs of any specialty café i visited, ideal on a rainy day. h07">
-    <img src="/media/cafes/geshary.jpg" alt="Geshary Coffee" loading="lazy">
+    <img src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-2197-wb-0fae8b927b.jpg" alt="Geshary Coffee" loading="lazy">
     <div class="photo-body">
       <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
         <h3>Geshary Coffee</h3>

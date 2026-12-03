@@ -152,275 +152,151 @@ body.dark-page .lead { color: var(--dark-muted); }
 }
 body.dark-page .text-link { color: var(--dark-muted); }
 
-.hub-intro {
-  padding: 28px 0 6px;
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px 24px;
-  flex-wrap: wrap;
+.home-lead {
+  padding: 40px 0 28px;
+  max-width: 680px;
 }
-.hub-intro h1 {
-  font-size: clamp(30px, 4vw, 44px);
+.home-lead h1 {
+  font-size: clamp(32px, 4.4vw, 48px);
+  line-height: 1.08;
   margin: 0;
 }
-.sec-head {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 12px;
-  flex-wrap: wrap;
-  margin: 34px 0 14px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--ink);
-}
-.sec-label {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 12px;
-  font-weight: 600;
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
-  color: var(--ink);
-  margin: 0;
-}
-.sec-meta {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 12px;
-  color: var(--muted);
-}
-.hub-grid-2 {
+.story-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 18px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 40px 24px;
 }
-.hub-card {
-  display: flex;
-  flex-direction: column;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  overflow: hidden;
-  box-shadow: 0 1px 2px rgba(20, 18, 16, 0.05);
-  transition: transform 0.16s ease, border-color 0.16s ease, box-shadow 0.16s ease;
+.story-card {
+  display: block;
   text-decoration: none;
   color: inherit;
 }
-.hub-card:hover {
-  opacity: 1;
-  transform: translateY(-2px);
-  border-color: var(--ink);
-  box-shadow: 0 10px 24px -14px rgba(20, 18, 16, 0.28);
-}
-.hub-card.dark {
-  background: var(--dark-bg);
-  color: var(--dark-ink);
-  border-color: #2c2c33;
-}
-.hub-card.dark:hover { border-color: var(--amber); }
-.hub-card-body {
-  padding: 18px;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-  flex: 1;
-}
-.hub-card-foot {
-  margin-top: auto;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  gap: 12px;
-  padding: 12px 18px;
-  border-top: 1px solid var(--line);
-  background: var(--bg);
-  font-size: 13.5px;
-  font-weight: 600;
-}
-.hub-card.dark .hub-card-foot {
-  border-top-color: var(--dark-line);
-  background: var(--dark-surface);
-}
-.hub-arrow {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  color: var(--accent);
-  transition: transform 0.16s ease;
-}
-.hub-card.dark .hub-arrow { color: var(--amber); }
-.hub-card:hover .hub-arrow { transform: translateX(3px); }
-.guide-media {
+.story-card:hover { opacity: 1; }
+.story-media {
   position: relative;
-  aspect-ratio: 16 / 10;
-  background: var(--recess);
+  aspect-ratio: 4 / 3;
   overflow: hidden;
-  border-bottom: 1px solid var(--line);
+  background: var(--recess);
+  border-radius: 2px;
 }
-.guide-media > img {
+.story-media img {
   width: 100%;
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.4s ease;
+  transition: transform 0.5s ease;
 }
-.hub-card:hover .guide-media > img { transform: scale(1.02); }
-.media-pill {
-  position: absolute;
-  top: 12px;
-  left: 12px;
-  padding: 4px 9px;
-  background: rgba(20, 18, 16, 0.86);
-  color: #faf8f4;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 11.5px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  z-index: 3;
-}
-.bkk-cups-stage {
-  width: 100%;
-  height: 100%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 18px;
-  background: var(--recess);
-}
-.bkk-cups-stage img {
-  width: 34%;
-  max-width: 150px;
-  aspect-ratio: 1;
-  object-fit: contain;
-  margin-left: -18px;
-  filter: drop-shadow(0 8px 14px rgba(20, 18, 16, 0.16));
-  transition: transform 0.4s ease;
-}
-.bkk-cups-stage img:first-child { margin-left: 0; }
-.bkk-cups-stage img:nth-child(2) { transform: scale(1.1); z-index: 2; }
-.hub-card:hover .bkk-cups-stage img:first-child { transform: rotate(-10deg); }
-.hub-card:hover .bkk-cups-stage img:nth-child(2) { transform: scale(1.12) rotate(-8deg); }
-.hub-card:hover .bkk-cups-stage img:last-child { transform: rotate(10deg); }
-.chip-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.chip {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 11.5px;
-  padding: 3px 8px;
-  border: 1px solid var(--line);
-  background: var(--bg);
-  color: var(--muted);
-}
-.hub-card.dark .chip {
-  border-color: var(--dark-line);
-  background: var(--dark-surface);
-  color: var(--dark-muted);
-}
-.mini-receipt {
-  padding: 14px 16px;
-  background: #faf8f4;
-  border: 1px dashed #bfb7a8;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 12.5px;
-  display: flex;
-  flex-direction: column;
-  gap: 6px;
-}
-.mr-row {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  color: var(--muted);
-}
-.mr-row.total {
-  border-top: 1.5px solid var(--ink);
-  padding-top: 8px;
-  margin-top: 2px;
-  color: var(--ink);
-  font-weight: 700;
-  font-size: 14px;
-}
-.mini-spec {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--line);
-}
-.ms-row {
-  display: grid;
-  grid-template-columns: 82px 1fr;
-  gap: 10px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 13.5px;
-  align-items: baseline;
-}
-.ms-k {
-  font-family: "JetBrains Mono", monospace;
-  font-size: 11px;
-  text-transform: uppercase;
-  letter-spacing: 0.06em;
-  color: var(--muted);
-}
-.ms-v { font-weight: 600; color: var(--ink); }
-.lut-split-thumb {
-  position: relative;
-  aspect-ratio: 16 / 9;
-  overflow: hidden;
-  background: #000000;
-  border-bottom: 1px solid var(--dark-line);
-}
-.lut-split-thumb img {
+.story-card:hover .story-media img { transform: scale(1.03); }
+.story-media.split img {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
 }
-.lut-split-thumb img.lut-after-img { clip-path: inset(0 0 0 50%); }
-.lut-split-line {
+.story-media.split img.split-after { clip-path: inset(0 0 0 50%); }
+.story-media.split .split-line {
   position: absolute;
   top: 0;
   bottom: 0;
   left: 50%;
-  width: 2px;
-  background: #faf8f4;
-  z-index: 3;
+  width: 1px;
+  background: rgba(250, 248, 244, 0.9);
+  z-index: 2;
 }
-.lut-split-tag {
-  position: absolute;
-  bottom: 10px;
-  padding: 3px 7px;
-  background: rgba(13, 13, 14, 0.84);
-  color: #faf8f4;
-  font-family: "JetBrains Mono", monospace;
-  font-size: 10.5px;
-  letter-spacing: 0.06em;
-  z-index: 4;
-}
-.lut-split-tag.left { left: 10px; }
-.lut-split-tag.right { right: 10px; }
-.mini-list {
-  display: flex;
-  flex-direction: column;
-  border-top: 1px solid var(--line);
-}
-.ml-row {
+.story-head {
   display: flex;
   justify-content: space-between;
-  gap: 12px;
-  padding: 8px 0;
-  border-bottom: 1px solid var(--line);
-  font-size: 13.5px;
   align-items: baseline;
+  gap: 10px;
+  margin-top: 12px;
 }
-.ml-meta {
+.story-title {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.1;
+  margin: 0;
+}
+.story-card:hover .story-title {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.story-arrow {
   font-family: "JetBrains Mono", monospace;
-  font-size: 11.5px;
+  font-size: 14px;
+  color: var(--accent);
+  transition: transform 0.16s ease;
+}
+.story-card:hover .story-arrow { transform: translateX(3px); }
+.story-meta {
+  margin-top: 4px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
   color: var(--muted);
-  white-space: nowrap;
+}
+.lc-section { margin-top: 64px; }
+.lc-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+  margin-bottom: 18px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--line);
+}
+.lc-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+.lc-item {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+}
+.lc-item:hover { opacity: 1; }
+.lc-tile {
+  aspect-ratio: 1;
+  padding: 13%;
+  background: var(--recess);
+  border-radius: 2px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.lc-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: transform 0.45s ease;
+}
+.lc-item:hover .lc-tile img { transform: rotate(-12deg) scale(0.97); }
+.lc-tile.portal {
+  background: var(--ink);
+  color: var(--bg);
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+.lc-name {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  margin-top: 10px;
+  font-size: 15px;
+  font-weight: 600;
+}
+.lc-item:hover .lc-name span:first-child {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.lc-sub {
+  margin-top: 2px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  color: var(--muted);
 }
 
 .split-header {
@@ -1055,9 +931,10 @@ body.dark-page footer.site-foot {
 }
 
 @media (max-width: 900px) {
-  .split-header, .cost-spread, .gear-hero, .pricing-2, .hub-grid-2 { grid-template-columns: 1fr; }
+  .split-header, .cost-spread, .gear-hero, .pricing-2 { grid-template-columns: 1fr; }
   .stays-grid, .dark-grid-3, .photo-band-grid { grid-template-columns: 1fr; }
-  .cup-grid { grid-template-columns: repeat(2, 1fr); }
+  .story-grid { grid-template-columns: repeat(2, 1fr); gap: 32px 18px; }
+  .cup-grid, .lc-row { grid-template-columns: repeat(2, 1fr); }
   .bkk-grid { grid-template-columns: 1fr; }
   .index-row { grid-template-columns: 48px 1fr 94px; gap: 10px; }
   .index-row .col-hide, .index-row .index-num { display: none; }
@@ -1066,6 +943,9 @@ body.dark-page footer.site-foot {
 @media (max-width: 640px) {
   body { font-size: 15px; }
   .wrap { padding: 0 16px; }
+  .home-lead { padding: 28px 0 20px; }
+  .story-grid { grid-template-columns: 1fr; gap: 28px; }
+  .lc-row { gap: 16px; }
   header.site-head { position: static; }
   .nav-row { flex-direction: column; align-items: stretch; padding: 12px 0; gap: 10px; }
   .nav-links {
@@ -1144,7 +1024,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-04-wwaportal-pic-3607-wb-bd45bee54a-480.webp" alt="Dirty Patagonia at WWAPORTAL" width="480" height="480" loading="lazy" decoding="async">
       <span class="cup-badge top">&#9733; Top pick</span>
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1160,7 +1039,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-24-ceresia-coffee-roasters-pic-3292-wb-ae3ca6bc74-480.webp" alt="Plain latte at Ceresia Coffee Roasters" width="480" height="480" loading="lazy" decoding="async">
       <span class="cup-badge">Worth a visit</span>
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1176,7 +1054,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-06-the-first-espresso-roasters-pic-3724-wb-5b550bf7bf-480.webp" alt="Medium café latte at The First Espresso Roasters" width="480" height="480" loading="lazy" decoding="async">
       <span class="cup-badge top">&#9733; Top pick</span>
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1192,7 +1069,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-06-hacking-coffee-pic-3707-wb-6c05de0aa9-480.webp" alt="Café latte at Hacking Coffee Flagship" width="480" height="480" loading="lazy" decoding="async">
       <span class="cup-badge top">&#9733; Top pick</span>
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1208,7 +1084,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-05-poonypoonypoony-pic-3690-wb-a7306cba7e-480.webp" alt="Dirty latte at Poonypoonypoony" width="480" height="480" loading="lazy" decoding="async">
       <span class="cup-badge">Worth a visit</span>
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1224,7 +1099,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-03-la-cabra-pic-3572-wb-11a2896176-480.webp" alt="Hot latte at La Cabra Coffee" width="480" height="480" loading="lazy" decoding="async">
       <span class="cup-badge">Worth a visit</span>
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1240,7 +1114,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-07-piccolo-viccolo-pic-3752-wb-b774e8b927-480.webp" alt="Oat latte at Piccolo Viccolo" width="480" height="480" loading="lazy" decoding="async">
       <span class="cup-badge">Worth a visit</span>
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1256,7 +1129,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-30-terroir-pic-3488-wb-6173a7cef4-480.webp" alt="Milk coffee at Terroir" width="480" height="480" loading="lazy" decoding="async">
       <span class="cup-badge">Worth a visit</span>
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1272,7 +1144,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-05-paga-microroastery-pic-3676-wb-d3a1206b3f-480.webp" alt="Latte at Paga Microroastery" width="480" height="480" loading="lazy" decoding="async">
       <span class="cup-badge">Worth a visit</span>
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1288,7 +1159,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-29-nana-coffee-roasters-pic-3449-wb-3450a0f3b9-480.webp" alt="Dirty latte at Nana Coffee Roasters, Ari" width="480" height="480" loading="lazy" decoding="async">
       <span class="cup-badge">Worth a visit</span>
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1304,7 +1174,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-01-kaizen-espresso-bar-pic-3534-wb-f825289092-480.webp" alt="Dirty latte at Kaizen Espresso Bar" width="480" height="480" loading="lazy" decoding="async">
       <span class="cup-badge">Worth a visit</span>
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1320,7 +1189,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-30-song-wat-coffee-roasters-pic-3521-wb-cb515f48fd-480.webp" alt="Dirty latte at Song Wat Coffee Roasters" width="480" height="480" loading="lazy" decoding="async">
       
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1336,7 +1204,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-29-lilou-and-laliart-pic-3469-wb-2f995be4e8-480.webp" alt="Hot latte at Lilou and Laliart" width="480" height="480" loading="lazy" decoding="async">
       
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1352,7 +1219,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-01-cum-coffee-pic-3548-wb-953e83d6a4-480.webp" alt="Hot latte at Cum Coffee, Thong Lo" width="480" height="480" loading="lazy" decoding="async">
       
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1368,7 +1234,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-26-sarnies-roastery-pic-3337-wb-a21ca24fde-480.webp" alt="Dirty latte at Sarnies Roastery" width="480" height="480" loading="lazy" decoding="async">
       
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1384,7 +1249,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-04-rise-coffee-flagship-pic-3643-wb-b3c99e8f09-480.webp" alt="Dirty Cereal Killer at Rise Coffee Flagship" width="480" height="480" loading="lazy" decoding="async">
       
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1400,7 +1264,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-03-as-is-coffee-pic-3595-wb-ce27f49fec-480.webp" alt="Iced latte (hot latte ordered) at As Is Coffee" width="480" height="480" loading="lazy" decoding="async">
       
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1416,7 +1279,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-03-chata-specialty-coffee-pic-3563-wb-fae322d32e-480.webp" alt="Latte at Chata Specialty Coffee" width="480" height="480" loading="lazy" decoding="async">
       
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1432,7 +1294,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-30-ristr8to-pic-3510-wb-09fc68451c-480.webp" alt="Dirty latte at Ristr8to" width="480" height="480" loading="lazy" decoding="async">
       
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1448,7 +1309,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-28-roots-pic-3421-wb-19cdc28861-480.webp" alt="Latte at Roots, Saladaeng" width="480" height="480" loading="lazy" decoding="async">
       
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1464,7 +1324,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-27-roast-pic-3375-wb-d8f9f0a4b9-480.webp" alt="Dirty latte at Roast, EmQuartier" width="480" height="480" loading="lazy" decoding="async">
       
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1480,7 +1339,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-05-wanwanwan-coffee-pic-3700-wb-3e57c6f6b4-480.webp" alt="Latte at WANWAN Coffee Roasters" width="480" height="480" loading="lazy" decoding="async">
       
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
@@ -1496,7 +1354,6 @@ body.dark-page footer.site-foot {
     <div class="cup-tile">
       <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-09-28-cavernes-pic-3404-wb-a84d232327-480.webp" alt="Iced latte at Cavernes" width="480" height="480" loading="lazy" decoding="async">
       
-      <span class="cup-film">FILM</span>
     </div>
     <div class="cup-meta">
       <div class="cup-head">
