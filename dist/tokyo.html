@@ -3,19 +3,28 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tokyo 32 Cafés — Interactive Atlas</title>
-<meta name="description" content="All 32 specialty cafés visited in Tokyo with prices, orders, and Google Maps links.">
+<title>Tokyo 32 Cafés: Specialty Coffee Atlas</title>
+<meta name="description" content="All 32 specialty cafés visited in Tokyo with station codes, prices, orders, and Google Maps links.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #faf8f4;
+  --bg: #f5f2eb;
   --surface: #ffffff;
-  --surface-alt: #f3efe8;
-  --ink: #1c1917;
-  --muted: #6b655e;
-  --line: #e5dfd5;
-  --accent: #7c4a2d;
+  --recess: #ede9df;
+  --ink: #141210;
+  --muted: #4a453e;
+  --line: #d8d2c6;
+  --accent: #8b4f2b;
   --accent-ink: #faf8f4;
-  --radius: 14px;
+  --cash: #963428;
+  --dark-bg: #0d0d0e;
+  --dark-surface: #161619;
+  --dark-line: #27272c;
+  --dark-ink: #f4f2ee;
+  --dark-muted: #b8b3aa;
+  --amber: #e2a45b;
 }
 * { box-sizing: border-box; }
 html, body {
@@ -23,769 +32,1487 @@ html, body {
   padding: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  line-height: 1.55;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
-a { color: var(--ink); text-decoration: none; }
+body.dark-page {
+  background: var(--dark-bg);
+  color: var(--dark-ink);
+}
+a { color: inherit; text-decoration: none; }
 a:hover { opacity: 0.78; }
-.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
-header {
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+header.site-head {
   position: sticky;
   top: 0;
-  z-index: 20;
-  background: rgba(250, 248, 244, 0.92);
+  z-index: 30;
+  background: rgba(245, 242, 235, 0.94);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
-.nav {
+body.dark-page header.site-head {
+  background: rgba(13, 13, 14, 0.94);
+  border-bottom-color: var(--dark-line);
+}
+.nav-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  min-height: 56px;
   gap: 16px;
-  padding: 14px 0;
-  flex-wrap: wrap;
 }
 .brand {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 19px;
-  font-weight: 600;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 24px;
+  line-height: 1;
   letter-spacing: -0.01em;
+  white-space: nowrap;
 }
-.links {
+.nav-links {
   display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
   font-size: 14px;
   color: var(--muted);
 }
-.links a.active { color: var(--ink); font-weight: 600; }
-.hero { padding: 48px 0 32px; }
+body.dark-page .nav-links { color: var(--dark-muted); }
+.nav-links a.active { color: var(--ink); font-weight: 600; }
+body.dark-page .nav-links a.active { color: var(--dark-ink); }
+.nav-short { display: none; }
+
 .kicker {
+  font-family: "JetBrains Mono", monospace;
   font-size: 12px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
   color: var(--accent);
-  font-weight: 600;
-  margin: 0 0 10px;
+  margin: 0 0 8px;
 }
+body.dark-page .kicker { color: var(--amber); }
+
 h1 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(30px, 5vw, 44px);
-  line-height: 1.12;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(36px, 5.2vw, 58px);
+  line-height: 1.04;
   letter-spacing: -0.02em;
-  margin: 0 0 14px;
-  font-weight: 600;
+  margin: 0 0 12px;
 }
 h2 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 24px;
-  line-height: 1.25;
-  margin: 40px 0 14px;
-  font-weight: 600;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(28px, 3.6vw, 38px);
+  line-height: 1.12;
+  margin: 44px 0 16px;
 }
-h3 { font-size: 17px; margin: 0 0 6px; font-weight: 600; }
-.lead { font-size: 17px; color: var(--muted); max-width: 650px; margin: 0 0 22px; }
-.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0; }
+h3 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  line-height: 1.35;
+}
+.lead { font-size: 16px; color: var(--muted); max-width: 640px; margin: 0 0 16px; }
+body.dark-page .lead { color: var(--dark-muted); }
+
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 11px 18px;
-  border-radius: 999px;
   font-size: 14px;
   font-weight: 600;
+  border-radius: 2px;
   border: 1px solid var(--ink);
-  transition: transform 0.12s ease, opacity 0.12s ease;
+  cursor: pointer;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  transition: opacity 0.12s ease;
 }
-.btn.primary { background: var(--ink); color: var(--bg); }
-.btn.accent { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
-.grid {
+.btn.ink { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.accent { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.amber { background: var(--amber); color: #0d0d0e; border-color: var(--amber); }
+.btn.dark-outline { border-color: #3a3a42; color: var(--dark-ink); }
+.btn.subtle { border-color: var(--line); background: var(--surface); }
+.text-link {
+  display: inline-block;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--muted);
+}
+body.dark-page .text-link { color: var(--dark-muted); }
+
+.bento-hero {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px;
-}
-.card {
-  background: var(--surface);
+  grid-template-columns: 1.45fr 1fr;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 18px;
+  margin-top: 24px;
+}
+.hero-photo {
+  position: relative;
+  min-height: 460px;
+  border-right: 1px solid var(--line);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  justify-content: flex-end;
+  padding: 32px;
+  color: #faf8f4;
 }
-.card img.thumb {
+.hero-photo img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  height: 100%;
   object-fit: cover;
-  border-radius: 10px;
-  margin-bottom: 6px;
 }
-.meta { font-size: 13px; color: var(--muted); }
-.pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
-.pill {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: var(--surface-alt);
-  color: var(--ink);
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16,14,12,0.06) 18%, rgba(16,14,12,0.82) 100%);
 }
-.pill.top { background: #ede1d6; color: var(--accent); }
-.pill.cash { background: #f3e4e1; color: #8c2f23; }
-.filters {
+.hero-photo-in { position: relative; z-index: 2; }
+.hero-photo-in h1 { font-size: clamp(36px, 4.6vw, 56px); margin: 8px 0 14px; color: #faf8f4; }
+.hero-stack { display: grid; grid-template-rows: 1fr 1fr; }
+.hero-tile {
+  padding: 26px;
   display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin: 16px 0 20px;
-  align-items: center;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bg);
 }
-.fbtn {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 7px 14px;
-  font-size: 13px;
-  cursor: pointer;
-  color: var(--ink);
+.hero-tile.obsidian {
+  background: var(--dark-bg);
+  color: var(--dark-ink);
+  border-bottom: 1px solid var(--line);
 }
-.fbtn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.search {
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  font-size: 13px;
-  min-width: 210px;
-  color: var(--ink);
-}
-.banner {
-  background: var(--surface-alt);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 22px;
-  margin: 24px 0;
+.tile-meta {
   display: flex;
   justify-content: space-between;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.hero-tile h2 { margin: 4px 0 6px; font-size: 30px; line-height: 1.08; }
+
+.strip-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--line);
+  border-top: 0;
+  background: var(--surface);
+}
+.strip-cell {
+  padding: 22px 24px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.strip-cell:last-child { border-right: 0; }
+.proof-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.proof-item { border-right: 1px solid var(--line); display: block; }
+.proof-item:last-child { border-right: 0; }
+.proof-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.proof-cap { padding: 12px 14px; }
+.proof-cap strong { display: block; font-size: 14px; }
+.proof-cap span { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); }
+
+.split-header {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 28px;
+  padding: 36px 0 28px;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+.pack-box {
+  border: 1px solid var(--ink);
+  background: var(--surface);
+  padding: 20px;
+}
+.pack-upgrade {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.pack-upgrade a { font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+.filter-bar {
+  position: sticky;
+  top: 56px;
+  z-index: 20;
+  background: rgba(245, 242, 235, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  margin-bottom: 24px;
+}
+.filter-inner {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 18px;
+}
+.search-in {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--ink);
+  min-width: 200px;
+  border-radius: 2px;
+}
+.fbtn {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 2px;
+  font-family: inherit;
+}
+.fbtn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.band-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 8px;
+  margin: 28px 0 0;
+  gap: 12px;
   flex-wrap: wrap;
 }
-.compare {
+.band-head h2 { margin: 0; font-size: 28px; }
+.photo-band-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-left: 1px solid var(--line);
+}
+.photo-cell {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+}
+.photo-cell img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+.photo-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.st-code {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  margin-right: 6px;
+}
+.stamp {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.stamp.top { border-color: var(--accent); color: var(--accent); }
+.stamp.cash { border-color: var(--cash); color: var(--cash); }
+
+.index-list { border-top: 1px solid var(--line); background: var(--surface); }
+.index-row {
+  display: grid;
+  grid-template-columns: 42px 1.25fr 1fr 1.6fr 96px;
+  gap: 14px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  align-items: start;
+}
+.index-num { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--muted); }
+.index-price { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 600; text-align: right; white-space: nowrap; }
+
+.bkk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.bkk-cell {
+  padding: 18px 20px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stays-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  margin-top: 16px;
+}
+.stay-cell {
+  padding: 20px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lut-hero {
+  padding: 36px 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--dark-line);
+}
+.lut-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 20px 0 14px;
+}
+.lut-tab {
+  border: 1px solid var(--dark-line);
+  background: var(--dark-surface);
+  color: var(--dark-muted);
+  padding: 8px 13px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.lut-tab.active {
+  background: var(--amber);
+  color: #0d0d0e;
+  border-color: var(--amber);
+  font-weight: 600;
+}
+.stage-wrap {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--dark-line);
+  background: #000000;
+  touch-action: pan-y;
   user-select: none;
-  background: #111;
 }
-.compare img {
+.stage-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.08s linear;
+}
+.stage-layer.active { opacity: 1; }
+.stage-layer img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  pointer-events: none;
 }
-.compare .after-wrap {
+.stage-after {
   position: absolute;
   inset: 0;
-  overflow: hidden;
   clip-path: inset(0 0 0 50%);
 }
-.compare input[type="range"] {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: ew-resize;
-  z-index: 4;
-}
-.compare .divider {
+.stage-wrap.show-neutral .stage-after { clip-path: inset(0 0 0 100%) !important; }
+.stage-divider {
   position: absolute;
   top: 0;
   bottom: 0;
   left: 50%;
   width: 2px;
   background: #faf8f4;
-  z-index: 3;
+  z-index: 6;
   pointer-events: none;
 }
-.compare .tag {
+.stage-handle {
   position: absolute;
-  bottom: 10px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(28, 25, 23, 0.72);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(13, 13, 14, 0.86);
+  border: 2px solid #faf8f4;
   color: #faf8f4;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+  cursor: ew-resize;
+  touch-action: none;
+  z-index: 8;
+}
+.stage-badge {
+  position: absolute;
+  bottom: 12px;
+  padding: 4px 10px;
+  background: rgba(13, 13, 14, 0.82);
+  color: #faf8f4;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  z-index: 7;
   pointer-events: none;
 }
-.compare .tag.left { left: 10px; }
-.compare .tag.right { right: 10px; }
-table.receipt {
-  width: 100%;
-  border-collapse: collapse;
-  background: var(--surface);
+.stage-badge.left { left: 12px; }
+.stage-badge.right { right: 12px; }
+.stage-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border: 1px solid var(--dark-line);
+  border-top: 0;
+  background: var(--dark-surface);
+}
+.dark-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-left: 1px solid var(--dark-line);
+  border-top: 1px solid var(--dark-line);
+  margin-top: 24px;
+}
+.dark-cell {
+  padding: 20px;
+  border-right: 1px solid var(--dark-line);
+  border-bottom: 1px solid var(--dark-line);
+  background: var(--dark-surface);
+}
+.pricing-2 {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  border-left: 1px solid var(--dark-line);
+  border-top: 1px solid var(--dark-line);
+  margin-top: 16px;
+}
+.pricing-cell {
+  padding: 24px;
+  border-right: 1px solid var(--dark-line);
+  border-bottom: 1px solid var(--dark-line);
+  background: var(--dark-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pricing-cell.featured { border-top: 2px solid var(--amber); background: #191817; }
+
+.cost-spread {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 28px;
+  margin-top: 28px;
+  align-items: start;
+}
+.receipt-paper {
+  background: #ffffff;
+  border: 1px dashed #b9b0a0;
+  padding: 24px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+}
+.rc-head {
+  text-align: center;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+.rc-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px dotted #dfd9cd;
+}
+.rc-row.struck { opacity: 0.45; text-decoration: line-through; }
+.rc-row.total {
+  border-top: 2px solid var(--ink);
+  border-bottom: 0;
+  margin-top: 10px;
+  padding-top: 12px;
+  font-weight: 700;
+  font-size: 16px;
+}
+.toggle-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px;
+  background: var(--bg);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 14px;
+  cursor: pointer;
 }
-table.receipt th, table.receipt td {
-  text-align: left;
-  padding: 11px 14px;
-  border-bottom: 1px solid var(--line);
+.bar-list { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+.bar-row { font-size: 13px; }
+.bar-top { display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace; font-size: 12px; margin-bottom: 4px; }
+.bar-track { height: 7px; background: var(--recess); width: 100%; }
+.bar-fill { height: 100%; background: var(--ink); }
+.bar-fill.acc { background: var(--accent); }
+.note-card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 18px 20px;
+  margin-bottom: 14px;
 }
-table.receipt th { background: var(--surface-alt); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-table.receipt tr.total td { font-weight: 700; background: #f3efe8; }
-table.receipt td.num, table.receipt th.num { text-align: right; white-space: nowrap; }
-footer {
+
+.gear-hero {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  border: 1px solid var(--line);
+  margin-top: 24px;
+  background: var(--surface);
+}
+.gear-hero img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; display: block; }
+.gear-hero-in { padding: 28px; display: flex; flex-direction: column; justify-content: center; }
+.spec-group { margin-top: 28px; }
+.spec-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1.6fr auto;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-top: 0;
+  background: var(--surface);
+  align-items: center;
+}
+.spec-row:first-of-type { border-top: 1px solid var(--line); }
+
+.mobile-bar {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-top: 1px solid var(--ink);
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+body.dark-page .mobile-bar {
+  background: var(--dark-surface);
+  border-top-color: var(--dark-line);
+}
+.mobile-bar.visible { display: flex; }
+
+footer.site-foot {
   margin-top: 64px;
   border-top: 1px solid var(--line);
-  padding: 28px 0 44px;
-  font-size: 13px;
+  padding: 28px 0 56px;
+  font-size: 13.5px;
   color: var(--muted);
+}
+body.dark-page footer.site-foot {
+  border-top-color: var(--dark-line);
+  color: var(--dark-muted);
 }
 .foot-row {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
+  gap: 20px;
   flex-wrap: wrap;
   align-items: center;
 }
+
+@media (max-width: 900px) {
+  .bento-hero, .split-header, .cost-spread, .gear-hero, .pricing-2 { grid-template-columns: 1fr; }
+  .hero-photo { border-right: 0; border-bottom: 1px solid var(--line); min-height: 300px; max-height: 46svh; padding: 22px; }
+  .strip-3, .stays-grid, .dark-grid-3, .photo-band-grid { grid-template-columns: 1fr; }
+  .strip-cell { border-right: 0; border-bottom: 1px solid var(--line); }
+  .strip-cell:last-child { border-bottom: 0; }
+  .proof-4 { grid-template-columns: repeat(2, 1fr); }
+  .bkk-grid { grid-template-columns: 1fr; }
+  .index-row { grid-template-columns: 34px 1fr 78px; gap: 8px; }
+  .index-row .col-hide { display: none; }
+  .spec-row { grid-template-columns: 1fr; gap: 10px; }
+}
 @media (max-width: 640px) {
-  .hero { padding: 32px 0 20px; }
-  table.receipt { font-size: 13px; }
-  table.receipt th, table.receipt td { padding: 9px 10px; }
+  body { font-size: 15px; }
+  .wrap { padding: 0 16px; }
+  header.site-head { position: static; }
+  .nav-row { flex-direction: column; align-items: stretch; padding: 12px 0; gap: 10px; }
+  .nav-links {
+    display: grid;
+    grid-template-columns: repeat(5, auto);
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .nav-full { display: none; }
+  .nav-short { display: inline; }
+  .filter-bar { top: 0; padding: 8px 0; }
+  .search-in { width: 100%; min-width: 0; }
+  .stage-wrap { aspect-ratio: 4 / 3; }
+  body.has-mobile-bar footer.site-foot { padding-bottom: 92px; }
 }
 </style>
 </head>
-<body>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="/">Justin · Coffee &amp; Travel</a>
-    <nav class="links"><a href="/" class="">Home</a><a href="/tokyo" class="active">Tokyo 32</a><a href="/bangkok" class="">Bangkok 27</a><a href="/japan-cost" class="">Japan Cost</a><a href="/luts" class="">LUTs & Presets</a><a href="/gear" class="">Gear</a></nav>
+<body class="has-mobile-bar">
+<header class="site-head">
+  <div class="wrap nav-row">
+    <a class="brand" href="/">Justin · Field Notes</a>
+    <nav class="nav-links"><a href="/tokyo" class="active"><span class="nav-full">Tokyo 32</span><span class="nav-short">Tokyo</span></a><a href="/bangkok" class=""><span class="nav-full">Bangkok 27</span><span class="nav-short">Bangkok</span></a><a href="/japan-cost" class=""><span class="nav-full">Japan Cost</span><span class="nav-short">Cost</span></a><a href="/luts" class=""><span class="nav-full">LUTs & Presets</span><span class="nav-short">LUTs</span></a><a href="/gear" class=""><span class="nav-full">Gear</span><span class="nav-short">Gear</span></a></nav>
   </div>
 </header>
 <main class="wrap">
 
-<section class="hero">
-  <p class="kicker">Tokyo Specialty Coffee Atlas</p>
-  <h1>All 32 Tokyo cafés I visited.</h1>
-  <p class="lead">Filter by neighborhood loop, top picks, or logistics. Grab the offline KML map + mobile pocket PDF if you are planning a trip.</p>
-  <div class="btn-row">
-    <a class="btn primary" href="https://polar.sh" target="_blank" rel="noopener">Download Tokyo Map &amp; PDF ($12)</a>
-    <a class="btn accent" id="pass" href="https://polar.sh" target="_blank" rel="noopener">All-Asia Pass: Tokyo + Bangkok + Saigon ($29)</a>
+<section class="split-header" data-cta-sentinel>
+  <div>
+    <p class="kicker">Tokyo Specialty Coffee Atlas · 32 Stops</p>
+    <h1>All 32 Tokyo cafés I visited.</h1>
+    <p class="lead" style="margin-bottom:0;">Fifteen days across East Tokyo, Yoyogi, Jimbocho, Koenji, and Shibuya. Station codes, exact orders, cash-only flags, and honest verdicts.</p>
+  </div>
+  <div class="pack-box">
+    <p class="kicker" style="margin-bottom:4px;">Offline Field Pack</p>
+    <h3>Tokyo 32 Cafés Map + Pocket PDF</h3>
+    <p style="margin:0 0 14px;font-size:14px;color:#4a453e;">Importable KML map for Google My Maps and Organic Maps, plus a printable loop-by-loop PDF.</p>
+    <a class="btn ink" style="width:100%;" href="https://polar.sh" target="_blank" rel="noopener">Get Tokyo Map + PDF · $12</a>
+    <div class="pack-upgrade" id="pass">
+      <strong>All-Asia Pass ($29):</strong> Tokyo 32 + Bangkok 27 + Japan $2,300 Budget CSV today, plus Saigon 25 Cafés free in Jan 2027. <a href="https://polar.sh" target="_blank" rel="noopener">Upgrade to Pass &rarr;</a>
+    </div>
   </div>
 </section>
 
-<div class="filters">
-  <input class="search" id="cafeSearch" type="search" placeholder="Search café, area, drink...">
-  <button class="fbtn active" data-filter="all">All (32)</button><button class="fbtn" data-filter="top">Top Picks</button><button class="fbtn" data-filter="cash">Cash Only</button><button class="fbtn" data-loop="Central &amp; Ginza">Central &amp; Ginza</button><button class="fbtn" data-loop="East Tokyo &amp; Kiyosumi">East Tokyo &amp; Kiyosumi</button><button class="fbtn" data-loop="Nakameguro &amp; Shimokitazawa">Nakameguro &amp; Shimokitazawa</button><button class="fbtn" data-loop="Shibuya &amp; Aoyama">Shibuya &amp; Aoyama</button><button class="fbtn" data-loop="West Tokyo (Koenji &amp; Kichijoji)">West Tokyo (Koenji &amp; Kichijoji)</button><button class="fbtn" data-loop="Yoyogi &amp; Tomigaya">Yoyogi &amp; Tomigaya</button>
+<div class="filter-bar">
+  <div class="filter-inner">
+    <input class="search-in" id="cafeSearch" type="search" placeholder="Search café, station, drink...">
+    <button class="fbtn active" data-filter="all">All (32)</button><button class="fbtn" data-filter="top">Top Picks</button><button class="fbtn" data-filter="cash">Cash Only</button><button class="fbtn" data-loop="Central &amp; Ginza">Central &amp; Ginza</button><button class="fbtn" data-loop="East Tokyo &amp; Kiyosumi">East Tokyo &amp; Kiyosumi</button><button class="fbtn" data-loop="Nakameguro &amp; Shimokitazawa">Nakameguro &amp; Shimokitazawa</button><button class="fbtn" data-loop="Shibuya &amp; Aoyama">Shibuya &amp; Aoyama</button><button class="fbtn" data-loop="West Tokyo (Koenji &amp; Kichijoji)">West Tokyo (Koenji &amp; Kichijoji)</button><button class="fbtn" data-loop="Yoyogi &amp; Tomigaya">Yoyogi &amp; Tomigaya</button>
+  </div>
 </div>
 
-<div class="grid" id="cafeGrid">
-
-  <article class="card cafe-card" data-tier="top" data-cash="1" data-work="0" data-loop="East Tokyo &amp; Kiyosumi" data-search="leaves coffee roasters honjo / kuramae east tokyo &amp; kiyosumi house latte &amp; milk brew my favorite latte of the entire tokyo trip. ex-boxer founder yasuo ishii roasts some of the cleanest beans in the city; multiple tokyo baristas told me to go here.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>Leaves Coffee Roasters</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥1,800</span>
-    </div>
-    <p class="meta" style="margin:0;">Honjo / Kuramae · Kuramae (Oedo Exit A7, 6 min)</p>
-    <div class="pill-row"><span class="pill top">Top Pick</span><span class="pill cash">Cash Only</span></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> House latte &amp; milk brew</p>
-    <p class="meta" style="margin:0;color:#3d3833;">My favorite latte of the entire Tokyo trip. Ex-boxer founder Yasuo Ishii roasts some of the cleanest beans in the city; multiple Tokyo baristas told me to go here.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=Leaves+Coffee+Roasters+Honjo+Tokyo" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
-    </div>
-  </article>
-
-  <article class="card cafe-card" data-tier="top" data-cash="0" data-work="0" data-loop="Yoyogi &amp; Tomigaya" data-search="nadoya no katte yoyogi-uehara yoyogi &amp; tomigaya single-origin pour-over &amp; milk drink my second favorite latte in tokyo. set in a 60-year-old house and garden pouring glitch-roasted beans, open fridays to sundays only.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>Nadoya no Katte</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥5,000</span>
-    </div>
-    <p class="meta" style="margin:0;">Yoyogi-Uehara · Yoyogi-Uehara (North Exit 2, 2 min)</p>
-    <div class="pill-row"><span class="pill top">Top Pick</span></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Single-origin pour-over &amp; milk drink</p>
-    <p class="meta" style="margin:0;color:#3d3833;">My second favorite latte in Tokyo. Set in a 60-year-old house and garden pouring Glitch-roasted beans, open Fridays to Sundays only.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=nadoya+no+kaTte+Nishihara+Tokyo" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+<div id="photoBandWrap">
+  <div class="band-head">
+    <h2>Visual Highlights · 12 Photographed Stops</h2>
+    <span class="mono" style="font-size:12px;color:#4a453e;">SHOT ON NIKON Z50 II</span>
+  </div>
+  <div class="photo-band-grid" id="photoBandGrid">
+    
+  <article class="photo-cell filterable" data-tier="top" data-cash="1" data-loop="East Tokyo &amp; Kiyosumi" data-search="leaves coffee roasters honjo / kuramae east tokyo &amp; kiyosumi house latte &amp; milk brew my favorite latte of the entire tokyo trip. ex-boxer founder yasuo ishii roasts some of the cleanest beans in the city; multiple tokyo baristas told me to go here. e11">
+    <img src="/media/cafes/leaves.jpg" alt="Leaves Coffee Roasters" loading="lazy">
+    <div class="photo-body">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
+        <h3>Leaves Coffee Roasters</h3>
+        <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">¥1,800</span>
+      </div>
+      <div class="mono" style="font-size:12px;color:#4a453e;"><span class="st-code">E11</span>Honjo / Kuramae</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp top">TOP PICK</span><span class="stamp cash">CASH ONLY</span></div>
+      <p class="clamp-2">My favorite latte of the entire Tokyo trip. Ex-boxer founder Yasuo Ishii roasts some of the cleanest beans in the city; multiple Tokyo baristas told me to go here.</p>
+      <div style="margin-top:auto;padding-top:6px;">
+        <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Leaves+Coffee+Roasters+Honjo+Tokyo" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+      </div>
     </div>
   </article>
 
-  <article class="card cafe-card" data-tier="top" data-cash="0" data-work="0" data-loop="Central &amp; Ginza" data-search="glitch coffee &amp; roasters jimbocho central &amp; ginza milan nitro-washed latte &amp; pour-over flight my third favorite latte and worth the splurge. the milan latte tasted genuinely like melon; expect a queue and guided bean selection.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>Glitch Coffee &amp; Roasters</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥7,500</span>
-    </div>
-    <p class="meta" style="margin:0;">Jimbocho · Jimbocho (Exit A9, 3-4 min)</p>
-    <div class="pill-row"><span class="pill top">Top Pick</span></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Milan nitro-washed latte &amp; pour-over flight</p>
-    <p class="meta" style="margin:0;color:#3d3833;">My third favorite latte and worth the splurge. The Milan latte tasted genuinely like melon; expect a queue and guided bean selection.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=Glitch+Coffee+%26+Roasters+Jimbocho" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
-    </div>
-  </article>
-
-  <article class="card cafe-card" data-tier="top" data-cash="1" data-work="0" data-loop="Shibuya &amp; Aoyama" data-search="philocoffea omotesando omotesando shibuya &amp; aoyama light-roast oat latte tucked in a basement space in omotesando. my first standout light-roast oat latte of the trip, almost tea-like with great balance.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>Philocoffea Omotesando</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥1,150</span>
-    </div>
-    <p class="meta" style="margin:0;">Omotesando · Omote-sando (Exit A1/B2, 2 min)</p>
-    <div class="pill-row"><span class="pill top">Top Pick</span><span class="pill cash">Cash Only</span></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Light-roast oat latte</p>
-    <p class="meta" style="margin:0;color:#3d3833;">Tucked in a basement space in Omotesando. My first standout light-roast oat latte of the trip, almost tea-like with great balance.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=Philocoffea+Omotesando+Tokyo" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+  <article class="photo-cell filterable" data-tier="top" data-cash="0" data-loop="Yoyogi &amp; Tomigaya" data-search="nadoya no katte yoyogi-uehara yoyogi &amp; tomigaya single-origin pour-over &amp; milk drink my second favorite latte in tokyo. set in a 60-year-old house and garden pouring glitch-roasted beans, open fridays to sundays only. c01">
+    <img src="/media/cafes/nadoya.jpg" alt="Nadoya no Katte" loading="lazy">
+    <div class="photo-body">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
+        <h3>Nadoya no Katte</h3>
+        <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">¥5,000</span>
+      </div>
+      <div class="mono" style="font-size:12px;color:#4a453e;"><span class="st-code">C01</span>Yoyogi-Uehara</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp top">TOP PICK</span></div>
+      <p class="clamp-2">My second favorite latte in Tokyo. Set in a 60-year-old house and garden pouring Glitch-roasted beans, open Fridays to Sundays only.</p>
+      <div style="margin-top:auto;padding-top:6px;">
+        <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=nadoya+no+kaTte+Nishihara+Tokyo" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+      </div>
     </div>
   </article>
 
-  <article class="card cafe-card" data-tier="top" data-cash="0" data-work="0" data-loop="Yoyogi &amp; Tomigaya" data-search="fuglen tokyo tomigaya yoyogi &amp; tomigaya oat latte with extra shot the original 2012 tokyo branch from oslo. vintage norwegian furniture (most of it for sale) and a nutty, chocolatey oat latte that beat the asakusa branch.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>Fuglen Tokyo</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥860</span>
-    </div>
-    <p class="meta" style="margin:0;">Tomigaya · Yoyogi-koen (Exit 2, 4 min)</p>
-    <div class="pill-row"><span class="pill top">Top Pick</span></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Oat latte with extra shot</p>
-    <p class="meta" style="margin:0;color:#3d3833;">The original 2012 Tokyo branch from Oslo. Vintage Norwegian furniture (most of it for sale) and a nutty, chocolatey oat latte that beat the Asakusa branch.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=Fuglen+Tokyo+Tomigaya" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
-    </div>
-  </article>
-
-  <article class="card cafe-card" data-tier="top" data-cash="0" data-work="0" data-loop="West Tokyo (Koenji &amp; Kichijoji)" data-search="light up coffee kichijoji west tokyo (koenji &amp; kichijoji) kenyan single-origin latte bright, approachable light roasts in a relaxed kichijoji room. great value and easy to love even if you are new to light-roast espresso.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>Light Up Coffee</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥750</span>
-    </div>
-    <p class="meta" style="margin:0;">Kichijoji · Kichijoji (7-10 min)</p>
-    <div class="pill-row"><span class="pill top">Top Pick</span></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Kenyan single-origin latte</p>
-    <p class="meta" style="margin:0;color:#3d3833;">Bright, approachable light roasts in a relaxed Kichijoji room. Great value and easy to love even if you are new to light-roast espresso.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=Light+Up+Coffee+Kichijoji" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+  <article class="photo-cell filterable" data-tier="top" data-cash="0" data-loop="Central &amp; Ginza" data-search="glitch coffee &amp; roasters jimbocho central &amp; ginza milan nitro-washed latte &amp; pour-over flight my third favorite latte and worth the splurge. the milan latte tasted genuinely like melon; expect a queue and guided bean selection. z07">
+    <img src="/media/cafes/glitch.jpg" alt="Glitch Coffee &amp; Roasters" loading="lazy">
+    <div class="photo-body">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
+        <h3>Glitch Coffee &amp; Roasters</h3>
+        <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">¥7,500</span>
+      </div>
+      <div class="mono" style="font-size:12px;color:#4a453e;"><span class="st-code">Z07</span>Jimbocho</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp top">TOP PICK</span></div>
+      <p class="clamp-2">My third favorite latte and worth the splurge. The Milan latte tasted genuinely like melon; expect a queue and guided bean selection.</p>
+      <div style="margin-top:auto;padding-top:6px;">
+        <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Glitch+Coffee+%26+Roasters+Jimbocho" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+      </div>
     </div>
   </article>
 
-  <article class="card cafe-card" data-tier="top" data-cash="0" data-work="0" data-loop="West Tokyo (Koenji &amp; Kichijoji)" data-search="coffee amp the roaster shin-koenji west tokyo (koenji &amp; kichijoji) house latte small neighborhood roastery you can smell from the street. standing counter only, medium-leaning espresso with real body and zero bitterness.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>Coffee AMP the Roaster</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥640</span>
-    </div>
-    <p class="meta" style="margin:0;">Shin-Koenji · Shin-koenji (2-3 min)</p>
-    <div class="pill-row"><span class="pill top">Top Pick</span></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> House latte</p>
-    <p class="meta" style="margin:0;color:#3d3833;">Small neighborhood roastery you can smell from the street. Standing counter only, medium-leaning espresso with real body and zero bitterness.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=Coffee+AMP+the+Roaster+Koenji" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
-    </div>
-  </article>
-
-  <article class="card cafe-card" data-tier="top" data-cash="0" data-work="0" data-loop="West Tokyo (Koenji &amp; Kichijoji)" data-search="porta coffee stand koenji west tokyo (koenji &amp; kichijoji) light-roast oat or rice-milk latte tiny warm wooden counter inside koenji&#x27;s covered shopping street with one of the friendliest baristas in tokyo.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>Porta Coffee Stand</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥650</span>
-    </div>
-    <p class="meta" style="margin:0;">Koenji · Koenji (South Exit, 2 min)</p>
-    <div class="pill-row"><span class="pill top">Top Pick</span></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Light-roast oat or rice-milk latte</p>
-    <p class="meta" style="margin:0;color:#3d3833;">Tiny warm wooden counter inside Koenji&#x27;s covered shopping street with one of the friendliest baristas in Tokyo.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=Porta+Coffee+Stand+Koenji" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+  <article class="photo-cell filterable" data-tier="top" data-cash="1" data-loop="Shibuya &amp; Aoyama" data-search="philocoffea omotesando omotesando shibuya &amp; aoyama light-roast oat latte tucked in a basement space in omotesando. my first standout light-roast oat latte of the trip, almost tea-like with great balance. g02">
+    <img src="/media/cafes/philocoffea.jpg" alt="Philocoffea Omotesando" loading="lazy">
+    <div class="photo-body">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
+        <h3>Philocoffea Omotesando</h3>
+        <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">¥1,150</span>
+      </div>
+      <div class="mono" style="font-size:12px;color:#4a453e;"><span class="st-code">G02</span>Omotesando</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp top">TOP PICK</span><span class="stamp cash">CASH ONLY</span></div>
+      <p class="clamp-2">Tucked in a basement space in Omotesando. My first standout light-roast oat latte of the trip, almost tea-like with great balance.</p>
+      <div style="margin-top:auto;padding-top:6px;">
+        <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Philocoffea+Omotesando+Tokyo" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+      </div>
     </div>
   </article>
 
-  <article class="card cafe-card" data-tier="top" data-cash="0" data-work="0" data-loop="Shibuya &amp; Aoyama" data-search="mame tokyo sendagaya shibuya &amp; aoyama floral house latte opened august 2026 by world-champion roasters. quiet, clean space with floral espresso and the window motto: the best coffee is the coffee you like.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>MAME Tokyo</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥900</span>
-    </div>
-    <p class="meta" style="margin:0;">Sendagaya · Sendagaya (4-5 min)</p>
-    <div class="pill-row"><span class="pill top">Top Pick</span></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Floral house latte</p>
-    <p class="meta" style="margin:0;color:#3d3833;">Opened August 2026 by world-champion roasters. Quiet, clean space with floral espresso and the window motto: the best coffee is the coffee you like.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=MAME+Tokyo+Sendagaya" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
-    </div>
-  </article>
-
-  <article class="card cafe-card" data-tier="top" data-cash="0" data-work="0" data-loop="Yoyogi &amp; Tomigaya" data-search="little nap coffee stand yoyogi yoyogi &amp; tomigaya oat latte trackside neighborhood institution next to yoyogi park since 2011. tight interior, vinyl records spinning, dogs and locals outside.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>Little Nap Coffee Stand</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥700</span>
-    </div>
-    <p class="meta" style="margin:0;">Yoyogi · Yoyogi-koen (Exit 3, 4 min)</p>
-    <div class="pill-row"><span class="pill top">Top Pick</span></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Oat latte</p>
-    <p class="meta" style="margin:0;color:#3d3833;">Trackside neighborhood institution next to Yoyogi Park since 2011. Tight interior, vinyl records spinning, dogs and locals outside.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=Little+Nap+Coffee+Stand+Yoyogi" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+  <article class="photo-cell filterable" data-tier="top" data-cash="0" data-loop="Yoyogi &amp; Tomigaya" data-search="fuglen tokyo tomigaya yoyogi &amp; tomigaya oat latte with extra shot the original 2012 tokyo branch from oslo. vintage norwegian furniture (most of it for sale) and a nutty, chocolatey oat latte that beat the asakusa branch. c02">
+    <img src="/media/cafes/fuglen.jpg" alt="Fuglen Tokyo" loading="lazy">
+    <div class="photo-body">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
+        <h3>Fuglen Tokyo</h3>
+        <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">¥860</span>
+      </div>
+      <div class="mono" style="font-size:12px;color:#4a453e;"><span class="st-code">C02</span>Tomigaya</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp top">TOP PICK</span></div>
+      <p class="clamp-2">The original 2012 Tokyo branch from Oslo. Vintage Norwegian furniture (most of it for sale) and a nutty, chocolatey oat latte that beat the Asakusa branch.</p>
+      <div style="margin-top:auto;padding-top:6px;">
+        <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Fuglen+Tokyo+Tomigaya" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+      </div>
     </div>
   </article>
 
-  <article class="card cafe-card" data-tier="top" data-cash="1" data-work="0" data-loop="East Tokyo &amp; Kiyosumi" data-search="up to you coffee kappabashi / asakusa east tokyo &amp; kiyosumi house latte tiny counter across from kappa-dera with competition-level free-pour swan latte art and a super clean cup.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>Up to You Coffee</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥700</span>
-    </div>
-    <p class="meta" style="margin:0;">Kappabashi / Asakusa · Asakusa TX (Exit A2, 7 min)</p>
-    <div class="pill-row"><span class="pill top">Top Pick</span><span class="pill cash">Cash Only</span></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> House latte</p>
-    <p class="meta" style="margin:0;color:#3d3833;">Tiny counter across from Kappa-dera with competition-level free-pour swan latte art and a super clean cup.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=Up+to+You+Coffee+Matsugaya+Tokyo" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
-    </div>
-  </article>
-
-  <article class="card cafe-card" data-tier="top" data-cash="0" data-work="0" data-loop="Central &amp; Ginza" data-search="geshary coffee hibiya central &amp; ginza gesha latte &amp; filter four-floor gesha specialist right outside hibiya station. easily the comfiest chairs of any specialty café i visited — ideal on a rainy day.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>Geshary Coffee</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥1,500</span>
-    </div>
-    <p class="meta" style="margin:0;">Hibiya · Hibiya (Exit A4, 1 min)</p>
-    <div class="pill-row"><span class="pill top">Top Pick</span></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Gesha latte &amp; filter</p>
-    <p class="meta" style="margin:0;color:#3d3833;">Four-floor Gesha specialist right outside Hibiya station. Easily the comfiest chairs of any specialty café I visited — ideal on a rainy day.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=Geshary+Coffee+Hibiya+Tokyo" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+  <article class="photo-cell filterable" data-tier="top" data-cash="0" data-loop="West Tokyo (Koenji &amp; Kichijoji)" data-search="light up coffee kichijoji west tokyo (koenji &amp; kichijoji) kenyan single-origin latte bright, approachable light roasts in a relaxed kichijoji room. great value and easy to love even if you are new to light-roast espresso. jc11">
+    <img src="/media/cafes/lightup.jpg" alt="Light Up Coffee" loading="lazy">
+    <div class="photo-body">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
+        <h3>Light Up Coffee</h3>
+        <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">¥750</span>
+      </div>
+      <div class="mono" style="font-size:12px;color:#4a453e;"><span class="st-code">JC11</span>Kichijoji</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp top">TOP PICK</span></div>
+      <p class="clamp-2">Bright, approachable light roasts in a relaxed Kichijoji room. Great value and easy to love even if you are new to light-roast espresso.</p>
+      <div style="margin-top:auto;padding-top:6px;">
+        <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Light+Up+Coffee+Kichijoji" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+      </div>
     </div>
   </article>
 
-  <article class="card cafe-card" data-tier="top" data-cash="1" data-work="0" data-loop="East Tokyo &amp; Kiyosumi" data-search="koffee mameya kakeru kiyosumi-shirakawa east tokyo &amp; kiyosumi coffee omakase tasting course reservation-only 1h45m counter tasting with five coffee expressions plus small dishes. special-occasion theater — worth doing once, not an everyday value stop.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>Koffee Mameya Kakeru</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥10,000</span>
-    </div>
-    <p class="meta" style="margin:0;">Kiyosumi-Shirakawa · Kiyosumi-Shirakawa (10 min)</p>
-    <div class="pill-row"><span class="pill top">Top Pick</span><span class="pill cash">Cash Only</span><span class="pill">Reservation</span></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Coffee omakase tasting course</p>
-    <p class="meta" style="margin:0;color:#3d3833;">Reservation-only 1h45m counter tasting with five coffee expressions plus small dishes. Special-occasion theater — worth doing once, not an everyday value stop.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=Koffee+Mameya+Kakeru+Tokyo" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
-    </div>
-  </article>
-
-  <article class="card cafe-card" data-tier="top" data-cash="0" data-work="0" data-loop="Yoyogi &amp; Tomigaya" data-search="acid coffee tokyo yoyogi-uehara yoyogi &amp; tomigaya rotating single-origin pour-over cashless only, 2 minutes from nadoya so you can pair them in one visit. pour-over specialist in wine glasses with ultra-high-end rotating lots.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>Acid Coffee Tokyo</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥3,000</span>
-    </div>
-    <p class="meta" style="margin:0;">Yoyogi-Uehara · Yoyogi-Uehara (2 min)</p>
-    <div class="pill-row"><span class="pill top">Top Pick</span></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Rotating single-origin pour-over</p>
-    <p class="meta" style="margin:0;color:#3d3833;">Cashless only, 2 minutes from Nadoya so you can pair them in one visit. Pour-over specialist in wine glasses with ultra-high-end rotating lots.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=ACID+COFFEE+TOKYO+Uehara" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+  <article class="photo-cell filterable" data-tier="top" data-cash="0" data-loop="West Tokyo (Koenji &amp; Kichijoji)" data-search="coffee amp the roaster shin-koenji west tokyo (koenji &amp; kichijoji) house latte small neighborhood roastery you can smell from the street. standing counter only, medium-leaning espresso with real body and zero bitterness. m03">
+    <img src="/media/cafes/amp.jpg" alt="Coffee AMP the Roaster" loading="lazy">
+    <div class="photo-body">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
+        <h3>Coffee AMP the Roaster</h3>
+        <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">¥640</span>
+      </div>
+      <div class="mono" style="font-size:12px;color:#4a453e;"><span class="st-code">M03</span>Shin-Koenji</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp top">TOP PICK</span></div>
+      <p class="clamp-2">Small neighborhood roastery you can smell from the street. Standing counter only, medium-leaning espresso with real body and zero bitterness.</p>
+      <div style="margin-top:auto;padding-top:6px;">
+        <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Coffee+AMP+the+Roaster+Koenji" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+      </div>
     </div>
   </article>
 
-  <article class="card cafe-card" data-tier="top" data-cash="0" data-work="0" data-loop="Central &amp; Ginza" data-search="akha ama coffee kagurazaka central &amp; ginza hot latte &amp; dirty latte producer-owned thai akha coffee roastery and the only true dirty latte i found across 32 tokyo cafés. underrated gem.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>Akha Ama Coffee</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥850</span>
-    </div>
-    <p class="meta" style="margin:0;">Kagurazaka · Kagurazaka (4 min)</p>
-    <div class="pill-row"><span class="pill top">Top Pick</span></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Hot latte &amp; dirty latte</p>
-    <p class="meta" style="margin:0;color:#3d3833;">Producer-owned Thai Akha coffee roastery and the only true dirty latte I found across 32 Tokyo cafés. Underrated gem.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=Akha+Ama+Coffee+Kagurazaka+Tokyo" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
-    </div>
-  </article>
-
-  <article class="card cafe-card" data-tier="good" data-cash="0" data-work="0" data-loop="Central &amp; Ginza" data-search="roar coffee ginza / hatchobori central &amp; ginza rainbow or house latte &amp; sandwich small, underrated ginza-area roastery with about five tables and consistently solid lattes.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>Roar Coffee</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥860</span>
-    </div>
-    <p class="meta" style="margin:0;">Ginza / Hatchobori · Takaracho / Ginza (5 min)</p>
-    <div class="pill-row"></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Rainbow or house latte &amp; sandwich</p>
-    <p class="meta" style="margin:0;color:#3d3833;">Small, underrated Ginza-area roastery with about five tables and consistently solid lattes.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=Roar+Coffee+Hatchobori+Tokyo" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+  <article class="photo-cell filterable" data-tier="top" data-cash="0" data-loop="West Tokyo (Koenji &amp; Kichijoji)" data-search="porta coffee stand koenji west tokyo (koenji &amp; kichijoji) light-roast oat or rice-milk latte tiny warm wooden counter inside koenji&#x27;s covered shopping street with one of the friendliest baristas in tokyo. jc07">
+    <img src="/media/cafes/porta.jpg" alt="Porta Coffee Stand" loading="lazy">
+    <div class="photo-body">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
+        <h3>Porta Coffee Stand</h3>
+        <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">¥650</span>
+      </div>
+      <div class="mono" style="font-size:12px;color:#4a453e;"><span class="st-code">JC07</span>Koenji</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp top">TOP PICK</span></div>
+      <p class="clamp-2">Tiny warm wooden counter inside Koenji&#x27;s covered shopping street with one of the friendliest baristas in Tokyo.</p>
+      <div style="margin-top:auto;padding-top:6px;">
+        <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Porta+Coffee+Stand+Koenji" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+      </div>
     </div>
   </article>
 
-  <article class="card cafe-card" data-tier="good" data-cash="0" data-work="0" data-loop="Central &amp; Ginza" data-search="twomaru coffee ginza central &amp; ginza gesha pour-over no lattes, pour-over only. pricing tracks the beans; clean execution and quietly underrated in ginza.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>TWOMARU Coffee</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥1,800</span>
-    </div>
-    <p class="meta" style="margin:0;">Ginza · Ginza / Higashi-Ginza (4 min)</p>
-    <div class="pill-row"></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Gesha pour-over</p>
-    <p class="meta" style="margin:0;color:#3d3833;">No lattes, pour-over only. Pricing tracks the beans; clean execution and quietly underrated in Ginza.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=TWOMARU+Coffee+Ginza+Tokyo" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
-    </div>
-  </article>
-
-  <article class="card cafe-card" data-tier="good" data-cash="0" data-work="0" data-loop="Shibuya &amp; Aoyama" data-search="connel coffee akasaka / aoyama shibuya &amp; aoyama latte &amp; cake big, quiet second-floor room designed by nendo overlooking greenery. laptop-friendly and rare calm space in central tokyo.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>Connel Coffee</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥680</span>
-    </div>
-    <p class="meta" style="margin:0;">Akasaka / Aoyama · Aoyama-itchome (5 min)</p>
-    <div class="pill-row"></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Latte &amp; cake</p>
-    <p class="meta" style="margin:0;color:#3d3833;">Big, quiet second-floor room designed by Nendo overlooking greenery. Laptop-friendly and rare calm space in central Tokyo.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=Connel+Coffee+Akasaka+Tokyo" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+  <article class="photo-cell filterable" data-tier="top" data-cash="0" data-loop="Shibuya &amp; Aoyama" data-search="mame tokyo sendagaya shibuya &amp; aoyama floral house latte opened august 2026 by world-champion roasters. quiet, clean space with floral espresso and the window motto: the best coffee is the coffee you like. jb12">
+    <img src="/media/cafes/mame.jpg" alt="MAME Tokyo" loading="lazy">
+    <div class="photo-body">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
+        <h3>MAME Tokyo</h3>
+        <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">¥900</span>
+      </div>
+      <div class="mono" style="font-size:12px;color:#4a453e;"><span class="st-code">JB12</span>Sendagaya</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp top">TOP PICK</span></div>
+      <p class="clamp-2">Opened August 2026 by world-champion roasters. Quiet, clean space with floral espresso and the window motto: the best coffee is the coffee you like.</p>
+      <div style="margin-top:auto;padding-top:6px;">
+        <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=MAME+Tokyo+Sendagaya" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+      </div>
     </div>
   </article>
 
-  <article class="card cafe-card" data-tier="good" data-cash="1" data-work="0" data-loop="Yoyogi &amp; Tomigaya" data-search="paddlers coffee nishihara / hatagaya yoyogi &amp; tomigaya latte &amp; house hotdog warm indoor-outdoor neighborhood house pouring stumptown beans. go for the vibe and the hotdog as much as the coffee.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>Paddlers Coffee</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥1,950</span>
-    </div>
-    <p class="meta" style="margin:0;">Nishihara / Hatagaya · Hatagaya (5 min)</p>
-    <div class="pill-row"><span class="pill cash">Cash Only</span></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Latte &amp; house hotdog</p>
-    <p class="meta" style="margin:0;color:#3d3833;">Warm indoor-outdoor neighborhood house pouring Stumptown beans. Go for the vibe and the hotdog as much as the coffee.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=Paddlers+Coffee+Nishihara+Tokyo" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
-    </div>
-  </article>
-
-  <article class="card cafe-card" data-tier="good" data-cash="0" data-work="0" data-loop="Nakameguro &amp; Shimokitazawa" data-search="onibus coffee nakameguro nakameguro &amp; shimokitazawa house latte iconic tiny wooden roastery right beside the elevated tokyu toyoko train tracks. great morning light and dependable coffee.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>Onibus Coffee</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥770</span>
-    </div>
-    <p class="meta" style="margin:0;">Nakameguro · Nakameguro (2 min)</p>
-    <div class="pill-row"></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> House latte</p>
-    <p class="meta" style="margin:0;color:#3d3833;">Iconic tiny wooden roastery right beside the elevated Tokyu Toyoko train tracks. Great morning light and dependable coffee.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=Onibus+Coffee+Nakameguro+Tokyo" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+  <article class="photo-cell filterable" data-tier="top" data-cash="0" data-loop="Yoyogi &amp; Tomigaya" data-search="little nap coffee stand yoyogi yoyogi &amp; tomigaya oat latte trackside neighborhood institution next to yoyogi park since 2011. tight interior, vinyl records spinning, dogs and locals outside. c02">
+    <img src="/media/cafes/littlenap.jpg" alt="Little Nap Coffee Stand" loading="lazy">
+    <div class="photo-body">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
+        <h3>Little Nap Coffee Stand</h3>
+        <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">¥700</span>
+      </div>
+      <div class="mono" style="font-size:12px;color:#4a453e;"><span class="st-code">C02</span>Yoyogi</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp top">TOP PICK</span></div>
+      <p class="clamp-2">Trackside neighborhood institution next to Yoyogi Park since 2011. Tight interior, vinyl records spinning, dogs and locals outside.</p>
+      <div style="margin-top:auto;padding-top:6px;">
+        <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Little+Nap+Coffee+Stand+Yoyogi" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+      </div>
     </div>
   </article>
 
-  <article class="card cafe-card" data-tier="good" data-cash="0" data-work="0" data-loop="East Tokyo &amp; Kiyosumi" data-search="allpress espresso tokyo kiyosumi-shirakawa east tokyo &amp; kiyosumi flat white / latte classic warehouse roastery space in tokyo&#x27;s coffee district; check current status as roasting operations shifted to nagano.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>Allpress Espresso Tokyo</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥600</span>
-    </div>
-    <p class="meta" style="margin:0;">Kiyosumi-Shirakawa · Kiyosumi-Shirakawa (8 min)</p>
-    <div class="pill-row"></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Flat white / latte</p>
-    <p class="meta" style="margin:0;color:#3d3833;">Classic warehouse roastery space in Tokyo&#x27;s coffee district; check current status as roasting operations shifted to Nagano.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=Allpress+Espresso+Kiyosumi+Tokyo" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
-    </div>
-  </article>
-
-  <article class="card cafe-card" data-tier="good" data-cash="1" data-work="0" data-loop="East Tokyo &amp; Kiyosumi" data-search="arise coffee roasters kiyosumi-shirakawa east tokyo &amp; kiyosumi hand-drip filter tiny, personality-filled neighborhood counter run by a beloved local roaster. cash only, quick stop.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>ARiSE Coffee Roasters</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥600</span>
-    </div>
-    <p class="meta" style="margin:0;">Kiyosumi-Shirakawa · Kiyosumi-Shirakawa (5 min)</p>
-    <div class="pill-row"><span class="pill cash">Cash Only</span></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Hand-drip filter</p>
-    <p class="meta" style="margin:0;color:#3d3833;">Tiny, personality-filled neighborhood counter run by a beloved local roaster. Cash only, quick stop.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=ARiSE+Coffee+Roasters+Kiyosumi+Tokyo" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+  <article class="photo-cell filterable" data-tier="top" data-cash="1" data-loop="East Tokyo &amp; Kiyosumi" data-search="up to you coffee kappabashi / asakusa east tokyo &amp; kiyosumi house latte tiny counter across from kappa-dera with competition-level free-pour swan latte art and a super clean cup. tx03">
+    <img src="/media/cafes/uptoyou.jpg" alt="Up to You Coffee" loading="lazy">
+    <div class="photo-body">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
+        <h3>Up to You Coffee</h3>
+        <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">¥700</span>
+      </div>
+      <div class="mono" style="font-size:12px;color:#4a453e;"><span class="st-code">TX03</span>Kappabashi / Asakusa</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp top">TOP PICK</span><span class="stamp cash">CASH ONLY</span></div>
+      <p class="clamp-2">Tiny counter across from Kappa-dera with competition-level free-pour swan latte art and a super clean cup.</p>
+      <div style="margin-top:auto;padding-top:6px;">
+        <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Up+to+You+Coffee+Matsugaya+Tokyo" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+      </div>
     </div>
   </article>
 
-  <article class="card cafe-card" data-tier="okay" data-cash="0" data-work="0" data-loop="East Tokyo &amp; Kiyosumi" data-search="fuglen asakusa asakusa east tokyo &amp; kiyosumi latte big two-floor space in asakusa, great for resting, though the latte was darker and less memorable than fuglen tomigaya.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>Fuglen Asakusa</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥770</span>
-    </div>
-    <p class="meta" style="margin:0;">Asakusa · Asakusa TX (Exit A1, 3 min)</p>
-    <div class="pill-row"></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Latte</p>
-    <p class="meta" style="margin:0;color:#3d3833;">Big two-floor space in Asakusa, great for resting, though the latte was darker and less memorable than Fuglen Tomigaya.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=Fuglen+Asakusa+Tokyo" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
-    </div>
-  </article>
-
-  <article class="card cafe-card" data-tier="okay" data-cash="0" data-work="0" data-loop="Central &amp; Ginza" data-search="single o kanda awajicho kanda central &amp; ginza self-serve tap filter &amp; brunch cool six-tap self-serve coffee wall from sydney&#x27;s single o. fun concept; coffee itself was solid rather than standout.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>Single O Kanda Awajicho</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥750</span>
-    </div>
-    <p class="meta" style="margin:0;">Kanda · Awajicho / Shin-Ochanomizu (3 min)</p>
-    <div class="pill-row"></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Self-serve tap filter &amp; brunch</p>
-    <p class="meta" style="margin:0;color:#3d3833;">Cool six-tap self-serve coffee wall from Sydney&#x27;s Single O. Fun concept; coffee itself was solid rather than standout.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=Single+O+Kanda+Awajicho+Tokyo" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+  <article class="photo-cell filterable" data-tier="top" data-cash="0" data-loop="Central &amp; Ginza" data-search="geshary coffee hibiya central &amp; ginza gesha latte &amp; filter four-floor gesha specialist right outside hibiya station. easily the comfiest chairs of any specialty café i visited, ideal on a rainy day. h07">
+    <img src="/media/cafes/geshary.jpg" alt="Geshary Coffee" loading="lazy">
+    <div class="photo-body">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
+        <h3>Geshary Coffee</h3>
+        <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">¥1,500</span>
+      </div>
+      <div class="mono" style="font-size:12px;color:#4a453e;"><span class="st-code">H07</span>Hibiya</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;"><span class="stamp top">TOP PICK</span></div>
+      <p class="clamp-2">Four-floor Gesha specialist right outside Hibiya station. Easily the comfiest chairs of any specialty café I visited, ideal on a rainy day.</p>
+      <div style="margin-top:auto;padding-top:6px;">
+        <a class="text-link" style="font-size:13px;" href="https://www.google.com/maps/search/?api=1&amp;query=Geshary+Coffee+Hibiya+Tokyo" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+      </div>
     </div>
   </article>
 
-  <article class="card cafe-card" data-tier="good" data-cash="0" data-work="0" data-loop="Shibuya &amp; Aoyama" data-search="apollon&#x27;s gold akasaka shibuya &amp; aoyama light-roast espresso / milk drink focused ultra-light roastery with clean, delicate extractions.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>Apollon&#x27;s Gold</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥700</span>
-    </div>
-    <p class="meta" style="margin:0;">Akasaka · Akasaka / Nogizaka (6 min)</p>
-    <div class="pill-row"></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Light-roast espresso / milk drink</p>
-    <p class="meta" style="margin:0;color:#3d3833;">Focused ultra-light roastery with clean, delicate extractions.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=Apollon%27s+Gold+Akasaka+Tokyo" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
-    </div>
-  </article>
+  </div>
+</div>
 
-  <article class="card cafe-card" data-tier="good" data-cash="0" data-work="0" data-loop="Shibuya &amp; Aoyama" data-search="vannelli coffee aoyama shibuya &amp; aoyama specialty latte italian champion-led specialty bar in aoyama with polished milk texture.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>Vannelli Coffee</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥1,200</span>
+<div class="band-head">
+  <h2>Complete 32-Stop Field Index</h2>
+  <span class="mono" style="font-size:12px;color:#4a453e;" id="matchCount">32 STOPS</span>
+</div>
+<div class="index-list" id="indexList">
+  
+  <div class="index-row filterable" data-tier="top" data-cash="1" data-loop="East Tokyo &amp; Kiyosumi" data-search="leaves coffee roasters honjo / kuramae east tokyo &amp; kiyosumi house latte &amp; milk brew my favorite latte of the entire tokyo trip. ex-boxer founder yasuo ishii roasts some of the cleanest beans in the city; multiple tokyo baristas told me to go here. e11">
+    <div class="index-num">01</div>
+    <div>
+      <strong style="display:block;font-size:15px;">Leaves Coffee Roasters</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">E11</span>Kuramae (Oedo Exit A7, 6 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"><span class="stamp top">TOP PICK</span><span class="stamp cash">CASH ONLY</span></div>
     </div>
-    <p class="meta" style="margin:0;">Aoyama · Omote-sando (6 min)</p>
-    <div class="pill-row"></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Specialty latte</p>
-    <p class="meta" style="margin:0;color:#3d3833;">Italian champion-led specialty bar in Aoyama with polished milk texture.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=Vannelli+Coffee+Aoyama+Tokyo" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> House latte &amp; milk brew</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">My favorite latte of the entire Tokyo trip. Ex-boxer founder Yasuo Ishii roasts some of the cleanest beans in the city; multiple Tokyo baristas told me to go here.</div>
+    <div class="index-price">
+      <div>¥1,800</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=Leaves+Coffee+Roasters+Honjo+Tokyo" target="_blank" rel="noopener">Maps &rarr;</a>
     </div>
-  </article>
+  </div>
 
-  <article class="card cafe-card" data-tier="good" data-cash="0" data-work="0" data-loop="Shibuya &amp; Aoyama" data-search="the roastery by nozy coffee harajuku / cat street shibuya &amp; aoyama single-origin latte &amp; pastry lively open roastery bar right on cat street; solid single-origin espresso when exploring harajuku.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>The Roastery by Nozy Coffee</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥1,600</span>
+  <div class="index-row filterable" data-tier="top" data-cash="0" data-loop="Yoyogi &amp; Tomigaya" data-search="nadoya no katte yoyogi-uehara yoyogi &amp; tomigaya single-origin pour-over &amp; milk drink my second favorite latte in tokyo. set in a 60-year-old house and garden pouring glitch-roasted beans, open fridays to sundays only. c01">
+    <div class="index-num">02</div>
+    <div>
+      <strong style="display:block;font-size:15px;">Nadoya no Katte</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">C01</span>Yoyogi-Uehara (North Exit 2, 2 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"><span class="stamp top">TOP PICK</span></div>
     </div>
-    <p class="meta" style="margin:0;">Harajuku / Cat Street · Meiji-jingumae (5 min)</p>
-    <div class="pill-row"></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Single-origin latte &amp; pastry</p>
-    <p class="meta" style="margin:0;color:#3d3833;">Lively open roastery bar right on Cat Street; solid single-origin espresso when exploring Harajuku.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=The+Roastery+by+Nozy+Coffee+Harajuku" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> Single-origin pour-over &amp; milk drink</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">My second favorite latte in Tokyo. Set in a 60-year-old house and garden pouring Glitch-roasted beans, open Fridays to Sundays only.</div>
+    <div class="index-price">
+      <div>¥5,000</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=nadoya+no+kaTte+Nishihara+Tokyo" target="_blank" rel="noopener">Maps &rarr;</a>
     </div>
-  </article>
+  </div>
 
-  <article class="card cafe-card" data-tier="okay" data-cash="0" data-work="0" data-loop="Shibuya &amp; Aoyama" data-search="verve coffee roasters shibuya / shinjuku shibuya &amp; aoyama house latte reliable california-style specialty chain with spacious seating if you need an easy stop.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>Verve Coffee Roasters</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥750</span>
+  <div class="index-row filterable" data-tier="top" data-cash="0" data-loop="Central &amp; Ginza" data-search="glitch coffee &amp; roasters jimbocho central &amp; ginza milan nitro-washed latte &amp; pour-over flight my third favorite latte and worth the splurge. the milan latte tasted genuinely like melon; expect a queue and guided bean selection. z07">
+    <div class="index-num">03</div>
+    <div>
+      <strong style="display:block;font-size:15px;">Glitch Coffee &amp; Roasters</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">Z07</span>Jimbocho (Exit A9, 3-4 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"><span class="stamp top">TOP PICK</span></div>
     </div>
-    <p class="meta" style="margin:0;">Shibuya / Shinjuku · Shibuya / Shinjuku</p>
-    <div class="pill-row"></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> House latte</p>
-    <p class="meta" style="margin:0;color:#3d3833;">Reliable California-style specialty chain with spacious seating if you need an easy stop.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=Verve+Coffee+Roasters+Tokyo" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> Milan nitro-washed latte &amp; pour-over flight</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">My third favorite latte and worth the splurge. The Milan latte tasted genuinely like melon; expect a queue and guided bean selection.</div>
+    <div class="index-price">
+      <div>¥7,500</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=Glitch+Coffee+%26+Roasters+Jimbocho" target="_blank" rel="noopener">Maps &rarr;</a>
     </div>
-  </article>
+  </div>
 
-  <article class="card cafe-card" data-tier="okay" data-cash="0" data-work="0" data-loop="Nakameguro &amp; Shimokitazawa" data-search="duct coffee lab daikanyama nakameguro &amp; shimokitazawa latte cool industrial corner near daikanyama, though the espresso leaned too bitter for my taste.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>Duct Coffee Lab</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥650</span>
+  <div class="index-row filterable" data-tier="top" data-cash="1" data-loop="Shibuya &amp; Aoyama" data-search="philocoffea omotesando omotesando shibuya &amp; aoyama light-roast oat latte tucked in a basement space in omotesando. my first standout light-roast oat latte of the trip, almost tea-like with great balance. g02">
+    <div class="index-num">04</div>
+    <div>
+      <strong style="display:block;font-size:15px;">Philocoffea Omotesando</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">G02</span>Omote-sando (Exit A1/B2, 2 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"><span class="stamp top">TOP PICK</span><span class="stamp cash">CASH ONLY</span></div>
     </div>
-    <p class="meta" style="margin:0;">Daikanyama · Daikanyama (3 min)</p>
-    <div class="pill-row"></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Latte</p>
-    <p class="meta" style="margin:0;color:#3d3833;">Cool industrial corner near Daikanyama, though the espresso leaned too bitter for my taste.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=Duct+Coffee+Lab+Daikanyama+Tokyo" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> Light-roast oat latte</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">Tucked in a basement space in Omotesando. My first standout light-roast oat latte of the trip, almost tea-like with great balance.</div>
+    <div class="index-price">
+      <div>¥1,150</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=Philocoffea+Omotesando+Tokyo" target="_blank" rel="noopener">Maps &rarr;</a>
     </div>
-  </article>
+  </div>
 
-  <article class="card cafe-card" data-tier="okay" data-cash="0" data-work="0" data-loop="Nakameguro &amp; Shimokitazawa" data-search="brooklyn roasting company shimokitazawa nakameguro &amp; shimokitazawa latte convenient spacious seating inside mikan shimokita, easy pit stop while thrifting.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>Brooklyn Roasting Company</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥800</span>
+  <div class="index-row filterable" data-tier="top" data-cash="0" data-loop="Yoyogi &amp; Tomigaya" data-search="fuglen tokyo tomigaya yoyogi &amp; tomigaya oat latte with extra shot the original 2012 tokyo branch from oslo. vintage norwegian furniture (most of it for sale) and a nutty, chocolatey oat latte that beat the asakusa branch. c02">
+    <div class="index-num">05</div>
+    <div>
+      <strong style="display:block;font-size:15px;">Fuglen Tokyo</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">C02</span>Yoyogi-koen (Exit 2, 4 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"><span class="stamp top">TOP PICK</span></div>
     </div>
-    <p class="meta" style="margin:0;">Shimokitazawa · Shimokitazawa (2 min)</p>
-    <div class="pill-row"></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Latte</p>
-    <p class="meta" style="margin:0;color:#3d3833;">Convenient spacious seating inside Mikan Shimokita, easy pit stop while thrifting.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=Brooklyn+Roasting+Company+Shimokitazawa" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> Oat latte with extra shot</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">The original 2012 Tokyo branch from Oslo. Vintage Norwegian furniture (most of it for sale) and a nutty, chocolatey oat latte that beat the Asakusa branch.</div>
+    <div class="index-price">
+      <div>¥860</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=Fuglen+Tokyo+Tomigaya" target="_blank" rel="noopener">Maps &rarr;</a>
     </div>
-  </article>
+  </div>
 
-  <article class="card cafe-card" data-tier="good" data-cash="0" data-work="0" data-loop="Shibuya &amp; Aoyama" data-search="about life coffee brewers shibuya shibuya &amp; aoyama house latte classic shibuya street-corner stand by the onibus team; fast, reliable morning cup on the way up dogenzaka.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>About Life Coffee Brewers</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥710</span>
+  <div class="index-row filterable" data-tier="top" data-cash="0" data-loop="West Tokyo (Koenji &amp; Kichijoji)" data-search="light up coffee kichijoji west tokyo (koenji &amp; kichijoji) kenyan single-origin latte bright, approachable light roasts in a relaxed kichijoji room. great value and easy to love even if you are new to light-roast espresso. jc11">
+    <div class="index-num">06</div>
+    <div>
+      <strong style="display:block;font-size:15px;">Light Up Coffee</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">JC11</span>Kichijoji (7-10 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"><span class="stamp top">TOP PICK</span></div>
     </div>
-    <p class="meta" style="margin:0;">Shibuya · Shibuya (6 min)</p>
-    <div class="pill-row"></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> House latte</p>
-    <p class="meta" style="margin:0;color:#3d3833;">Classic Shibuya street-corner stand by the Onibus team; fast, reliable morning cup on the way up Dogenzaka.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=About+Life+Coffee+Brewers+Shibuya" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> Kenyan single-origin latte</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">Bright, approachable light roasts in a relaxed Kichijoji room. Great value and easy to love even if you are new to light-roast espresso.</div>
+    <div class="index-price">
+      <div>¥750</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=Light+Up+Coffee+Kichijoji" target="_blank" rel="noopener">Maps &rarr;</a>
     </div>
-  </article>
+  </div>
 
-  <article class="card cafe-card" data-tier="good" data-cash="0" data-work="0" data-loop="Shibuya &amp; Aoyama" data-search="sedai coffee shibuya shibuya &amp; aoyama specialty coffee the bonus stop i squeezed in by extending my shibuya stay one extra night. calm, well-executed specialty bar.">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>Sedai Coffee</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">¥1,000</span>
+  <div class="index-row filterable" data-tier="top" data-cash="0" data-loop="West Tokyo (Koenji &amp; Kichijoji)" data-search="coffee amp the roaster shin-koenji west tokyo (koenji &amp; kichijoji) house latte small neighborhood roastery you can smell from the street. standing counter only, medium-leaning espresso with real body and zero bitterness. m03">
+    <div class="index-num">07</div>
+    <div>
+      <strong style="display:block;font-size:15px;">Coffee AMP the Roaster</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">M03</span>Shin-koenji (2-3 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"><span class="stamp top">TOP PICK</span></div>
     </div>
-    <p class="meta" style="margin:0;">Shibuya · Shibuya (7 min)</p>
-    <div class="pill-row"></div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> Specialty coffee</p>
-    <p class="meta" style="margin:0;color:#3d3833;">The bonus stop I squeezed in by extending my Shibuya stay one extra night. Calm, well-executed specialty bar.</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="https://www.google.com/maps/search/?api=1&amp;query=Sedai+Coffee+Shibuya+Tokyo" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> House latte</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">Small neighborhood roastery you can smell from the street. Standing counter only, medium-leaning espresso with real body and zero bitterness.</div>
+    <div class="index-price">
+      <div>¥640</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=Coffee+AMP+the+Roaster+Koenji" target="_blank" rel="noopener">Maps &rarr;</a>
     </div>
-  </article>
+  </div>
+
+  <div class="index-row filterable" data-tier="top" data-cash="0" data-loop="West Tokyo (Koenji &amp; Kichijoji)" data-search="porta coffee stand koenji west tokyo (koenji &amp; kichijoji) light-roast oat or rice-milk latte tiny warm wooden counter inside koenji&#x27;s covered shopping street with one of the friendliest baristas in tokyo. jc07">
+    <div class="index-num">08</div>
+    <div>
+      <strong style="display:block;font-size:15px;">Porta Coffee Stand</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">JC07</span>Koenji (South Exit, 2 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"><span class="stamp top">TOP PICK</span></div>
+    </div>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> Light-roast oat or rice-milk latte</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">Tiny warm wooden counter inside Koenji&#x27;s covered shopping street with one of the friendliest baristas in Tokyo.</div>
+    <div class="index-price">
+      <div>¥650</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=Porta+Coffee+Stand+Koenji" target="_blank" rel="noopener">Maps &rarr;</a>
+    </div>
+  </div>
+
+  <div class="index-row filterable" data-tier="top" data-cash="0" data-loop="Shibuya &amp; Aoyama" data-search="mame tokyo sendagaya shibuya &amp; aoyama floral house latte opened august 2026 by world-champion roasters. quiet, clean space with floral espresso and the window motto: the best coffee is the coffee you like. jb12">
+    <div class="index-num">09</div>
+    <div>
+      <strong style="display:block;font-size:15px;">MAME Tokyo</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">JB12</span>Sendagaya (4-5 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"><span class="stamp top">TOP PICK</span></div>
+    </div>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> Floral house latte</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">Opened August 2026 by world-champion roasters. Quiet, clean space with floral espresso and the window motto: the best coffee is the coffee you like.</div>
+    <div class="index-price">
+      <div>¥900</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=MAME+Tokyo+Sendagaya" target="_blank" rel="noopener">Maps &rarr;</a>
+    </div>
+  </div>
+
+  <div class="index-row filterable" data-tier="top" data-cash="0" data-loop="Yoyogi &amp; Tomigaya" data-search="little nap coffee stand yoyogi yoyogi &amp; tomigaya oat latte trackside neighborhood institution next to yoyogi park since 2011. tight interior, vinyl records spinning, dogs and locals outside. c02">
+    <div class="index-num">10</div>
+    <div>
+      <strong style="display:block;font-size:15px;">Little Nap Coffee Stand</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">C02</span>Yoyogi-koen (Exit 3, 4 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"><span class="stamp top">TOP PICK</span></div>
+    </div>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> Oat latte</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">Trackside neighborhood institution next to Yoyogi Park since 2011. Tight interior, vinyl records spinning, dogs and locals outside.</div>
+    <div class="index-price">
+      <div>¥700</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=Little+Nap+Coffee+Stand+Yoyogi" target="_blank" rel="noopener">Maps &rarr;</a>
+    </div>
+  </div>
+
+  <div class="index-row filterable" data-tier="top" data-cash="1" data-loop="East Tokyo &amp; Kiyosumi" data-search="up to you coffee kappabashi / asakusa east tokyo &amp; kiyosumi house latte tiny counter across from kappa-dera with competition-level free-pour swan latte art and a super clean cup. tx03">
+    <div class="index-num">11</div>
+    <div>
+      <strong style="display:block;font-size:15px;">Up to You Coffee</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">TX03</span>Asakusa TX (Exit A2, 7 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"><span class="stamp top">TOP PICK</span><span class="stamp cash">CASH ONLY</span></div>
+    </div>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> House latte</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">Tiny counter across from Kappa-dera with competition-level free-pour swan latte art and a super clean cup.</div>
+    <div class="index-price">
+      <div>¥700</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=Up+to+You+Coffee+Matsugaya+Tokyo" target="_blank" rel="noopener">Maps &rarr;</a>
+    </div>
+  </div>
+
+  <div class="index-row filterable" data-tier="top" data-cash="0" data-loop="Central &amp; Ginza" data-search="geshary coffee hibiya central &amp; ginza gesha latte &amp; filter four-floor gesha specialist right outside hibiya station. easily the comfiest chairs of any specialty café i visited, ideal on a rainy day. h07">
+    <div class="index-num">12</div>
+    <div>
+      <strong style="display:block;font-size:15px;">Geshary Coffee</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">H07</span>Hibiya (Exit A4, 1 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"><span class="stamp top">TOP PICK</span></div>
+    </div>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> Gesha latte &amp; filter</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">Four-floor Gesha specialist right outside Hibiya station. Easily the comfiest chairs of any specialty café I visited, ideal on a rainy day.</div>
+    <div class="index-price">
+      <div>¥1,500</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=Geshary+Coffee+Hibiya+Tokyo" target="_blank" rel="noopener">Maps &rarr;</a>
+    </div>
+  </div>
+
+  <div class="index-row filterable" data-tier="top" data-cash="1" data-loop="East Tokyo &amp; Kiyosumi" data-search="koffee mameya kakeru kiyosumi-shirakawa east tokyo &amp; kiyosumi coffee omakase tasting course reservation-only 1h45m counter tasting with five coffee expressions plus small dishes. special-occasion theater, worth doing once, not an everyday value stop. z14">
+    <div class="index-num">13</div>
+    <div>
+      <strong style="display:block;font-size:15px;">Koffee Mameya Kakeru</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">Z14</span>Kiyosumi-Shirakawa (10 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"><span class="stamp top">TOP PICK</span><span class="stamp cash">CASH ONLY</span><span class="stamp">RESERVE</span></div>
+    </div>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> Coffee omakase tasting course</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">Reservation-only 1h45m counter tasting with five coffee expressions plus small dishes. Special-occasion theater, worth doing once, not an everyday value stop.</div>
+    <div class="index-price">
+      <div>¥10,000</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=Koffee+Mameya+Kakeru+Tokyo" target="_blank" rel="noopener">Maps &rarr;</a>
+    </div>
+  </div>
+
+  <div class="index-row filterable" data-tier="top" data-cash="0" data-loop="Yoyogi &amp; Tomigaya" data-search="acid coffee tokyo yoyogi-uehara yoyogi &amp; tomigaya rotating single-origin pour-over cashless only, 2 minutes from nadoya so you can pair them in one visit. pour-over specialist in wine glasses with ultra-high-end rotating lots. c01">
+    <div class="index-num">14</div>
+    <div>
+      <strong style="display:block;font-size:15px;">Acid Coffee Tokyo</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">C01</span>Yoyogi-Uehara (2 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"><span class="stamp top">TOP PICK</span></div>
+    </div>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> Rotating single-origin pour-over</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">Cashless only, 2 minutes from Nadoya so you can pair them in one visit. Pour-over specialist in wine glasses with ultra-high-end rotating lots.</div>
+    <div class="index-price">
+      <div>¥3,000</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=ACID+COFFEE+TOKYO+Uehara" target="_blank" rel="noopener">Maps &rarr;</a>
+    </div>
+  </div>
+
+  <div class="index-row filterable" data-tier="top" data-cash="0" data-loop="Central &amp; Ginza" data-search="akha ama coffee kagurazaka central &amp; ginza hot latte &amp; dirty latte producer-owned thai akha coffee roastery and the only true dirty latte i found across 32 tokyo cafés. underrated gem. t05">
+    <div class="index-num">15</div>
+    <div>
+      <strong style="display:block;font-size:15px;">Akha Ama Coffee</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">T05</span>Kagurazaka (4 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"><span class="stamp top">TOP PICK</span></div>
+    </div>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> Hot latte &amp; dirty latte</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">Producer-owned Thai Akha coffee roastery and the only true dirty latte I found across 32 Tokyo cafés. Underrated gem.</div>
+    <div class="index-price">
+      <div>¥850</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=Akha+Ama+Coffee+Kagurazaka+Tokyo" target="_blank" rel="noopener">Maps &rarr;</a>
+    </div>
+  </div>
+
+  <div class="index-row filterable" data-tier="good" data-cash="0" data-loop="Central &amp; Ginza" data-search="roar coffee ginza / hatchobori central &amp; ginza rainbow or house latte &amp; sandwich small, underrated ginza-area roastery with about five tables and consistently solid lattes. a12">
+    <div class="index-num">16</div>
+    <div>
+      <strong style="display:block;font-size:15px;">Roar Coffee</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">A12</span>Takaracho / Ginza (5 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"></div>
+    </div>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> Rainbow or house latte &amp; sandwich</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">Small, underrated Ginza-area roastery with about five tables and consistently solid lattes.</div>
+    <div class="index-price">
+      <div>¥860</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=Roar+Coffee+Hatchobori+Tokyo" target="_blank" rel="noopener">Maps &rarr;</a>
+    </div>
+  </div>
+
+  <div class="index-row filterable" data-tier="good" data-cash="0" data-loop="Central &amp; Ginza" data-search="twomaru coffee ginza central &amp; ginza gesha pour-over no lattes, pour-over only. pricing tracks the beans; clean execution and quietly underrated in ginza. g09">
+    <div class="index-num">17</div>
+    <div>
+      <strong style="display:block;font-size:15px;">TWOMARU Coffee</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">G09</span>Ginza / Higashi-Ginza (4 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"></div>
+    </div>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> Gesha pour-over</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">No lattes, pour-over only. Pricing tracks the beans; clean execution and quietly underrated in Ginza.</div>
+    <div class="index-price">
+      <div>¥1,800</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=TWOMARU+Coffee+Ginza+Tokyo" target="_blank" rel="noopener">Maps &rarr;</a>
+    </div>
+  </div>
+
+  <div class="index-row filterable" data-tier="good" data-cash="0" data-loop="Shibuya &amp; Aoyama" data-search="connel coffee akasaka / aoyama shibuya &amp; aoyama latte &amp; cake big, quiet second-floor room designed by nendo overlooking greenery. laptop-friendly and rare calm space in central tokyo. g04">
+    <div class="index-num">18</div>
+    <div>
+      <strong style="display:block;font-size:15px;">Connel Coffee</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">G04</span>Aoyama-itchome (5 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"></div>
+    </div>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> Latte &amp; cake</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">Big, quiet second-floor room designed by Nendo overlooking greenery. Laptop-friendly and rare calm space in central Tokyo.</div>
+    <div class="index-price">
+      <div>¥680</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=Connel+Coffee+Akasaka+Tokyo" target="_blank" rel="noopener">Maps &rarr;</a>
+    </div>
+  </div>
+
+  <div class="index-row filterable" data-tier="good" data-cash="1" data-loop="Yoyogi &amp; Tomigaya" data-search="paddlers coffee nishihara / hatagaya yoyogi &amp; tomigaya latte &amp; house hotdog warm indoor-outdoor neighborhood house pouring stumptown beans. go for the vibe and the hotdog as much as the coffee. ko03">
+    <div class="index-num">19</div>
+    <div>
+      <strong style="display:block;font-size:15px;">Paddlers Coffee</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">KO03</span>Hatagaya (5 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"><span class="stamp cash">CASH ONLY</span></div>
+    </div>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> Latte &amp; house hotdog</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">Warm indoor-outdoor neighborhood house pouring Stumptown beans. Go for the vibe and the hotdog as much as the coffee.</div>
+    <div class="index-price">
+      <div>¥1,950</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=Paddlers+Coffee+Nishihara+Tokyo" target="_blank" rel="noopener">Maps &rarr;</a>
+    </div>
+  </div>
+
+  <div class="index-row filterable" data-tier="good" data-cash="0" data-loop="Nakameguro &amp; Shimokitazawa" data-search="onibus coffee nakameguro nakameguro &amp; shimokitazawa house latte iconic tiny wooden roastery right beside the elevated tokyu toyoko train tracks. great morning light and dependable coffee. ty03">
+    <div class="index-num">20</div>
+    <div>
+      <strong style="display:block;font-size:15px;">Onibus Coffee</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">TY03</span>Nakameguro (2 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"></div>
+    </div>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> House latte</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">Iconic tiny wooden roastery right beside the elevated Tokyu Toyoko train tracks. Great morning light and dependable coffee.</div>
+    <div class="index-price">
+      <div>¥770</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=Onibus+Coffee+Nakameguro+Tokyo" target="_blank" rel="noopener">Maps &rarr;</a>
+    </div>
+  </div>
+
+  <div class="index-row filterable" data-tier="good" data-cash="0" data-loop="East Tokyo &amp; Kiyosumi" data-search="allpress espresso tokyo kiyosumi-shirakawa east tokyo &amp; kiyosumi flat white / latte classic warehouse roastery space in tokyo&#x27;s coffee district; check current status as roasting operations shifted to nagano. z14">
+    <div class="index-num">21</div>
+    <div>
+      <strong style="display:block;font-size:15px;">Allpress Espresso Tokyo</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">Z14</span>Kiyosumi-Shirakawa (8 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"></div>
+    </div>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> Flat white / latte</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">Classic warehouse roastery space in Tokyo&#x27;s coffee district; check current status as roasting operations shifted to Nagano.</div>
+    <div class="index-price">
+      <div>¥600</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=Allpress+Espresso+Kiyosumi+Tokyo" target="_blank" rel="noopener">Maps &rarr;</a>
+    </div>
+  </div>
+
+  <div class="index-row filterable" data-tier="good" data-cash="1" data-loop="East Tokyo &amp; Kiyosumi" data-search="arise coffee roasters kiyosumi-shirakawa east tokyo &amp; kiyosumi hand-drip filter tiny, personality-filled neighborhood counter run by a beloved local roaster. cash only, quick stop. z14">
+    <div class="index-num">22</div>
+    <div>
+      <strong style="display:block;font-size:15px;">ARiSE Coffee Roasters</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">Z14</span>Kiyosumi-Shirakawa (5 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"><span class="stamp cash">CASH ONLY</span></div>
+    </div>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> Hand-drip filter</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">Tiny, personality-filled neighborhood counter run by a beloved local roaster. Cash only, quick stop.</div>
+    <div class="index-price">
+      <div>¥600</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=ARiSE+Coffee+Roasters+Kiyosumi+Tokyo" target="_blank" rel="noopener">Maps &rarr;</a>
+    </div>
+  </div>
+
+  <div class="index-row filterable" data-tier="okay" data-cash="0" data-loop="East Tokyo &amp; Kiyosumi" data-search="fuglen asakusa asakusa east tokyo &amp; kiyosumi latte big two-floor space in asakusa, great for resting, though the latte was darker and less memorable than fuglen tomigaya. tx03">
+    <div class="index-num">23</div>
+    <div>
+      <strong style="display:block;font-size:15px;">Fuglen Asakusa</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">TX03</span>Asakusa TX (Exit A1, 3 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"></div>
+    </div>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> Latte</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">Big two-floor space in Asakusa, great for resting, though the latte was darker and less memorable than Fuglen Tomigaya.</div>
+    <div class="index-price">
+      <div>¥770</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=Fuglen+Asakusa+Tokyo" target="_blank" rel="noopener">Maps &rarr;</a>
+    </div>
+  </div>
+
+  <div class="index-row filterable" data-tier="okay" data-cash="0" data-loop="Central &amp; Ginza" data-search="single o kanda awajicho kanda central &amp; ginza self-serve tap filter &amp; brunch cool six-tap self-serve coffee wall from sydney&#x27;s single o. fun concept; coffee itself was solid rather than standout. m19">
+    <div class="index-num">24</div>
+    <div>
+      <strong style="display:block;font-size:15px;">Single O Kanda Awajicho</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">M19</span>Awajicho / Shin-Ochanomizu (3 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"></div>
+    </div>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> Self-serve tap filter &amp; brunch</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">Cool six-tap self-serve coffee wall from Sydney&#x27;s Single O. Fun concept; coffee itself was solid rather than standout.</div>
+    <div class="index-price">
+      <div>¥750</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=Single+O+Kanda+Awajicho+Tokyo" target="_blank" rel="noopener">Maps &rarr;</a>
+    </div>
+  </div>
+
+  <div class="index-row filterable" data-tier="good" data-cash="0" data-loop="Shibuya &amp; Aoyama" data-search="apollon&#x27;s gold akasaka shibuya &amp; aoyama light-roast espresso / milk drink focused ultra-light roastery with clean, delicate extractions. c06">
+    <div class="index-num">25</div>
+    <div>
+      <strong style="display:block;font-size:15px;">Apollon&#x27;s Gold</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">C06</span>Akasaka / Nogizaka (6 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"></div>
+    </div>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> Light-roast espresso / milk drink</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">Focused ultra-light roastery with clean, delicate extractions.</div>
+    <div class="index-price">
+      <div>¥700</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=Apollon%27s+Gold+Akasaka+Tokyo" target="_blank" rel="noopener">Maps &rarr;</a>
+    </div>
+  </div>
+
+  <div class="index-row filterable" data-tier="good" data-cash="0" data-loop="Shibuya &amp; Aoyama" data-search="vannelli coffee aoyama shibuya &amp; aoyama specialty latte italian champion-led specialty bar in aoyama with polished milk texture. g02">
+    <div class="index-num">26</div>
+    <div>
+      <strong style="display:block;font-size:15px;">Vannelli Coffee</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">G02</span>Omote-sando (6 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"></div>
+    </div>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> Specialty latte</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">Italian champion-led specialty bar in Aoyama with polished milk texture.</div>
+    <div class="index-price">
+      <div>¥1,200</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=Vannelli+Coffee+Aoyama+Tokyo" target="_blank" rel="noopener">Maps &rarr;</a>
+    </div>
+  </div>
+
+  <div class="index-row filterable" data-tier="good" data-cash="0" data-loop="Shibuya &amp; Aoyama" data-search="the roastery by nozy coffee harajuku / cat street shibuya &amp; aoyama single-origin latte &amp; pastry lively open roastery bar right on cat street; solid single-origin espresso when exploring harajuku. c03">
+    <div class="index-num">27</div>
+    <div>
+      <strong style="display:block;font-size:15px;">The Roastery by Nozy Coffee</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">C03</span>Meiji-jingumae (5 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"></div>
+    </div>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> Single-origin latte &amp; pastry</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">Lively open roastery bar right on Cat Street; solid single-origin espresso when exploring Harajuku.</div>
+    <div class="index-price">
+      <div>¥1,600</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=The+Roastery+by+Nozy+Coffee+Harajuku" target="_blank" rel="noopener">Maps &rarr;</a>
+    </div>
+  </div>
+
+  <div class="index-row filterable" data-tier="okay" data-cash="0" data-loop="Shibuya &amp; Aoyama" data-search="verve coffee roasters shibuya / shinjuku shibuya &amp; aoyama house latte reliable california-style specialty chain with spacious seating if you need an easy stop. g01">
+    <div class="index-num">28</div>
+    <div>
+      <strong style="display:block;font-size:15px;">Verve Coffee Roasters</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">G01</span>Shibuya / Shinjuku</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"></div>
+    </div>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> House latte</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">Reliable California-style specialty chain with spacious seating if you need an easy stop.</div>
+    <div class="index-price">
+      <div>¥750</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=Verve+Coffee+Roasters+Tokyo" target="_blank" rel="noopener">Maps &rarr;</a>
+    </div>
+  </div>
+
+  <div class="index-row filterable" data-tier="okay" data-cash="0" data-loop="Nakameguro &amp; Shimokitazawa" data-search="duct coffee lab daikanyama nakameguro &amp; shimokitazawa latte cool industrial corner near daikanyama, though the espresso leaned too bitter for my taste. ty02">
+    <div class="index-num">29</div>
+    <div>
+      <strong style="display:block;font-size:15px;">Duct Coffee Lab</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">TY02</span>Daikanyama (3 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"></div>
+    </div>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> Latte</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">Cool industrial corner near Daikanyama, though the espresso leaned too bitter for my taste.</div>
+    <div class="index-price">
+      <div>¥650</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=Duct+Coffee+Lab+Daikanyama+Tokyo" target="_blank" rel="noopener">Maps &rarr;</a>
+    </div>
+  </div>
+
+  <div class="index-row filterable" data-tier="okay" data-cash="0" data-loop="Nakameguro &amp; Shimokitazawa" data-search="brooklyn roasting company shimokitazawa nakameguro &amp; shimokitazawa latte convenient spacious seating inside mikan shimokita, easy pit stop while thrifting. oh07">
+    <div class="index-num">30</div>
+    <div>
+      <strong style="display:block;font-size:15px;">Brooklyn Roasting Company</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">OH07</span>Shimokitazawa (2 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"></div>
+    </div>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> Latte</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">Convenient spacious seating inside Mikan Shimokita, easy pit stop while thrifting.</div>
+    <div class="index-price">
+      <div>¥800</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=Brooklyn+Roasting+Company+Shimokitazawa" target="_blank" rel="noopener">Maps &rarr;</a>
+    </div>
+  </div>
+
+  <div class="index-row filterable" data-tier="good" data-cash="0" data-loop="Shibuya &amp; Aoyama" data-search="about life coffee brewers shibuya shibuya &amp; aoyama house latte classic shibuya street-corner stand by the onibus team; fast, reliable morning cup on the way up dogenzaka. g01">
+    <div class="index-num">31</div>
+    <div>
+      <strong style="display:block;font-size:15px;">About Life Coffee Brewers</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">G01</span>Shibuya (6 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"></div>
+    </div>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> House latte</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">Classic Shibuya street-corner stand by the Onibus team; fast, reliable morning cup on the way up Dogenzaka.</div>
+    <div class="index-price">
+      <div>¥710</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=About+Life+Coffee+Brewers+Shibuya" target="_blank" rel="noopener">Maps &rarr;</a>
+    </div>
+  </div>
+
+  <div class="index-row filterable" data-tier="good" data-cash="0" data-loop="Shibuya &amp; Aoyama" data-search="sedai coffee shibuya shibuya &amp; aoyama specialty coffee the bonus stop i squeezed in by extending my shibuya stay one extra night. calm, well-executed specialty bar. g01">
+    <div class="index-num">32</div>
+    <div>
+      <strong style="display:block;font-size:15px;">Sedai Coffee</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">G01</span>Shibuya (7 min)</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;"></div>
+    </div>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> Specialty coffee</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">The bonus stop I squeezed in by extending my Shibuya stay one extra night. Calm, well-executed specialty bar.</div>
+    <div class="index-price">
+      <div>¥1,000</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="https://www.google.com/maps/search/?api=1&amp;query=Sedai+Coffee+Shibuya+Tokyo" target="_blank" rel="noopener">Maps &rarr;</a>
+    </div>
+  </div>
 
 </div>
 
-<h2>Where I Stayed &amp; Trip Essentials</h2>
-<div class="grid">
-
-  <div class="card"><h3>The Millennials Shibuya</h3><p class="meta">~$75/night · SmartPod &amp; best Shibuya base.</p><a class="btn ghost" href="/go/millennials-shibuya" target="_blank" rel="noopener">Check Agoda &rarr;</a></div>
-  <div class="card"><h3>First Cabin Ichigaya</h3><p class="meta">~$47/night · Business cabin + onsen bath.</p><a class="btn ghost" href="/go/first-cabin-ichigaya" target="_blank" rel="noopener">Check Agoda &rarr;</a></div>
-  <div class="card"><h3>Japan eSIM &amp; Transfers</h3><p class="meta">Instant arrival data + airport trains.</p><div class="btn-row" style="margin:4px 0 0;"><a class="btn ghost" href="/go/esim-saily" target="_blank" rel="noopener">Saily</a><a class="btn ghost" href="/go/klook-japan" target="_blank" rel="noopener">Klook</a></div></div>
-
+<h2>Where I Stayed &amp; Tokyo Essentials</h2>
+<p class="mono" style="font-size:12px;color:#4a453e;margin:-8px 0 0;">AFFILIATE LINKS BELOW SUPPORT THIS SITE AT NO EXTRA COST TO YOU</p>
+<div class="stays-grid">
+  <div class="stay-cell">
+    <div><p class="kicker">Shibuya · ~$75/night</p><h3>The Millennials Shibuya</h3><p style="margin:0;font-size:14px;color:#4a453e;">SmartPod with the best social lounge and late-night walkability of the three capsules.</p></div>
+    <a class="btn subtle" href="/go/millennials-shibuya" target="_blank" rel="noopener">Check on Agoda &rarr;</a>
+  </div>
+  <div class="stay-cell">
+    <div><p class="kicker">Ichigaya · ~$47/night</p><h3>First Cabin Ichigaya</h3><p style="margin:0;font-size:14px;color:#4a453e;">Business-class standing cabin with an indoor public onsen I used every single night.</p></div>
+    <a class="btn subtle" href="/go/first-cabin-ichigaya" target="_blank" rel="noopener">Check on Agoda &rarr;</a>
+  </div>
+  <div class="stay-cell">
+    <div><p class="kicker">Arrival Data &amp; Trains</p><h3>Japan eSIM &amp; Transfers</h3><p style="margin:0;font-size:14px;color:#4a453e;">Land at Narita connected in two minutes for Google Maps and Mobile Suica.</p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn subtle" href="/go/esim-saily" target="_blank" rel="noopener">View on Saily &rarr;</a>
+      <a class="btn subtle" href="/go/klook-japan" target="_blank" rel="noopener">View on Klook &rarr;</a>
+    </div>
+  </div>
 </div>
 
 </main>
-<footer>
+<footer class="site-foot">
   <div class="wrap foot-row">
-    <div>
+    <div style="max-width:560px;">
       <p style="margin:0 0 6px;">Some links on this site are affiliate links. If you book or buy through them, I may earn a small commission at no extra cost to you.</p>
-      <p style="margin:0;">Prices and opening hours change — always double-check before visiting.</p>
+      <p style="margin:0;">Prices and opening hours change. Always double-check before visiting.</p>
     </div>
-    <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
-      <a class="btn ghost" href="/go/tip-jar" target="_blank" rel="noopener">Buy me a pour-over</a>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
+      <a class="btn subtle" href="/go/tip-jar" target="_blank" rel="noopener">Buy me a pour-over</a>
       <a href="https://www.youtube.com/@justinemmanuelmercado" target="_blank" rel="noopener">YouTube</a>
       <a href="https://www.tiktok.com/@brimblyr" target="_blank" rel="noopener">TikTok</a>
     </div>
   </div>
 </footer>
+
+<div class="mobile-bar" id="mobileCtaBar">
+  <div><strong style="display:block;font-size:14px;">Tokyo 32 Map + PDF</strong><span class="mono" style="font-size:12px;color:#4a453e;">Offline KML + Loops · $12</span></div>
+  <a class="btn ink" style="padding:9px 14px;" href="https://polar.sh" target="_blank" rel="noopener">Get Pack</a>
+</div>
+
 <script>
 (function(){
-  var cards = Array.from(document.querySelectorAll('.cafe-card'));
+  var photoWrap = document.getElementById('photoBandWrap');
+  var photoCards = Array.from(document.querySelectorAll('#photoBandGrid .filterable'));
+  var rows = Array.from(document.querySelectorAll('#indexList .filterable'));
   var btns = Array.from(document.querySelectorAll('.fbtn'));
   var search = document.getElementById('cafeSearch');
+  var countEl = document.getElementById('matchCount');
   var mode = 'all';
   var loopVal = '';
+
+  function matches(el, q){
+    var ok = true;
+    if (mode === 'top') ok = el.dataset.tier === 'top';
+    else if (mode === 'cash') ok = el.dataset.cash === '1';
+    else if (mode === 'loop') ok = el.dataset.loop === loopVal;
+    if (ok && q) ok = el.dataset.search.indexOf(q) !== -1;
+    return ok;
+  }
   function apply(){
     var q = (search.value || '').trim().toLowerCase();
-    cards.forEach(function(c){
-      var ok = true;
-      if (mode === 'top') ok = c.dataset.tier === 'top';
-      else if (mode === 'cash') ok = c.dataset.cash === '1';
-      else if (mode === 'work') ok = c.dataset.work === '1';
-      else if (mode === 'loop') ok = c.dataset.loop === loopVal;
-      if (ok && q) ok = c.dataset.search.indexOf(q) !== -1;
+    var pShown = 0;
+    photoCards.forEach(function(c){
+      var ok = matches(c, q);
       c.style.display = ok ? '' : 'none';
+      if (ok) pShown++;
     });
+    photoWrap.style.display = pShown > 0 ? '' : 'none';
+    var rShown = 0;
+    rows.forEach(function(r){
+      var ok = matches(r, q);
+      r.style.display = ok ? '' : 'none';
+      if (ok) rShown++;
+    });
+    countEl.textContent = rShown + ' STOPS';
   }
   btns.forEach(function(b){
     b.addEventListener('click', function(){
@@ -797,6 +1524,15 @@ footer {
     });
   });
   search.addEventListener('input', apply);
+
+  var sentinel = document.querySelector('[data-cta-sentinel]');
+  var mbar = document.getElementById('mobileCtaBar');
+  if (sentinel && mbar && window.IntersectionObserver) {
+    new IntersectionObserver(function(entries){
+      if (window.innerWidth <= 768) mbar.classList.toggle('visible', !entries[0].isIntersecting);
+      else mbar.classList.remove('visible');
+    }, { threshold: 0 }).observe(sentinel);
+  }
 })();
 </script>
 </body>

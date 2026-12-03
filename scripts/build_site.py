@@ -9,25 +9,32 @@ CONFIG = ROOT / "config"
 DIST = ROOT / "dist"
 
 LUT_ITEMS = [
-    ("01_Kissaten_Warm", "Kissaten Warm", "Warm coffeehouse tungsten, rich wood and crema tones, gentle highlight roll-off."),
-    ("02_Shibuya_Night", "Shibuya Night", "Cool indigo shadows, controlled city neon, natural skin tones under street light."),
-    ("03_Rainy_Alley", "Rainy Alley", "Muted greens and slate blues tuned for overcast Tokyo and Bangkok streets."),
-    ("04_Morning_Counter", "Morning Counter", "Clean daylight balance with creamy whites for latte art and window counters."),
-    ("05_Subtractive_Cinema", "Subtractive Cinema", "Rich subtractive color density with protected highlights and soft contrast."),
-    ("06_Quiet_Mono", "Quiet Mono", "High-tonality monochrome with subtle shadow depth for street and architecture."),
+    ("01_Kissaten_Warm", "01 Kissaten Warm", "Warm coffeehouse tungsten, rich wood and crema tones, gentle highlight roll-off.", "lut_nlog"),
+    ("02_Shibuya_Night", "02 Shibuya Night", "Cool indigo shadows, controlled city neon, natural skin tones under street light.", "lut_nlog"),
+    ("03_Rainy_Alley", "03 Rainy Alley", "Muted greens and slate blues tuned for overcast Tokyo and Bangkok streets.", "lut_nlog"),
+    ("04_Morning_Counter", "04 Morning Counter", "Clean daylight balance with creamy whites for latte art and window counters.", "lut_nlog"),
+    ("05_Subtractive_Cinema", "05 Subtractive Cinema", "Rich subtractive color density with protected highlights and soft contrast.", "lut_nlog"),
+    ("06_Quiet_Mono", "06 Quiet Mono", "High-tonality monochrome with subtle shadow depth for street and architecture.", "lut_nlog"),
+    ("pocket4p", "DJI Pocket 4P D-Log M", "Dedicated D-Log M to Rec.709 Kissaten Warm grade tested on DJI Osmo Pocket 4 Pro footage.", "lut_dlogm"),
 ]
 
 CSS = """
 :root {
-  --bg: #faf8f4;
+  --bg: #f5f2eb;
   --surface: #ffffff;
-  --surface-alt: #f3efe8;
-  --ink: #1c1917;
-  --muted: #6b655e;
-  --line: #e5dfd5;
-  --accent: #7c4a2d;
+  --recess: #ede9df;
+  --ink: #141210;
+  --muted: #4a453e;
+  --line: #d8d2c6;
+  --accent: #8b4f2b;
   --accent-ink: #faf8f4;
-  --radius: 14px;
+  --cash: #963428;
+  --dark-bg: #0d0d0e;
+  --dark-surface: #161619;
+  --dark-line: #27272c;
+  --dark-ink: #f4f2ee;
+  --dark-muted: #b8b3aa;
+  --amber: #e2a45b;
 }
 * { box-sizing: border-box; }
 html, body {
@@ -35,268 +42,711 @@ html, body {
   padding: 0;
   background: var(--bg);
   color: var(--ink);
-  font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", Helvetica, Arial, sans-serif;
-  line-height: 1.55;
+  font-family: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  font-size: 16px;
+  line-height: 1.6;
   -webkit-font-smoothing: antialiased;
 }
-a { color: var(--ink); text-decoration: none; }
+body.dark-page {
+  background: var(--dark-bg);
+  color: var(--dark-ink);
+}
+a { color: inherit; text-decoration: none; }
 a:hover { opacity: 0.78; }
-.wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
-header {
+.mono {
+  font-family: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  font-variant-numeric: tabular-nums;
+}
+.serif { font-family: "Instrument Serif", Georgia, serif; font-weight: 400; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+
+header.site-head {
   position: sticky;
   top: 0;
-  z-index: 20;
-  background: rgba(250, 248, 244, 0.92);
+  z-index: 30;
+  background: rgba(245, 242, 235, 0.94);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
-.nav {
+body.dark-page header.site-head {
+  background: rgba(13, 13, 14, 0.94);
+  border-bottom-color: var(--dark-line);
+}
+.nav-row {
   display: flex;
   align-items: center;
   justify-content: space-between;
+  min-height: 56px;
   gap: 16px;
-  padding: 14px 0;
-  flex-wrap: wrap;
 }
 .brand {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 19px;
-  font-weight: 600;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 24px;
+  line-height: 1;
   letter-spacing: -0.01em;
+  white-space: nowrap;
 }
-.links {
+.nav-links {
   display: flex;
-  gap: 16px;
-  flex-wrap: wrap;
+  align-items: center;
+  gap: 20px;
   font-size: 14px;
   color: var(--muted);
 }
-.links a.active { color: var(--ink); font-weight: 600; }
-.hero { padding: 48px 0 32px; }
+body.dark-page .nav-links { color: var(--dark-muted); }
+.nav-links a.active { color: var(--ink); font-weight: 600; }
+body.dark-page .nav-links a.active { color: var(--dark-ink); }
+.nav-short { display: none; }
+
 .kicker {
+  font-family: "JetBrains Mono", monospace;
   font-size: 12px;
+  letter-spacing: 0.1em;
   text-transform: uppercase;
-  letter-spacing: 0.12em;
   color: var(--accent);
-  font-weight: 600;
-  margin: 0 0 10px;
+  margin: 0 0 8px;
 }
+body.dark-page .kicker { color: var(--amber); }
+
 h1 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: clamp(30px, 5vw, 44px);
-  line-height: 1.12;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(36px, 5.2vw, 58px);
+  line-height: 1.04;
   letter-spacing: -0.02em;
-  margin: 0 0 14px;
-  font-weight: 600;
+  margin: 0 0 12px;
 }
 h2 {
-  font-family: Georgia, "Times New Roman", serif;
-  font-size: 24px;
-  line-height: 1.25;
-  margin: 40px 0 14px;
-  font-weight: 600;
+  font-family: "Instrument Serif", Georgia, serif;
+  font-weight: 400;
+  font-size: clamp(28px, 3.6vw, 38px);
+  line-height: 1.12;
+  margin: 44px 0 16px;
 }
-h3 { font-size: 17px; margin: 0 0 6px; font-weight: 600; }
-.lead { font-size: 17px; color: var(--muted); max-width: 650px; margin: 0 0 22px; }
-.btn-row { display: flex; gap: 10px; flex-wrap: wrap; margin: 18px 0 0; }
+h3 {
+  font-family: "Plus Jakarta Sans", sans-serif;
+  font-size: 16px;
+  font-weight: 600;
+  margin: 0 0 6px;
+  line-height: 1.35;
+}
+.lead { font-size: 16px; color: var(--muted); max-width: 640px; margin: 0 0 16px; }
+body.dark-page .lead { color: var(--dark-muted); }
+
 .btn {
   display: inline-flex;
   align-items: center;
   justify-content: center;
   padding: 11px 18px;
-  border-radius: 999px;
   font-size: 14px;
   font-weight: 600;
+  border-radius: 2px;
   border: 1px solid var(--ink);
-  transition: transform 0.12s ease, opacity 0.12s ease;
+  cursor: pointer;
+  background: transparent;
+  color: var(--ink);
+  font-family: inherit;
+  transition: opacity 0.12s ease;
 }
-.btn.primary { background: var(--ink); color: var(--bg); }
-.btn.accent { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
-.btn.ghost { background: transparent; color: var(--ink); border-color: var(--line); }
-.grid {
+.btn.ink { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+.btn.accent { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn.amber { background: var(--amber); color: #0d0d0e; border-color: var(--amber); }
+.btn.dark-outline { border-color: #3a3a42; color: var(--dark-ink); }
+.btn.subtle { border-color: var(--line); background: var(--surface); }
+.text-link {
+  display: inline-block;
+  font-size: 14px;
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  color: var(--muted);
+}
+body.dark-page .text-link { color: var(--dark-muted); }
+
+.bento-hero {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
-  gap: 16px;
-}
-.card {
-  background: var(--surface);
+  grid-template-columns: 1.45fr 1fr;
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 18px;
+  margin-top: 24px;
+}
+.hero-photo {
+  position: relative;
+  min-height: 460px;
+  border-right: 1px solid var(--line);
+  overflow: hidden;
   display: flex;
   flex-direction: column;
-  gap: 8px;
+  justify-content: flex-end;
+  padding: 32px;
+  color: #faf8f4;
 }
-.card img.thumb {
+.hero-photo img {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 16 / 10;
+  height: 100%;
   object-fit: cover;
-  border-radius: 10px;
-  margin-bottom: 6px;
 }
-.meta { font-size: 13px; color: var(--muted); }
-.pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
-.pill {
-  font-size: 11px;
-  font-weight: 600;
-  padding: 3px 9px;
-  border-radius: 999px;
-  background: var(--surface-alt);
-  color: var(--ink);
+.hero-photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(16,14,12,0.06) 18%, rgba(16,14,12,0.82) 100%);
 }
-.pill.top { background: #ede1d6; color: var(--accent); }
-.pill.cash { background: #f3e4e1; color: #8c2f23; }
-.filters {
+.hero-photo-in { position: relative; z-index: 2; }
+.hero-photo-in h1 { font-size: clamp(36px, 4.6vw, 56px); margin: 8px 0 14px; color: #faf8f4; }
+.hero-stack { display: grid; grid-template-rows: 1fr 1fr; }
+.hero-tile {
+  padding: 26px;
   display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-  margin: 16px 0 20px;
-  align-items: center;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+  background: var(--bg);
 }
-.fbtn {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 7px 14px;
-  font-size: 13px;
-  cursor: pointer;
-  color: var(--ink);
+.hero-tile.obsidian {
+  background: var(--dark-bg);
+  color: var(--dark-ink);
+  border-bottom: 1px solid var(--line);
 }
-.fbtn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
-.search {
-  padding: 8px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: var(--surface);
-  font-size: 13px;
-  min-width: 210px;
-  color: var(--ink);
-}
-.banner {
-  background: var(--surface-alt);
-  border: 1px solid var(--line);
-  border-radius: var(--radius);
-  padding: 22px;
-  margin: 24px 0;
+.tile-meta {
   display: flex;
   justify-content: space-between;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+.hero-tile h2 { margin: 4px 0 6px; font-size: 30px; line-height: 1.08; }
+
+.strip-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border: 1px solid var(--line);
+  border-top: 0;
+  background: var(--surface);
+}
+.strip-cell {
+  padding: 22px 24px;
+  border-right: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.strip-cell:last-child { border-right: 0; }
+.proof-4 {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  border: 1px solid var(--line);
+  background: var(--surface);
+}
+.proof-item { border-right: 1px solid var(--line); display: block; }
+.proof-item:last-child { border-right: 0; }
+.proof-item img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; }
+.proof-cap { padding: 12px 14px; }
+.proof-cap strong { display: block; font-size: 14px; }
+.proof-cap span { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--muted); }
+
+.split-header {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 28px;
+  padding: 36px 0 28px;
+  border-bottom: 1px solid var(--line);
+  align-items: start;
+}
+.pack-box {
+  border: 1px solid var(--ink);
+  background: var(--surface);
+  padding: 20px;
+}
+.pack-upgrade {
+  margin-top: 14px;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 13.5px;
+  color: var(--muted);
+}
+.pack-upgrade a { font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; }
+
+.filter-bar {
+  position: sticky;
+  top: 56px;
+  z-index: 20;
+  background: rgba(245, 242, 235, 0.96);
+  backdrop-filter: blur(8px);
+  border-bottom: 1px solid var(--line);
+  padding: 10px 0;
+  margin-bottom: 24px;
+}
+.filter-inner {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 18px;
+}
+.search-in {
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  font-size: 14px;
+  font-family: inherit;
+  color: var(--ink);
+  min-width: 200px;
+  border-radius: 2px;
+}
+.fbtn {
+  padding: 7px 12px;
+  border: 1px solid var(--line);
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 2px;
+  font-family: inherit;
+}
+.fbtn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+
+.band-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 8px;
+  margin: 28px 0 0;
+  gap: 12px;
   flex-wrap: wrap;
 }
-.compare {
+.band-head h2 { margin: 0; font-size: 28px; }
+.photo-band-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-left: 1px solid var(--line);
+}
+.photo-cell {
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
+  display: flex;
+  flex-direction: column;
+}
+.photo-cell img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  display: block;
+}
+.photo-body {
+  padding: 14px 16px 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: 14px;
+  color: var(--muted);
+  margin: 0;
+}
+
+.st-code {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  margin-right: 6px;
+}
+.stamp {
+  display: inline-block;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 600;
+  padding: 1px 6px;
+  border: 1px solid var(--line);
+  color: var(--muted);
+}
+.stamp.top { border-color: var(--accent); color: var(--accent); }
+.stamp.cash { border-color: var(--cash); color: var(--cash); }
+
+.index-list { border-top: 1px solid var(--line); background: var(--surface); }
+.index-row {
+  display: grid;
+  grid-template-columns: 42px 1.25fr 1fr 1.6fr 96px;
+  gap: 14px;
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--line);
+  border-left: 1px solid var(--line);
+  border-right: 1px solid var(--line);
+  align-items: start;
+}
+.index-num { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--muted); }
+.index-price { font-family: "JetBrains Mono", monospace; font-size: 13px; font-weight: 600; text-align: right; white-space: nowrap; }
+
+.bkk-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+}
+.bkk-cell {
+  padding: 18px 20px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.stays-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-left: 1px solid var(--line);
+  border-top: 1px solid var(--line);
+  background: var(--surface);
+  margin-top: 16px;
+}
+.stay-cell {
+  padding: 20px;
+  border-right: 1px solid var(--line);
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.lut-hero {
+  padding: 36px 0 24px;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 24px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--dark-line);
+}
+.lut-tabs {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+  margin: 20px 0 14px;
+}
+.lut-tab {
+  border: 1px solid var(--dark-line);
+  background: var(--dark-surface);
+  color: var(--dark-muted);
+  padding: 8px 13px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 2px;
+}
+.lut-tab.active {
+  background: var(--amber);
+  color: #0d0d0e;
+  border-color: var(--amber);
+  font-weight: 600;
+}
+.stage-wrap {
   position: relative;
   width: 100%;
   aspect-ratio: 16 / 9;
   overflow: hidden;
-  border-radius: 12px;
-  border: 1px solid var(--line);
+  border: 1px solid var(--dark-line);
+  background: #000000;
+  touch-action: pan-y;
   user-select: none;
-  background: #111;
 }
-.compare img {
+.stage-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.08s linear;
+}
+.stage-layer.active { opacity: 1; }
+.stage-layer img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   object-fit: cover;
-  pointer-events: none;
 }
-.compare .after-wrap {
+.stage-after {
   position: absolute;
   inset: 0;
-  overflow: hidden;
   clip-path: inset(0 0 0 50%);
 }
-.compare input[type="range"] {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  margin: 0;
-  opacity: 0;
-  cursor: ew-resize;
-  z-index: 4;
-}
-.compare .divider {
+.stage-wrap.show-neutral .stage-after { clip-path: inset(0 0 0 100%) !important; }
+.stage-divider {
   position: absolute;
   top: 0;
   bottom: 0;
   left: 50%;
   width: 2px;
   background: #faf8f4;
-  z-index: 3;
+  z-index: 6;
   pointer-events: none;
 }
-.compare .tag {
+.stage-handle {
   position: absolute;
-  bottom: 10px;
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(28, 25, 23, 0.72);
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(13, 13, 14, 0.86);
+  border: 2px solid #faf8f4;
   color: #faf8f4;
-  font-size: 11px;
-  font-weight: 600;
-  letter-spacing: 0.06em;
-  z-index: 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+  cursor: ew-resize;
+  touch-action: none;
+  z-index: 8;
+}
+.stage-badge {
+  position: absolute;
+  bottom: 12px;
+  padding: 4px 10px;
+  background: rgba(13, 13, 14, 0.82);
+  color: #faf8f4;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  z-index: 7;
   pointer-events: none;
 }
-.compare .tag.left { left: 10px; }
-.compare .tag.right { right: 10px; }
-table.receipt {
-  width: 100%;
-  border-collapse: collapse;
-  background: var(--surface);
+.stage-badge.left { left: 12px; }
+.stage-badge.right { right: 12px; }
+.stage-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+  border: 1px solid var(--dark-line);
+  border-top: 0;
+  background: var(--dark-surface);
+}
+.dark-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  border-left: 1px solid var(--dark-line);
+  border-top: 1px solid var(--dark-line);
+  margin-top: 24px;
+}
+.dark-cell {
+  padding: 20px;
+  border-right: 1px solid var(--dark-line);
+  border-bottom: 1px solid var(--dark-line);
+  background: var(--dark-surface);
+}
+.pricing-2 {
+  display: grid;
+  grid-template-columns: 1.3fr 1fr;
+  border-left: 1px solid var(--dark-line);
+  border-top: 1px solid var(--dark-line);
+  margin-top: 16px;
+}
+.pricing-cell {
+  padding: 24px;
+  border-right: 1px solid var(--dark-line);
+  border-bottom: 1px solid var(--dark-line);
+  background: var(--dark-surface);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.pricing-cell.featured { border-top: 2px solid var(--amber); background: #191817; }
+
+.cost-spread {
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 28px;
+  margin-top: 28px;
+  align-items: start;
+}
+.receipt-paper {
+  background: #ffffff;
+  border: 1px dashed #b9b0a0;
+  padding: 24px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 13px;
+}
+.rc-head {
+  text-align: center;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 12px;
+  margin-bottom: 12px;
+}
+.rc-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 8px 0;
+  border-bottom: 1px dotted #dfd9cd;
+}
+.rc-row.struck { opacity: 0.45; text-decoration: line-through; }
+.rc-row.total {
+  border-top: 2px solid var(--ink);
+  border-bottom: 0;
+  margin-top: 10px;
+  padding-top: 12px;
+  font-weight: 700;
+  font-size: 16px;
+}
+.toggle-box {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  margin-top: 16px;
+  padding: 12px;
+  background: var(--bg);
   border: 1px solid var(--line);
-  border-radius: var(--radius);
-  overflow: hidden;
+  font-family: "Plus Jakarta Sans", sans-serif;
   font-size: 14px;
+  cursor: pointer;
 }
-table.receipt th, table.receipt td {
-  text-align: left;
-  padding: 11px 14px;
-  border-bottom: 1px solid var(--line);
+.bar-list { margin-top: 20px; display: flex; flex-direction: column; gap: 10px; }
+.bar-row { font-size: 13px; }
+.bar-top { display: flex; justify-content: space-between; font-family: "JetBrains Mono", monospace; font-size: 12px; margin-bottom: 4px; }
+.bar-track { height: 7px; background: var(--recess); width: 100%; }
+.bar-fill { height: 100%; background: var(--ink); }
+.bar-fill.acc { background: var(--accent); }
+.note-card {
+  border: 1px solid var(--line);
+  background: var(--surface);
+  padding: 18px 20px;
+  margin-bottom: 14px;
 }
-table.receipt th { background: var(--surface-alt); font-size: 12px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--muted); }
-table.receipt tr.total td { font-weight: 700; background: #f3efe8; }
-table.receipt td.num, table.receipt th.num { text-align: right; white-space: nowrap; }
-footer {
+
+.gear-hero {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  border: 1px solid var(--line);
+  margin-top: 24px;
+  background: var(--surface);
+}
+.gear-hero img { width: 100%; height: 100%; min-height: 260px; object-fit: cover; display: block; }
+.gear-hero-in { padding: 28px; display: flex; flex-direction: column; justify-content: center; }
+.spec-group { margin-top: 28px; }
+.spec-row {
+  display: grid;
+  grid-template-columns: 1.1fr 1.6fr auto;
+  gap: 16px;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-top: 0;
+  background: var(--surface);
+  align-items: center;
+}
+.spec-row:first-of-type { border-top: 1px solid var(--line); }
+
+.mobile-bar {
+  display: none;
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 40;
+  padding: 10px 16px;
+  background: var(--surface);
+  border-top: 1px solid var(--ink);
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+body.dark-page .mobile-bar {
+  background: var(--dark-surface);
+  border-top-color: var(--dark-line);
+}
+.mobile-bar.visible { display: flex; }
+
+footer.site-foot {
   margin-top: 64px;
   border-top: 1px solid var(--line);
-  padding: 28px 0 44px;
-  font-size: 13px;
+  padding: 28px 0 56px;
+  font-size: 13.5px;
   color: var(--muted);
+}
+body.dark-page footer.site-foot {
+  border-top-color: var(--dark-line);
+  color: var(--dark-muted);
 }
 .foot-row {
   display: flex;
   justify-content: space-between;
-  gap: 16px;
+  gap: 20px;
   flex-wrap: wrap;
   align-items: center;
 }
+
+@media (max-width: 900px) {
+  .bento-hero, .split-header, .cost-spread, .gear-hero, .pricing-2 { grid-template-columns: 1fr; }
+  .hero-photo { border-right: 0; border-bottom: 1px solid var(--line); min-height: 300px; max-height: 46svh; padding: 22px; }
+  .strip-3, .stays-grid, .dark-grid-3, .photo-band-grid { grid-template-columns: 1fr; }
+  .strip-cell { border-right: 0; border-bottom: 1px solid var(--line); }
+  .strip-cell:last-child { border-bottom: 0; }
+  .proof-4 { grid-template-columns: repeat(2, 1fr); }
+  .bkk-grid { grid-template-columns: 1fr; }
+  .index-row { grid-template-columns: 34px 1fr 78px; gap: 8px; }
+  .index-row .col-hide { display: none; }
+  .spec-row { grid-template-columns: 1fr; gap: 10px; }
+}
 @media (max-width: 640px) {
-  .hero { padding: 32px 0 20px; }
-  table.receipt { font-size: 13px; }
-  table.receipt th, table.receipt td { padding: 9px 10px; }
+  body { font-size: 15px; }
+  .wrap { padding: 0 16px; }
+  header.site-head { position: static; }
+  .nav-row { flex-direction: column; align-items: stretch; padding: 12px 0; gap: 10px; }
+  .nav-links {
+    display: grid;
+    grid-template-columns: repeat(5, auto);
+    justify-content: space-between;
+    gap: 6px;
+    font-size: 13px;
+  }
+  .nav-full { display: none; }
+  .nav-short { display: inline; }
+  .filter-bar { top: 0; padding: 8px 0; }
+  .search-in { width: 100%; min-width: 0; }
+  .stage-wrap { aspect-ratio: 4 / 3; }
+  body.has-mobile-bar footer.site-foot { padding-bottom: 92px; }
 }
 """
 
 
-def page_shell(title, desc, active, body_html, links, script_html=""):
+def page_shell(title, desc, active, body_html, links, script_html="", dark=False, mobile_bar_html=""):
     nav_items = [
-        ("/", "Home", "home"),
-        ("/tokyo", "Tokyo 32", "tokyo"),
-        ("/bangkok", "Bangkok 27", "bangkok"),
-        ("/japan-cost", "Japan Cost", "japan-cost"),
-        ("/luts", "LUTs & Presets", "luts"),
-        ("/gear", "Gear", "gear"),
+        ("/tokyo", "Tokyo 32", "Tokyo", "tokyo"),
+        ("/bangkok", "Bangkok 27", "Bangkok", "bangkok"),
+        ("/japan-cost", "Japan Cost", "Cost", "japan-cost"),
+        ("/luts", "LUTs & Presets", "LUTs", "luts"),
+        ("/gear", "Gear", "Gear", "gear"),
     ]
     nav_html = "".join(
-        f'<a href="{href}" class="{"active" if key == active else ""}">{label}</a>'
-        for href, label, key in nav_items
+        f'<a href="{href}" class="{"active" if key == active else ""}"><span class="nav-full">{full}</span><span class="nav-short">{short}</span></a>'
+        for href, full, short, key in nav_items
     )
     yt = escape(links["socials"]["youtube"])
     tt = escape(links["socials"]["tiktok"])
+    body_cls = []
+    if dark:
+        body_cls.append("dark-page")
+    if mobile_bar_html:
+        body_cls.append("has-mobile-bar")
+    cls_attr = f' class="{" ".join(body_cls)}"' if body_cls else ""
+    tip_cls = "btn dark-outline" if dark else "btn subtle"
     return f"""<!doctype html>
 <html lang="en">
 <head>
@@ -304,31 +754,35 @@ def page_shell(title, desc, active, body_html, links, script_html=""):
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>{escape(title)}</title>
 <meta name="description" content="{escape(desc)}">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>{CSS}</style>
 </head>
-<body>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="/">Justin · Coffee &amp; Travel</a>
-    <nav class="links">{nav_html}</nav>
+<body{cls_attr}>
+<header class="site-head">
+  <div class="wrap nav-row">
+    <a class="brand" href="/">Justin · Field Notes</a>
+    <nav class="nav-links">{nav_html}</nav>
   </div>
 </header>
 <main class="wrap">
 {body_html}
 </main>
-<footer>
+<footer class="site-foot">
   <div class="wrap foot-row">
-    <div>
+    <div style="max-width:560px;">
       <p style="margin:0 0 6px;">Some links on this site are affiliate links. If you book or buy through them, I may earn a small commission at no extra cost to you.</p>
-      <p style="margin:0;">Prices and opening hours change — always double-check before visiting.</p>
+      <p style="margin:0;">Prices and opening hours change. Always double-check before visiting.</p>
     </div>
-    <div style="display:flex;gap:14px;flex-wrap:wrap;align-items:center;">
-      <a class="btn ghost" href="/go/tip-jar" target="_blank" rel="noopener">Buy me a pour-over</a>
+    <div style="display:flex;gap:16px;flex-wrap:wrap;align-items:center;">
+      <a class="{tip_cls}" href="/go/tip-jar" target="_blank" rel="noopener">Buy me a pour-over</a>
       <a href="{yt}" target="_blank" rel="noopener">YouTube</a>
       <a href="{tt}" target="_blank" rel="noopener">TikTok</a>
     </div>
   </div>
 </footer>
+{mobile_bar_html}
 {script_html}
 </body>
 </html>
@@ -336,222 +790,408 @@ def page_shell(title, desc, active, body_html, links, script_html=""):
 
 
 def render_home(cdn, links):
-    hero_tokyo = cdn.get("hero/tokyo-lattes.jpg", "")
-    hero_luts = cdn.get("luts/01_Kissaten_Warm_after.jpg", "")
-    hero_rain = cdn.get("hero/tokyo-rain.jpg", "")
+    rain = cdn.get("hero/tokyo-rain.jpg", "")
+    p_leaves = cdn.get("cafes/leaves.jpg", "")
+    p_nadoya = cdn.get("cafes/nadoya.jpg", "")
+    p_glitch = cdn.get("cafes/glitch.jpg", "")
+    p_fuglen = cdn.get("cafes/fuglen.jpg", "")
     body = f"""
-<section class="hero">
-  <p class="kicker">Field Notes, Maps &amp; Color Grades</p>
-  <h1>Calm café-led travel across Asia.</h1>
-  <p class="lead">Every coffee shop I actually visited, exact receipts from my trips, and the film LUTs I grade my videos with.</p>
-  <div class="btn-row">
-    <a class="btn primary" href="/luts">Film LUTs &amp; Presets</a>
-    <a class="btn ghost" href="/tokyo">Tokyo 32 Cafés</a>
-    <a class="btn ghost" href="/bangkok">Bangkok 27 Cafés</a>
-    <a class="btn ghost" href="/japan-cost">Japan $2,300 Receipt</a>
+<section class="bento-hero">
+  <div class="hero-photo">
+    <img src="{escape(rain)}" alt="Rainy evening in Tokyo">
+    <div class="hero-photo-in">
+      <div class="mono" style="font-size:12px;letter-spacing:0.1em;text-transform:uppercase;opacity:0.88;">Issue 01 · Tokyo 32 · Bangkok 27</div>
+      <h1>Calm coffee travel, exact receipts, real color.</h1>
+      <a class="btn accent" href="/tokyo">Explore Tokyo 32 &rarr;</a>
+    </div>
+  </div>
+  <div class="hero-stack">
+    <div class="hero-tile obsidian">
+      <div class="tile-meta" style="color:#e2a45b;"><span>Digital Pack</span><span>$19 Launch</span></div>
+      <div>
+        <h2>Asia Café Film LUTs</h2>
+        <p style="margin:0;font-size:14px;color:#b8b3aa;">18 clean .cube LUTs for Nikon N-Log, DJI D-Log M, and Rec.709, plus 6 Lightroom presets.</p>
+      </div>
+      <a class="btn amber" href="/luts">Compare All 6 Looks &rarr;</a>
+    </div>
+    <div class="hero-tile">
+      <div class="tile-meta" style="color:#8b4f2b;"><span>Real Ledger</span><span>15 Nights · $2,300</span></div>
+      <div>
+        <h2>2 Weeks in Japan Receipt</h2>
+        <p style="margin:0;font-size:14px;color:#4a453e;">Three capsule hotels, 32 cafés, trains, eSIM, flights, and what I would book again.</p>
+      </div>
+      <a class="btn ink" href="/japan-cost">Inspect Receipt &rarr;</a>
+    </div>
   </div>
 </section>
 
-<div class="grid">
-  <a class="card" href="/luts">
-    <img class="thumb" src="{escape(hero_luts)}" alt="Asia Cafe Film LUT grade preview" loading="lazy">
-    <p class="kicker" style="margin:0;">Digital Pack · $19 Launch</p>
-    <h3>Asia Café Film — 18 LUTs + 6 Presets</h3>
-    <p class="meta">6 original looks for Nikon N-Log, DJI D-Log M, Rec.709, plus Lightroom Desktop &amp; Mobile .xmp presets. Free sample included.</p>
+<section class="strip-3">
+  <a class="strip-cell" href="/bangkok">
+    <span class="kicker">27 Stops · Sep to Oct 2026</span>
+    <h3>Bangkok Coffee Atlas</h3>
+    <p style="margin:0;font-size:14px;color:#4a453e;">Every dirty latte, roastery, and laptop-friendly café from 14 days in Bangkok.</p>
   </a>
-  <a class="card" href="/tokyo">
-    <img class="thumb" src="{escape(hero_tokyo)}" alt="Tokyo specialty coffee grid" loading="lazy">
-    <p class="kicker" style="margin:0;">32 Stops · Free Preview + $12 Map</p>
-    <h3>Tokyo Specialty Coffee Atlas</h3>
-    <p class="meta">Every café from 15 days in Tokyo with station exits, cash-only flags, what I ordered, and offline KML map pack.</p>
+  <a class="strip-cell" href="/gear">
+    <span class="kicker">Minimalist Solo Kit</span>
+    <h3>Camera, Carry &amp; eSIM Gear</h3>
+    <p style="margin:0;font-size:14px;color:#4a453e;">Nikon Z50 II, DJI Osmo Pocket 4 Pro, Samsung T9, and one-backpack capsule setup.</p>
   </a>
-  <a class="card" href="/japan-cost">
-    <img class="thumb" src="{escape(hero_rain)}" alt="Tokyo rainy street" loading="lazy">
-    <p class="kicker" style="margin:0;">Real Ledger · 15 Days</p>
-    <h3>How Much 2 Weeks in Japan Cost Me</h3>
-    <p class="meta">Exact $2,300 breakdown: 3 capsule hotels, 32 cafés, trains, eSIM, flights, and what I would book again.</p>
+  <a class="strip-cell" href="{escape(links['products']['all-asia-pass'])}" target="_blank" rel="noopener">
+    <span class="kicker">Next Stop · Jan 2027</span>
+    <h3>Saigon 25 Cafés (All-Asia Pass)</h3>
+    <p style="margin:0;font-size:14px;color:#4a453e;">Get Tokyo 32 + Bangkok 27 + Japan Budget CSV now, plus Saigon free when it drops ($29).</p>
   </a>
+</section>
+
+<div class="band-head">
+  <h2>Four Cups Worth Crossing Tokyo For</h2>
+  <a class="text-link" href="/tokyo">See all 32 stops &rarr;</a>
 </div>
-
-<section class="banner">
-  <div>
-    <p class="kicker" style="margin:0 0 4px;">Next Stop · Dec 24 – Jan 12</p>
-    <h3 style="margin:0 0 4px;">Saigon 25 Cafés Atlas (Coming January 2027)</h3>
-    <p class="meta" style="margin:0;">Included automatically for everyone who picks up the $29 All-Asia Café Atlas Pass.</p>
-  </div>
-  <div class="btn-row" style="margin:0;">
-    <a class="btn accent" href="{escape(links["products"]["all-asia-pass"])}" target="_blank" rel="noopener">Get All-Asia Pass ($29)</a>
-    <a class="btn ghost" href="/go/tip-jar" target="_blank" rel="noopener">Buy me a pour-over</a>
-  </div>
-</section>
+<div class="proof-4">
+  <a class="proof-item" href="/tokyo"><img src="{escape(p_leaves)}" alt="Leaves Coffee Roasters" loading="lazy"><div class="proof-cap"><strong>Leaves Coffee Roasters</strong><span>E11 Kuramae · ¥1,800</span></div></a>
+  <a class="proof-item" href="/tokyo"><img src="{escape(p_nadoya)}" alt="Nadoya no Katte" loading="lazy"><div class="proof-cap"><strong>Nadoya no Katte</strong><span>C01 Yoyogi-Uehara · Fri to Sun</span></div></a>
+  <a class="proof-item" href="/tokyo"><img src="{escape(p_glitch)}" alt="Glitch Coffee and Roasters" loading="lazy"><div class="proof-cap"><strong>Glitch Coffee &amp; Roasters</strong><span>Z07 Jimbocho · Melon Latte</span></div></a>
+  <a class="proof-item" href="/tokyo"><img src="{escape(p_fuglen)}" alt="Fuglen Tokyo" loading="lazy"><div class="proof-cap"><strong>Fuglen Tokyo</strong><span>C02 Tomigaya · ¥860 Oat</span></div></a>
+</div>
 """
     return page_shell("Justin · Asia Coffee Atlas, Film LUTs & Travel Notes", "Tokyo 32 cafés, Bangkok 27 cafés, film LUTs for Nikon N-Log and DJI D-Log M, and real Japan trip costs.", "home", body, links)
 
 
 def render_luts(cdn, links):
-    cards = []
-    for slug, name, desc in LUT_ITEMS:
+    tabs_html = []
+    layers_html = []
+    for idx, (slug, name, desc, _) in enumerate(LUT_ITEMS):
         before = cdn.get(f"luts/{slug}_before.jpg", "")
         after = cdn.get(f"luts/{slug}_after.jpg", "")
-        cards.append(f"""
-  <article class="card">
-    <div class="compare" data-compare>
-      <img src="{escape(before)}" alt="{escape(name)} neutral conversion" loading="lazy">
-      <div class="after-wrap"><img src="{escape(after)}" alt="{escape(name)} graded look" loading="lazy"></div>
-      <div class="divider"></div>
-      <span class="tag left">NEUTRAL</span>
-      <span class="tag right">{escape(name.upper())}</span>
-      <input type="range" min="0" max="100" value="50" aria-label="Compare {escape(name)} before and after">
-    </div>
-    <h3 style="margin-top:8px;">{escape(name)}</h3>
-    <p class="meta" style="margin:0;">{escape(desc)}</p>
-  </article>
-""")
-    p4p_b = cdn.get("luts/pocket4p_before.jpg", "")
-    p4p_a = cdn.get("luts/pocket4p_after.jpg", "")
-    p4p_block = ""
-    if p4p_b and p4p_a:
-        p4p_block = f"""
-<h2>DJI Osmo Pocket D-Log M Sample</h2>
-<div class="card" style="max-width:720px;">
-  <div class="compare" data-compare>
-    <img src="{escape(p4p_b)}" alt="DJI D-Log M neutral" loading="lazy">
-    <div class="after-wrap"><img src="{escape(p4p_a)}" alt="DJI D-Log M Kissaten Warm" loading="lazy"></div>
-    <div class="divider"></div>
-    <span class="tag left">NEUTRAL</span>
-    <span class="tag right">KISSATEN WARM (D-LOG M)</span>
-    <input type="range" min="0" max="100" value="50" aria-label="Compare DJI D-Log M before and after">
-  </div>
-  <p class="meta" style="margin:6px 0 0;">Dedicated D-Log M LUTs included alongside Nikon N-Log and standard Rec.709.</p>
-</div>
-"""
-
+        act = " active" if idx == 0 else ""
+        tabs_html.append(
+            f'<button class="lut-tab{act}" data-idx="{idx}" data-name="{escape(name.upper())}" data-desc="{escape(desc)}">{escape(name)}</button>'
+        )
+        layers_html.append(
+            f'<div class="stage-layer{act}" data-layer="{idx}">'
+            f'<img src="{escape(before)}" alt="{escape(name)} neutral conversion">'
+            f'<div class="stage-after"><img src="{escape(after)}" alt="{escape(name)} graded look"></div>'
+            f'</div>'
+        )
+    pack_url = escape(links["products"]["luts-pack"])
+    sample_url = escape(links["products"]["luts-sample"])
     body = f"""
-<section class="hero">
-  <p class="kicker">Video LUTs + Lightroom Presets</p>
-  <h1>Asia Café Film Pack</h1>
-  <p class="lead">6 original film-inspired color grades built from scratch for Nikon N-Log, DJI D-Log M, and standard Rec.709 footage — plus 6 matching Lightroom Desktop &amp; Mobile .xmp presets.</p>
-  <div class="btn-row">
-    <a class="btn primary" href="{escape(links["products"]["luts-pack"])}" target="_blank" rel="noopener">Get Full Pack ($19 Launch · Regular $29)</a>
-    <a class="btn ghost" id="sample" href="{escape(links["products"]["luts-sample"])}" target="_blank" rel="noopener">Download Free Sample (Kissaten Warm)</a>
+<section class="lut-hero" data-cta-sentinel>
+  <div style="max-width:640px;">
+    <p class="kicker">Dark Theatre · 18 Video LUTs + 6 Lightroom Presets</p>
+    <h1>Asia Café Film Pack</h1>
+    <p class="lead" style="margin-bottom:0;">Six original color grades built from scratch for Nikon N-Log, DJI D-Log M, and Rec.709, paired with matching Lightroom Desktop and Mobile .xmp presets.</p>
+  </div>
+  <div style="display:flex;flex-direction:column;align-items:flex-start;gap:10px;">
+    <a class="btn amber" href="{pack_url}" target="_blank" rel="noopener">Get Full Pack · $19 Launch</a>
+    <a class="text-link" id="sample" href="{sample_url}" target="_blank" rel="noopener">Try 1 Free Sample LUT ($0) &rarr;</a>
   </div>
 </section>
 
-<div class="banner">
-  <div>
-    <h3>What is inside the ZIP</h3>
-    <p class="meta" style="margin:0;">18 video LUTs (.cube, 33×33×33) across Nikon N-Log, DJI D-Log M, and Rec.709 · 6 Lightroom .xmp presets (Desktop &amp; Mobile) · 2-page PDF install &amp; exposure guide · Personal &amp; commercial creator license.</p>
+<div class="lut-tabs" id="lutTabs">
+  {"".join(tabs_html)}
+</div>
+
+<div class="stage-wrap" id="lutStage">
+  {"".join(layers_html)}
+  <div class="stage-divider" id="stageDivider"></div>
+  <div class="stage-handle" id="stageHandle" role="slider" aria-label="Drag to compare before and after" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" tabindex="0">&harr;</div>
+  <span class="stage-badge left">NEUTRAL</span>
+  <span class="stage-badge right" id="stageRightLabel">01 KISSATEN WARM</span>
+</div>
+
+<div class="stage-controls">
+  <p id="stageDesc" style="margin:0;font-size:14px;color:#b8b3aa;">Warm coffeehouse tungsten, rich wood and crema tones, gentle highlight roll-off.</p>
+  <button class="btn dark-outline" id="holdNeutral" type="button" style="padding:8px 14px;font-size:13px;">Hold for Neutral</button>
+</div>
+
+<div class="dark-grid-3">
+  <div class="dark-cell">
+    <p class="kicker">Nikon N-Log</p>
+    <h3>Z50 II, Z6III, Z8, Zf, Z9</h3>
+    <p style="margin:0;font-size:14px;color:#b8b3aa;">6 dedicated 33x33x33 .cube LUTs calibrated for 10-bit N-Log to Rec.709 delivery.</p>
+  </div>
+  <div class="dark-cell">
+    <p class="kicker">DJI D-Log M</p>
+    <h3>Pocket 3, Pocket 4 Pro, Action</h3>
+    <p style="margin:0;font-size:14px;color:#b8b3aa;">6 dedicated D-Log M .cube LUTs built to match handheld pocket footage to your main camera.</p>
+  </div>
+  <div class="dark-cell">
+    <p class="kicker">Rec.709 + Stills</p>
+    <h3>FCP, Resolve, Premiere, Lightroom</h3>
+    <p style="margin:0;font-size:14px;color:#b8b3aa;">6 standard Rec.709 .cube LUTs plus 6 Lightroom .xmp presets for Desktop and Mobile.</p>
   </div>
 </div>
 
-<h2>Drag to Compare All 6 Looks</h2>
-<div class="grid" style="grid-template-columns:repeat(auto-fill,minmax(380px,1fr));">
-{"".join(cards)}
+<h2>Choose Your Pack</h2>
+<div class="pricing-2">
+  <div class="pricing-cell featured">
+    <div class="tile-meta" style="color:#e2a45b;"><span>Full Pack</span><span>$19 Launch · Regular $29</span></div>
+    <h3 style="font-size:20px;">Asia Café Film Complete Bundle</h3>
+    <p style="margin:0;font-size:14px;color:#b8b3aa;">All 18 .cube video LUTs across Nikon N-Log, DJI D-Log M, and Rec.709, all 6 Lightroom .xmp presets, 2-page PDF install and exposure guide, and commercial creator license.</p>
+    <div style="margin-top:8px;"><a class="btn amber" href="{pack_url}" target="_blank" rel="noopener">Get Full Pack ($19) &rarr;</a></div>
+  </div>
+  <div class="pricing-cell">
+    <div class="tile-meta" style="color:#b8b3aa;"><span>Starter Sample</span><span>$0 Free</span></div>
+    <h3 style="font-size:20px;">01 Kissaten Warm Sample</h3>
+    <p style="margin:0;font-size:14px;color:#b8b3aa;">Test the color science on your own clips first. Includes Kissaten Warm in N-Log, D-Log M, Rec.709, and Lightroom .xmp.</p>
+    <div style="margin-top:8px;"><a class="btn dark-outline" href="{sample_url}" target="_blank" rel="noopener">Download Free Sample &rarr;</a></div>
+  </div>
 </div>
-
-{p4p_block}
 """
-    script = """<script>
-document.querySelectorAll('[data-compare]').forEach(function(el){
-  var range = el.querySelector('input');
-  var after = el.querySelector('.after-wrap');
-  var div = el.querySelector('.divider');
-  function update(){
-    var v = range.value;
-    after.style.clipPath = 'inset(0 0 0 ' + v + '%)';
-    div.style.left = v + '%';
-  }
-  range.addEventListener('input', update);
-  update();
-});
-</script>"""
-    return page_shell("Asia Café Film — LUTs & Presets", "18 original video LUTs for Nikon N-Log, DJI D-Log M, Rec.709 plus 6 Lightroom presets.", "luts", body, links, script)
-
-
-def render_city(city_name, slug, cafes, links, pack_key, stays_html):
-    loops = sorted({c["loop"] for c in cafes})
-    filter_btns = ['<button class="fbtn active" data-filter="all">All (' + str(len(cafes)) + ')</button>',
-                   '<button class="fbtn" data-filter="top">Top Picks</button>']
-    if slug == "tokyo":
-        filter_btns.append('<button class="fbtn" data-filter="cash">Cash Only</button>')
-    else:
-        filter_btns.append('<button class="fbtn" data-filter="work">Laptop Friendly</button>')
-    for lp in loops:
-        filter_btns.append(f'<button class="fbtn" data-loop="{escape(lp)}">{escape(lp)}</button>')
-
-    cards = []
-    for c in cafes:
-        price = f"¥{c['price_jpy']:,}" if "price_jpy" in c else (f"฿{c['price_thb']}" if c.get("price_thb") else "Included")
-        pills = []
-        if c.get("tier") == "top":
-            pills.append('<span class="pill top">Top Pick</span>')
-        if c.get("cash_only"):
-            pills.append('<span class="pill cash">Cash Only</span>')
-        if c.get("reservation"):
-            pills.append('<span class="pill">Reservation</span>')
-        if c.get("work_friendly"):
-            pills.append('<span class="pill">Laptop OK</span>')
-        station_line = f" · {escape(c['station'])}" if c.get("station") else ""
-        search_blob = f"{c['name']} {c['neighborhood']} {c['loop']} {c['order']} {c['verdict']}".lower()
-        cards.append(f"""
-  <article class="card cafe-card" data-tier="{escape(c.get('tier',''))}" data-cash="{'1' if c.get('cash_only') else '0'}" data-work="{'1' if c.get('work_friendly') else '0'}" data-loop="{escape(c['loop'])}" data-search="{escape(search_blob)}">
-    <div style="display:flex;justify-content:space-between;gap:8px;align-items:flex-start;">
-      <h3>{escape(c['name'])}</h3>
-      <span class="meta" style="white-space:nowrap;font-weight:600;color:var(--ink);">{escape(price)}</span>
-    </div>
-    <p class="meta" style="margin:0;">{escape(c['neighborhood'])}{station_line}</p>
-    <div class="pill-row">{"".join(pills)}</div>
-    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> {escape(c['order'])}</p>
-    <p class="meta" style="margin:0;color:#3d3833;">{escape(c['verdict'])}</p>
-    <div style="margin-top:auto;padding-top:8px;">
-      <a class="meta" style="text-decoration:underline;" href="{escape(c['maps_url'])}" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
-    </div>
-  </article>
-""")
-
-    body = f"""
-<section class="hero">
-  <p class="kicker">{escape(city_name)} Specialty Coffee Atlas</p>
-  <h1>All {len(cafes)} {escape(city_name)} cafés I visited.</h1>
-  <p class="lead">Filter by neighborhood loop, top picks, or logistics. Grab the offline KML map + mobile pocket PDF if you are planning a trip.</p>
-  <div class="btn-row">
-    <a class="btn primary" href="{escape(links["products"][pack_key])}" target="_blank" rel="noopener">Download {escape(city_name)} Map &amp; PDF ($12)</a>
-    <a class="btn accent" id="pass" href="{escape(links["products"]["all-asia-pass"])}" target="_blank" rel="noopener">All-Asia Pass: Tokyo + Bangkok + Saigon ($29)</a>
-  </div>
-</section>
-
-<div class="filters">
-  <input class="search" id="cafeSearch" type="search" placeholder="Search café, area, drink...">
-  {"".join(filter_btns)}
-</div>
-
-<div class="grid" id="cafeGrid">
-{"".join(cards)}
-</div>
-
-<h2>Where I Stayed &amp; Trip Essentials</h2>
-<div class="grid">
-{stays_html}
+    mobile_bar = f"""
+<div class="mobile-bar" id="mobileCtaBar">
+  <div><strong style="display:block;font-size:14px;">Asia Café Film</strong><span class="mono" style="font-size:12px;color:#b8b3aa;">18 LUTs + 6 Presets · $19</span></div>
+  <a class="btn amber" style="padding:9px 14px;" href="{pack_url}" target="_blank" rel="noopener">Get Pack</a>
 </div>
 """
     script = """<script>
 (function(){
-  var cards = Array.from(document.querySelectorAll('.cafe-card'));
+  var stage = document.getElementById('lutStage');
+  var divider = document.getElementById('stageDivider');
+  var handle = document.getElementById('stageHandle');
+  var label = document.getElementById('stageRightLabel');
+  var desc = document.getElementById('stageDesc');
+  var holdBtn = document.getElementById('holdNeutral');
+  var layers = Array.from(stage.querySelectorAll('.stage-layer'));
+  var tabs = Array.from(document.querySelectorAll('#lutTabs .lut-tab'));
+  var pct = 50;
+
+  function setPct(v){
+    pct = Math.max(2, Math.min(98, v));
+    divider.style.left = pct + '%';
+    handle.style.left = pct + '%';
+    handle.setAttribute('aria-valuenow', Math.round(pct));
+    layers.forEach(function(l){
+      l.querySelector('.stage-after').style.clipPath = 'inset(0 0 0 ' + pct + '%)';
+    });
+  }
+  function pctFromClientX(cx){
+    var r = stage.getBoundingClientRect();
+    return ((cx - r.left) / r.width) * 100;
+  }
+
+  var dragging = false;
+  handle.addEventListener('pointerdown', function(e){
+    dragging = true;
+    handle.setPointerCapture(e.pointerId);
+    setPct(pctFromClientX(e.clientX));
+  });
+  handle.addEventListener('pointermove', function(e){
+    if (!dragging) return;
+    setPct(pctFromClientX(e.clientX));
+  });
+  handle.addEventListener('pointerup', function(){ dragging = false; });
+  handle.addEventListener('pointercancel', function(){ dragging = false; });
+  handle.addEventListener('keydown', function(e){
+    if (e.key === 'ArrowLeft') setPct(pct - 5);
+    if (e.key === 'ArrowRight') setPct(pct + 5);
+  });
+  stage.addEventListener('click', function(e){
+    if (e.target === handle) return;
+    setPct(pctFromClientX(e.clientX));
+  });
+
+  function showNeutral(){ stage.classList.add('show-neutral'); }
+  function hideNeutral(){ stage.classList.remove('show-neutral'); }
+  holdBtn.addEventListener('pointerdown', showNeutral);
+  holdBtn.addEventListener('pointerup', hideNeutral);
+  holdBtn.addEventListener('pointerleave', hideNeutral);
+  holdBtn.addEventListener('pointercancel', hideNeutral);
+
+  tabs.forEach(function(t){
+    t.addEventListener('click', function(){
+      var idx = t.dataset.idx;
+      tabs.forEach(function(x){ x.classList.toggle('active', x === t); });
+      layers.forEach(function(l){ l.classList.toggle('active', l.dataset.layer === idx); });
+      label.textContent = t.dataset.name;
+      desc.textContent = t.dataset.desc;
+    });
+  });
+
+  setPct(50);
+
+  var sentinel = document.querySelector('[data-cta-sentinel]');
+  var mbar = document.getElementById('mobileCtaBar');
+  if (sentinel && mbar && window.IntersectionObserver) {
+    new IntersectionObserver(function(entries){
+      if (window.innerWidth <= 768) mbar.classList.toggle('visible', !entries[0].isIntersecting);
+      else mbar.classList.remove('visible');
+    }, { threshold: 0 }).observe(sentinel);
+  }
+})();
+</script>"""
+    return page_shell("Asia Café Film: Video LUTs & Lightroom Presets", "18 original video LUTs for Nikon N-Log, DJI D-Log M, Rec.709 plus 6 Lightroom presets.", "luts", body, links, script, dark=True, mobile_bar_html=mobile_bar)
+
+
+def render_tokyo(cafes, cdn, links):
+    loops = sorted({c["loop"] for c in cafes})
+    fbtns = [
+        f'<button class="fbtn active" data-filter="all">All ({len(cafes)})</button>',
+        '<button class="fbtn" data-filter="top">Top Picks</button>',
+        '<button class="fbtn" data-filter="cash">Cash Only</button>',
+    ]
+    for lp in loops:
+        fbtns.append(f'<button class="fbtn" data-loop="{escape(lp)}">{escape(lp)}</button>')
+
+    photo_cards = []
+    index_rows = []
+    for idx, c in enumerate(cafes, 1):
+        price = f"¥{c['price_jpy']:,}"
+        code = escape(c.get("station_code", ""))
+        search_blob = f"{c['name']} {c['neighborhood']} {c['loop']} {c['order']} {c['verdict']} {code}".lower()
+        attrs = f'data-tier="{escape(c.get("tier",""))}" data-cash="{"1" if c.get("cash_only") else "0"}" data-loop="{escape(c["loop"])}" data-search="{escape(search_blob)}"'
+        stamps = []
+        if c.get("tier") == "top":
+            stamps.append('<span class="stamp top">TOP PICK</span>')
+        if c.get("cash_only"):
+            stamps.append('<span class="stamp cash">CASH ONLY</span>')
+        if c.get("reservation"):
+            stamps.append('<span class="stamp">RESERVE</span>')
+
+        if c.get("photo"):
+            img_url = cdn.get(c["photo"], "")
+            photo_cards.append(f"""
+  <article class="photo-cell filterable" {attrs}>
+    <img src="{escape(img_url)}" alt="{escape(c['name'])}" loading="lazy">
+    <div class="photo-body">
+      <div style="display:flex;justify-content:space-between;gap:8px;align-items:baseline;">
+        <h3>{escape(c['name'])}</h3>
+        <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">{price}</span>
+      </div>
+      <div class="mono" style="font-size:12px;color:#4a453e;"><span class="st-code">{code}</span>{escape(c['neighborhood'])}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;">{"".join(stamps)}</div>
+      <p class="clamp-2">{escape(c['verdict'])}</p>
+      <div style="margin-top:auto;padding-top:6px;">
+        <a class="text-link" style="font-size:13px;" href="{escape(c['maps_url'])}" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
+      </div>
+    </div>
+  </article>
+""")
+
+        index_rows.append(f"""
+  <div class="index-row filterable" {attrs}>
+    <div class="index-num">{idx:02d}</div>
+    <div>
+      <strong style="display:block;font-size:15px;">{escape(c['name'])}</strong>
+      <div class="mono" style="font-size:12px;color:#4a453e;margin-top:2px;"><span class="st-code">{code}</span>{escape(c.get('station', c['neighborhood']))}</div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px;">{"".join(stamps)}</div>
+    </div>
+    <div class="col-hide" style="font-size:14px;"><strong>Order:</strong> {escape(c['order'])}</div>
+    <div class="col-hide" style="font-size:14px;color:#4a453e;">{escape(c['verdict'])}</div>
+    <div class="index-price">
+      <div>{price}</div>
+      <a class="text-link" style="font-size:12px;margin-top:6px;" href="{escape(c['maps_url'])}" target="_blank" rel="noopener">Maps &rarr;</a>
+    </div>
+  </div>
+""")
+
+    pack_url = escape(links["products"]["tokyo-pack"])
+    pass_url = escape(links["products"]["all-asia-pass"])
+    body = f"""
+<section class="split-header" data-cta-sentinel>
+  <div>
+    <p class="kicker">Tokyo Specialty Coffee Atlas · 32 Stops</p>
+    <h1>All 32 Tokyo cafés I visited.</h1>
+    <p class="lead" style="margin-bottom:0;">Fifteen days across East Tokyo, Yoyogi, Jimbocho, Koenji, and Shibuya. Station codes, exact orders, cash-only flags, and honest verdicts.</p>
+  </div>
+  <div class="pack-box">
+    <p class="kicker" style="margin-bottom:4px;">Offline Field Pack</p>
+    <h3>Tokyo 32 Cafés Map + Pocket PDF</h3>
+    <p style="margin:0 0 14px;font-size:14px;color:#4a453e;">Importable KML map for Google My Maps and Organic Maps, plus a printable loop-by-loop PDF.</p>
+    <a class="btn ink" style="width:100%;" href="{pack_url}" target="_blank" rel="noopener">Get Tokyo Map + PDF · $12</a>
+    <div class="pack-upgrade" id="pass">
+      <strong>All-Asia Pass ($29):</strong> Tokyo 32 + Bangkok 27 + Japan $2,300 Budget CSV today, plus Saigon 25 Cafés free in Jan 2027. <a href="{pass_url}" target="_blank" rel="noopener">Upgrade to Pass &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<div class="filter-bar">
+  <div class="filter-inner">
+    <input class="search-in" id="cafeSearch" type="search" placeholder="Search café, station, drink...">
+    {"".join(fbtns)}
+  </div>
+</div>
+
+<div id="photoBandWrap">
+  <div class="band-head">
+    <h2>Visual Highlights · 12 Photographed Stops</h2>
+    <span class="mono" style="font-size:12px;color:#4a453e;">SHOT ON NIKON Z50 II</span>
+  </div>
+  <div class="photo-band-grid" id="photoBandGrid">
+    {"".join(photo_cards)}
+  </div>
+</div>
+
+<div class="band-head">
+  <h2>Complete 32-Stop Field Index</h2>
+  <span class="mono" style="font-size:12px;color:#4a453e;" id="matchCount">32 STOPS</span>
+</div>
+<div class="index-list" id="indexList">
+  {"".join(index_rows)}
+</div>
+
+<h2>Where I Stayed &amp; Tokyo Essentials</h2>
+<p class="mono" style="font-size:12px;color:#4a453e;margin:-8px 0 0;">AFFILIATE LINKS BELOW SUPPORT THIS SITE AT NO EXTRA COST TO YOU</p>
+<div class="stays-grid">
+  <div class="stay-cell">
+    <div><p class="kicker">Shibuya · ~$75/night</p><h3>The Millennials Shibuya</h3><p style="margin:0;font-size:14px;color:#4a453e;">SmartPod with the best social lounge and late-night walkability of the three capsules.</p></div>
+    <a class="btn subtle" href="/go/millennials-shibuya" target="_blank" rel="noopener">Check on Agoda &rarr;</a>
+  </div>
+  <div class="stay-cell">
+    <div><p class="kicker">Ichigaya · ~$47/night</p><h3>First Cabin Ichigaya</h3><p style="margin:0;font-size:14px;color:#4a453e;">Business-class standing cabin with an indoor public onsen I used every single night.</p></div>
+    <a class="btn subtle" href="/go/first-cabin-ichigaya" target="_blank" rel="noopener">Check on Agoda &rarr;</a>
+  </div>
+  <div class="stay-cell">
+    <div><p class="kicker">Arrival Data &amp; Trains</p><h3>Japan eSIM &amp; Transfers</h3><p style="margin:0;font-size:14px;color:#4a453e;">Land at Narita connected in two minutes for Google Maps and Mobile Suica.</p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn subtle" href="/go/esim-saily" target="_blank" rel="noopener">View on Saily &rarr;</a>
+      <a class="btn subtle" href="/go/klook-japan" target="_blank" rel="noopener">View on Klook &rarr;</a>
+    </div>
+  </div>
+</div>
+"""
+    mobile_bar = f"""
+<div class="mobile-bar" id="mobileCtaBar">
+  <div><strong style="display:block;font-size:14px;">Tokyo 32 Map + PDF</strong><span class="mono" style="font-size:12px;color:#4a453e;">Offline KML + Loops · $12</span></div>
+  <a class="btn ink" style="padding:9px 14px;" href="{pack_url}" target="_blank" rel="noopener">Get Pack</a>
+</div>
+"""
+    script = """<script>
+(function(){
+  var photoWrap = document.getElementById('photoBandWrap');
+  var photoCards = Array.from(document.querySelectorAll('#photoBandGrid .filterable'));
+  var rows = Array.from(document.querySelectorAll('#indexList .filterable'));
   var btns = Array.from(document.querySelectorAll('.fbtn'));
   var search = document.getElementById('cafeSearch');
+  var countEl = document.getElementById('matchCount');
   var mode = 'all';
   var loopVal = '';
+
+  function matches(el, q){
+    var ok = true;
+    if (mode === 'top') ok = el.dataset.tier === 'top';
+    else if (mode === 'cash') ok = el.dataset.cash === '1';
+    else if (mode === 'loop') ok = el.dataset.loop === loopVal;
+    if (ok && q) ok = el.dataset.search.indexOf(q) !== -1;
+    return ok;
+  }
   function apply(){
     var q = (search.value || '').trim().toLowerCase();
-    cards.forEach(function(c){
-      var ok = true;
-      if (mode === 'top') ok = c.dataset.tier === 'top';
-      else if (mode === 'cash') ok = c.dataset.cash === '1';
-      else if (mode === 'work') ok = c.dataset.work === '1';
-      else if (mode === 'loop') ok = c.dataset.loop === loopVal;
-      if (ok && q) ok = c.dataset.search.indexOf(q) !== -1;
+    var pShown = 0;
+    photoCards.forEach(function(c){
+      var ok = matches(c, q);
       c.style.display = ok ? '' : 'none';
+      if (ok) pShown++;
     });
+    photoWrap.style.display = pShown > 0 ? '' : 'none';
+    var rShown = 0;
+    rows.forEach(function(r){
+      var ok = matches(r, q);
+      r.style.display = ok ? '' : 'none';
+      if (ok) rShown++;
+    });
+    countEl.textContent = rShown + ' STOPS';
   }
   btns.forEach(function(b){
     b.addEventListener('click', function(){
@@ -563,122 +1203,331 @@ def render_city(city_name, slug, cafes, links, pack_key, stays_html):
     });
   });
   search.addEventListener('input', apply);
+
+  var sentinel = document.querySelector('[data-cta-sentinel]');
+  var mbar = document.getElementById('mobileCtaBar');
+  if (sentinel && mbar && window.IntersectionObserver) {
+    new IntersectionObserver(function(entries){
+      if (window.innerWidth <= 768) mbar.classList.toggle('visible', !entries[0].isIntersecting);
+      else mbar.classList.remove('visible');
+    }, { threshold: 0 }).observe(sentinel);
+  }
 })();
 </script>"""
-    return page_shell(f"{city_name} {len(cafes)} Cafés — Interactive Atlas", f"All {len(cafes)} specialty cafés visited in {city_name} with prices, orders, and Google Maps links.", slug, body, links, script)
+    return page_shell("Tokyo 32 Cafés: Specialty Coffee Atlas", "All 32 specialty cafés visited in Tokyo with station codes, prices, orders, and Google Maps links.", "tokyo", body, links, script, mobile_bar_html=mobile_bar)
 
 
-def render_japan_cost(links):
-    rows = []
-    with (DATA / "japan_budget.csv").open(encoding="utf-8") as f:
-        reader = csv.DictReader(f)
-        for r in reader:
-            cls = ' class="total"' if r["Category"].startswith("TOTAL") else ""
-            usd = f"${int(r['USD_Actual']):,}" if r["USD_Actual"].isdigit() else escape(r["USD_Actual"])
-            jpy = f"¥{int(r['JPY_Approx']):,}" if r["JPY_Approx"].isdigit() else escape(r["JPY_Approx"])
-            rows.append(
-                f"<tr{cls}><td><strong>{escape(r['Category'])}</strong><br><span class='meta'>{escape(r['Item'])}</span></td>"
-                f"<td>{escape(r['Nights_or_Count'])}</td>"
-                f"<td class='num'>{usd}</td><td class='num'>{jpy}</td>"
-                f"<td class='meta'>{escape(r['Notes'])}</td></tr>"
-            )
+def render_bangkok(cafes, links):
+    loops = sorted({c["loop"] for c in cafes})
+    fbtns = [
+        f'<button class="fbtn active" data-filter="all">All ({len(cafes)})</button>',
+        '<button class="fbtn" data-filter="top">Top Picks</button>',
+        '<button class="fbtn" data-filter="work">Laptop OK</button>',
+    ]
+    for lp in loops:
+        fbtns.append(f'<button class="fbtn" data-loop="{escape(lp)}">{escape(lp)}</button>')
 
-    body = f"""
-<section class="hero">
-  <p class="kicker">Real 15-Day Trip Receipt · Aug 28 – Sep 12, 2026</p>
-  <h1>How much 2 weeks in Japan cost me.</h1>
-  <p class="lead">One person, 15 nights in Tokyo capsule hotels, 32 cafés, trains, eSIM, flights, and visa: about <strong>$2,300 all-in</strong> (~$153/day, or ~$130/day on the ground excluding flights and visa).</p>
-  <div class="btn-row">
-    <a class="btn primary" href="{escape(links["products"]["all-asia-pass"])}" target="_blank" rel="noopener">Get Budget Sheet + All-Asia Maps ($29)</a>
-    <a class="btn ghost" href="/tokyo">Browse All 32 Tokyo Cafés</a>
-  </div>
-</section>
-
-<div style="overflow-x:auto;">
-<table class="receipt">
-  <thead>
-    <tr><th>Line Item</th><th>Span</th><th class="num">USD</th><th class="num">JPY (Approx)</th><th>Notes</th></tr>
-  </thead>
-  <tbody>
-    {"".join(rows)}
-  </tbody>
-</table>
-</div>
-
-<h2>Exact Stays &amp; Tools From This Trip</h2>
-<div class="grid">
-  <div class="card">
-    <h3>The Millennials Shibuya (~$75/night)</h3>
-    <p class="meta">My favorite of the three capsules — smart pod, great social lounge, right in Shibuya.</p>
-    <a class="btn ghost" href="/go/millennials-shibuya" target="_blank" rel="noopener">Check rates on Agoda &rarr;</a>
-  </div>
-  <div class="card">
-    <h3>First Cabin Ichigaya (~$47/night)</h3>
-    <p class="meta">Business-class cabin with standing room and a public onsen bath I used every night.</p>
-    <a class="btn ghost" href="/go/first-cabin-ichigaya" target="_blank" rel="noopener">Check rates on Agoda &rarr;</a>
-  </div>
-  <div class="card">
-    <h3>Resol Poshtel Asakusa (~$41/night)</h3>
-    <p class="meta">Clean budget pod in Asakusa. Great value if you do not mind a quiet neighborhood after 9 pm.</p>
-    <a class="btn ghost" href="/go/resol-asakusa" target="_blank" rel="noopener">Check rates on Agoda &rarr;</a>
-  </div>
-  <div class="card">
-    <h3>Japan eSIM (Saily / Klook)</h3>
-    <p class="meta">Landed at Narita connected in under 2 minutes without queuing at airport counters.</p>
-    <div class="btn-row" style="margin:4px 0 0;">
-      <a class="btn ghost" href="/go/esim-saily" target="_blank" rel="noopener">Saily eSIM &rarr;</a>
-      <a class="btn ghost" href="/go/klook-esim" target="_blank" rel="noopener">Klook eSIM &rarr;</a>
+    cells = []
+    for idx, c in enumerate(cafes, 1):
+        price = f"฿{c['price_thb']}" if c.get("price_thb") else "Included"
+        search_blob = f"{c['name']} {c['neighborhood']} {c['loop']} {c['order']} {c['verdict']}".lower()
+        stamps = []
+        if c.get("tier") == "top":
+            stamps.append('<span class="stamp top">TOP PICK</span>')
+        if c.get("work_friendly"):
+            stamps.append('<span class="stamp">LAPTOP OK</span>')
+        cells.append(f"""
+  <article class="bkk-cell filterable" data-tier="{escape(c.get('tier',''))}" data-work="{'1' if c.get('work_friendly') else '0'}" data-loop="{escape(c['loop'])}" data-search="{escape(search_blob)}">
+    <div style="display:flex;justify-content:space-between;gap:10px;align-items:baseline;">
+      <h3><span class="mono" style="font-size:12px;color:#4a453e;margin-right:8px;">{idx:02d}</span>{escape(c['name'])}</h3>
+      <span class="mono" style="font-size:13px;font-weight:600;white-space:nowrap;">{price}</span>
     </div>
-  </div>
-  <div class="card">
-    <h3>Wise Multi-Currency Card</h3>
-    <p class="meta">Clean JPY exchange rates for Suica top-ups, cafés, and ATM withdrawals without 3% bank markups.</p>
-    <a class="btn ghost" href="/go/wise-card" target="_blank" rel="noopener">Open Wise &rarr;</a>
-  </div>
-  <div class="card">
-    <h3>SafetyWing Travel Insurance</h3>
-    <p class="meta">Flexible month-to-month medical coverage built for independent travelers.</p>
-    <a class="btn ghost" href="/go/safetywing" target="_blank" rel="noopener">View SafetyWing &rarr;</a>
-  </div>
-</div>
-"""
-    return page_shell("How Much 2 Weeks in Japan Cost Me ($2,300 Receipt)", "Exact 15-day Tokyo trip receipt: capsule hotels, 32 cafés, food, transit, eSIM, and flights.", "japan-cost", body, links)
-
-
-def render_gear(gear_items, cdn, links):
-    hero_luts = cdn.get("luts/05_Subtractive_Cinema_after.jpg", "")
-    cards = []
-    for g in gear_items:
-        cards.append(f"""
-  <article class="card">
-    <p class="kicker" style="margin:0;">{escape(g['category'])}</p>
-    <h3>{escape(g['name'])}</h3>
-    <p class="meta" style="margin:0;color:var(--ink);font-weight:500;">{escape(g['role'])}</p>
-    <p class="meta" style="margin:0;">{escape(g['note'])}</p>
+    <div class="mono" style="font-size:12px;color:#4a453e;">{escape(c['neighborhood'])} · {escape(c['loop'])}</div>
+    <div style="display:flex;gap:6px;flex-wrap:wrap;">{"".join(stamps)}</div>
+    <p style="margin:4px 0 0;font-size:14px;"><strong>Order:</strong> {escape(c['order'])}</p>
+    <p style="margin:0;font-size:14px;color:#4a453e;">{escape(c['verdict'])}</p>
     <div style="margin-top:auto;padding-top:8px;">
-      <a class="btn ghost" href="/go/{escape(g['slug'])}" target="_blank" rel="noopener">View item &rarr;</a>
+      <a class="text-link" style="font-size:13px;" href="{escape(c['maps_url'])}" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
     </div>
   </article>
 """)
+
+    pack_url = escape(links["products"]["bangkok-pack"])
+    pass_url = escape(links["products"]["all-asia-pass"])
     body = f"""
-<section class="hero">
-  <p class="kicker">Minimalist Solo Travel Kit</p>
-  <h1>Camera, carry &amp; travel essentials.</h1>
-  <p class="lead">Everything I actually pack for two-week capsule-hotel trips across Tokyo, Bangkok, and Saigon.</p>
+<section class="split-header" data-cta-sentinel>
+  <div>
+    <p class="kicker">Bangkok Specialty Coffee Atlas · 27 Stops</p>
+    <h1>All 27 Bangkok cafés I visited.</h1>
+    <p class="lead" style="margin-bottom:0;">Fourteen days across Sukhumvit, Thong Lo, Chinatown, Ari, and Lat Phrao. Every dirty latte, roast note, and laptop-friendly room indexed by area.</p>
+  </div>
+  <div class="pack-box">
+    <p class="kicker" style="margin-bottom:4px;">Offline Field Pack</p>
+    <h3>Bangkok 27 Cafés Map + Pocket PDF</h3>
+    <p style="margin:0 0 14px;font-size:14px;color:#4a453e;">Importable KML map for Google My Maps and Organic Maps, plus a clean district-by-district PDF.</p>
+    <a class="btn ink" style="width:100%;" href="{pack_url}" target="_blank" rel="noopener">Get Bangkok Map + PDF · $12</a>
+    <div class="pack-upgrade">
+      <strong>All-Asia Pass ($29):</strong> Tokyo 32 + Bangkok 27 + Japan $2,300 Budget CSV today, plus Saigon 25 Cafés free in Jan 2027. <a href="{pass_url}" target="_blank" rel="noopener">Upgrade to Pass &rarr;</a>
+    </div>
+  </div>
 </section>
 
-<div class="banner">
-  <div style="max-width:560px;">
-    <p class="kicker" style="margin:0 0 4px;">Color Grading</p>
-    <h3 style="margin:0 0 4px;">Asia Café Film LUT &amp; Preset Pack</h3>
-    <p class="meta" style="margin:0;">The exact 10-bit Nikon N-Log and DJI D-Log M looks I use on my travel footage, plus Lightroom presets.</p>
+<div class="filter-bar">
+  <div class="filter-inner">
+    <input class="search-in" id="cafeSearch" type="search" placeholder="Search café, area, drink...">
+    {"".join(fbtns)}
   </div>
-  <a class="btn primary" href="/luts">Preview &amp; Download LUTs &rarr;</a>
 </div>
 
-<div class="grid">
-{"".join(cards)}
+<div class="band-head">
+  <h2>Bangkok 27-Stop Pocket Index</h2>
+  <span class="mono" style="font-size:12px;color:#4a453e;" id="matchCount">27 STOPS</span>
 </div>
+<div class="bkk-grid" id="bkkGrid">
+  {"".join(cells)}
+</div>
+
+<h2>Bangkok Trip Essentials</h2>
+<p class="mono" style="font-size:12px;color:#4a453e;margin:-8px 0 0;">AFFILIATE LINKS BELOW SUPPORT THIS SITE AT NO EXTRA COST TO YOU</p>
+<div class="stays-grid">
+  <div class="stay-cell">
+    <div><p class="kicker">Accommodation</p><h3>Phrom Phong, Asok &amp; Ari Stays</h3><p style="margin:0;font-size:14px;color:#4a453e;">Stay near BTS Sukhumvit lines to reach Ceresia, WWAPORTAL, and Thong Lo on foot.</p></div>
+    <a class="btn subtle" href="/go/bangkok-hotels" target="_blank" rel="noopener">Check on Agoda &rarr;</a>
+  </div>
+  <div class="stay-cell">
+    <div><p class="kicker">Arrival Data</p><h3>Thailand eSIM (Saily / Airalo)</h3><p style="margin:0;font-size:14px;color:#4a453e;">Land at BKK ready for Grab rides to off-BTS gems like Poony Poony and Hacking Coffee.</p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn subtle" href="/go/esim-saily" target="_blank" rel="noopener">View on Saily &rarr;</a>
+      <a class="btn subtle" href="/go/esim-airalo" target="_blank" rel="noopener">View on Airalo &rarr;</a>
+    </div>
+  </div>
+  <div class="stay-cell">
+    <div><p class="kicker">FX &amp; Medical</p><h3>Wise Card &amp; SafetyWing</h3><p style="margin:0;font-size:14px;color:#4a453e;">Avoid 3% foreign card fees on Thai baht spend and keep flexible monthly travel cover.</p></div>
+    <div style="display:flex;gap:8px;flex-wrap:wrap;">
+      <a class="btn subtle" href="/go/wise-card" target="_blank" rel="noopener">Open Wise &rarr;</a>
+      <a class="btn subtle" href="/go/safetywing" target="_blank" rel="noopener">View SafetyWing &rarr;</a>
+    </div>
+  </div>
+</div>
+"""
+    mobile_bar = f"""
+<div class="mobile-bar" id="mobileCtaBar">
+  <div><strong style="display:block;font-size:14px;">Bangkok 27 Map + PDF</strong><span class="mono" style="font-size:12px;color:#4a453e;">Offline KML + PDF · $12</span></div>
+  <a class="btn ink" style="padding:9px 14px;" href="{pack_url}" target="_blank" rel="noopener">Get Pack</a>
+</div>
+"""
+    script = """<script>
+(function(){
+  var cells = Array.from(document.querySelectorAll('#bkkGrid .filterable'));
+  var btns = Array.from(document.querySelectorAll('.fbtn'));
+  var search = document.getElementById('cafeSearch');
+  var countEl = document.getElementById('matchCount');
+  var mode = 'all';
+  var loopVal = '';
+
+  function apply(){
+    var q = (search.value || '').trim().toLowerCase();
+    var shown = 0;
+    cells.forEach(function(c){
+      var ok = true;
+      if (mode === 'top') ok = c.dataset.tier === 'top';
+      else if (mode === 'work') ok = c.dataset.work === '1';
+      else if (mode === 'loop') ok = c.dataset.loop === loopVal;
+      if (ok && q) ok = c.dataset.search.indexOf(q) !== -1;
+      c.style.display = ok ? '' : 'none';
+      if (ok) shown++;
+    });
+    countEl.textContent = shown + ' STOPS';
+  }
+  btns.forEach(function(b){
+    b.addEventListener('click', function(){
+      btns.forEach(function(x){ x.classList.remove('active'); });
+      b.classList.add('active');
+      if (b.dataset.loop) { mode = 'loop'; loopVal = b.dataset.loop; }
+      else { mode = b.dataset.filter; loopVal = ''; }
+      apply();
+    });
+  });
+  search.addEventListener('input', apply);
+
+  var sentinel = document.querySelector('[data-cta-sentinel]');
+  var mbar = document.getElementById('mobileCtaBar');
+  if (sentinel && mbar && window.IntersectionObserver) {
+    new IntersectionObserver(function(entries){
+      if (window.innerWidth <= 768) mbar.classList.toggle('visible', !entries[0].isIntersecting);
+      else mbar.classList.remove('visible');
+    }, { threshold: 0 }).observe(sentinel);
+  }
+})();
+</script>"""
+    return page_shell("Bangkok 27 Cafés: Specialty Coffee Atlas", "All 27 specialty cafés visited in Bangkok with prices, orders, and Google Maps links.", "bangkok", body, links, script, mobile_bar_html=mobile_bar)
+
+
+def render_japan_cost(links):
+    pass_url = escape(links["products"]["all-asia-pass"])
+    body = f"""
+<section class="split-header">
+  <div>
+    <p class="kicker">Real 15-Day Trip Receipt · Aug 28 to Sep 12, 2026</p>
+    <h1>How much 2 weeks in Japan cost me.</h1>
+    <p class="lead" style="margin-bottom:0;">One person, 15 nights in Tokyo capsule hotels, 32 cafés, trains, eSIM, flights, and visa: about <strong>$2,300 all-in</strong> (~$153/day, or ~$130/day on the ground excluding flights and visa).</p>
+  </div>
+  <div class="pack-box">
+    <p class="kicker" style="margin-bottom:4px;">Budget CSV + City Maps</p>
+    <h3>All-Asia Café Atlas Pass</h3>
+    <p style="margin:0 0 14px;font-size:14px;color:#4a453e;">Includes this exact 15-day Japan receipt as a clean spreadsheet template, plus Tokyo 32, Bangkok 27, and Saigon 2027.</p>
+    <a class="btn ink" style="width:100%;" href="{pass_url}" target="_blank" rel="noopener">Get All-Asia Pass · $29</a>
+  </div>
+</section>
+
+<div class="cost-spread">
+  <div>
+    <div class="receipt-paper">
+      <div class="rc-head">
+        <strong style="font-size:15px;">TOKYO · 15 NIGHTS · 1 PERSON</strong><br>
+        <span style="font-size:12px;color:#4a453e;">AUG 28 TO SEP 12, 2026 · RECONCILED LEDGER</span>
+      </div>
+      <div class="rc-row"><span>Resol Poshtel Asakusa (3n)</span><span>$123</span></div>
+      <div class="rc-row"><span>First Cabin Ichigaya (4n)</span><span>$188</span></div>
+      <div class="rc-row"><span>The Millennials Shibuya (8n)</span><span>$585</span></div>
+      <div class="rc-row"><span>25 Cafés on Card</span><span>$264</span></div>
+      <div class="rc-row"><span>Traced Cash Cafés (5 stops)</span><span>$104</span></div>
+      <div class="rc-row"><span>Meals &amp; Snacks (Card + Cash)</span><span>$358</span></div>
+      <div class="rc-row"><span>In-Tokyo Trains &amp; 2 Ubers</span><span>$154</span></div>
+      <div class="rc-row"><span>Home Airport Transfers</span><span>$60</span></div>
+      <div class="rc-row"><span>eSIM &amp; Small Items</span><span>$163</span></div>
+      <div class="rc-row"><span>Round-Trip Flights + 4kg Bag</span><span>$234</span></div>
+      <div class="rc-row" id="visaRow"><span>Japan Visa + PH Travel Tax</span><span id="visaAmt">$67</span></div>
+      <div class="rc-row total"><span>TOTAL CORE TRIP</span><span id="totalAmt">$2,300</span></div>
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:#4a453e;margin-top:6px;">
+        <span>Daily average (15 days)</span><span id="dailyAmt">~$153 / day</span>
+      </div>
+      <label class="toggle-box">
+        <input type="checkbox" id="exemptToggle" style="margin-top:3px;">
+        <span><strong>Visa-exempt passport? (US / UK / EU / AU / SG)</strong><br><span style="color:#4a453e;font-size:13px;">Exclude $67 Japan tourist visa and Philippine travel tax.</span></span>
+      </label>
+      <p style="margin:12px 0 0;font-size:12px;color:#4a453e;">Ceiling if all untracked cash (~¥33,650) went to trip spend: ~$2,500. Personal shopping tracked separately ($2,148 net).</p>
+    </div>
+
+    <div class="bar-list">
+      <div class="bar-row"><div class="bar-top"><span>Capsule Hotels (15 nights)</span><span>39% · $896</span></div><div class="bar-track"><div class="bar-fill acc" style="width:39%;"></div></div></div>
+      <div class="bar-row"><div class="bar-top"><span>Food &amp; 32 Cafés</span><span>27% · $622</span></div><div class="bar-track"><div class="bar-fill" style="width:27%;"></div></div></div>
+      <div class="bar-row"><div class="bar-top"><span>Flights, Bag &amp; Visa</span><span>13% · $301</span></div><div class="bar-track"><div class="bar-fill" style="width:13%;"></div></div></div>
+      <div class="bar-row"><div class="bar-top"><span>Trains &amp; Transfers</span><span>9% · $214</span></div><div class="bar-track"><div class="bar-fill" style="width:9%;"></div></div></div>
+      <div class="bar-row"><div class="bar-top"><span>eSIM &amp; Misc</span><span>7% · $163</span></div><div class="bar-track"><div class="bar-fill" style="width:7%;"></div></div></div>
+      <div class="bar-row"><div class="bar-top"><span>Traced Cash Coffee</span><span>5% · $104</span></div><div class="bar-track"><div class="bar-fill" style="width:5%;"></div></div></div>
+    </div>
+  </div>
+
+  <div>
+    <div class="note-card">
+      <p class="kicker">Margin Note 01</p>
+      <h3>Why I would pick capsules again</h3>
+      <p style="margin:0;font-size:14px;color:#4a453e;">At ~$60/night average, capsules freed up budget for 32 specialty cafés. Next time I would spend more of those nights at The Millennials in Shibuya.</p>
+    </div>
+    <div class="note-card">
+      <p class="kicker">Margin Note 02</p>
+      <h3>Biggest regret: ¥3,579 ($24) Uber</h3>
+      <p style="margin:0;font-size:14px;color:#4a453e;">Taking an Uber from Ichigaya to Shibuya took 23 minutes and cost ¥3,579 ($24). The train with a rolling suitcase would have been faster and $2.</p>
+    </div>
+    <div class="note-card">
+      <p class="kicker">Margin Note 03</p>
+      <h3>Glitch ($48) vs. Kakeru ($64) vs. Leaves ($11)</h3>
+      <p style="margin:0;font-size:14px;color:#4a453e;">My Glitch morning cost $1 more than my First Cabin bed. Worth it for the melon Milan latte, while Leaves ($11 for two drinks) was the best value cup of the entire trip.</p>
+    </div>
+
+    <p class="mono" style="font-size:12px;color:#4a453e;margin:22px 0 8px;">EXACT STAYS &amp; TOOLS (AFFILIATE LINKS)</p>
+    <div class="note-card">
+      <h3>The Millennials Shibuya (~$75/night)</h3>
+      <p style="margin:0 0 10px;font-size:14px;color:#4a453e;">Best location and social lounge of the three stays.</p>
+      <a class="btn subtle" href="/go/millennials-shibuya" target="_blank" rel="noopener">Check on Agoda &rarr;</a>
+    </div>
+    <div class="note-card">
+      <h3>First Cabin Ichigaya (~$47/night)</h3>
+      <p style="margin:0 0 10px;font-size:14px;color:#4a453e;">Business-class cabin with standing room and a nightly onsen bath.</p>
+      <a class="btn subtle" href="/go/first-cabin-ichigaya" target="_blank" rel="noopener">Check on Agoda &rarr;</a>
+    </div>
+    <div class="note-card">
+      <h3>Resol Poshtel Asakusa (~$41/night)</h3>
+      <p style="margin:0 0 10px;font-size:14px;color:#4a453e;">Clean budget pod if you prefer quiet mornings in Asakusa.</p>
+      <a class="btn subtle" href="/go/resol-asakusa" target="_blank" rel="noopener">Check on Agoda &rarr;</a>
+    </div>
+    <div class="note-card">
+      <h3>eSIM, FX Card &amp; Travel Cover</h3>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+        <a class="btn subtle" href="/go/esim-saily" target="_blank" rel="noopener">View on Saily &rarr;</a>
+        <a class="btn subtle" href="/go/klook-esim" target="_blank" rel="noopener">View on Klook &rarr;</a>
+        <a class="btn subtle" href="/go/wise-card" target="_blank" rel="noopener">Open Wise &rarr;</a>
+        <a class="btn subtle" href="/go/safetywing" target="_blank" rel="noopener">View SafetyWing &rarr;</a>
+      </div>
+    </div>
+  </div>
+</div>
+"""
+    script = """<script>
+(function(){
+  var t = document.getElementById('exemptToggle');
+  var row = document.getElementById('visaRow');
+  var vAmt = document.getElementById('visaAmt');
+  var tot = document.getElementById('totalAmt');
+  var day = document.getElementById('dailyAmt');
+  t.addEventListener('change', function(){
+    row.classList.toggle('struck', t.checked);
+    vAmt.textContent = t.checked ? '$0' : '$67';
+    tot.textContent = t.checked ? '$2,233' : '$2,300';
+    day.textContent = t.checked ? '~$149 / day' : '~$153 / day';
+  });
+})();
+</script>"""
+    return page_shell("How Much 2 Weeks in Japan Cost Me ($2,300 Receipt)", "Exact 15-day Tokyo trip receipt: capsule hotels, 32 cafés, food, transit, eSIM, and flights.", "japan-cost", body, links, script)
+
+
+def render_gear(gear_items, cdn, links):
+    street = cdn.get("hero/tokyo-street.jpg", "")
+    groups = []
+    seen = []
+    for g in gear_items:
+        if g["category"] not in seen:
+            seen.append(g["category"])
+    for cat in seen:
+        rows = []
+        for g in gear_items:
+            if g["category"] != cat:
+                continue
+            cta = escape(g.get("cta_label", "Check item"))
+            rows.append(f"""
+  <div class="spec-row">
+    <div>
+      <h3>{escape(g['name'])}</h3>
+      <div class="mono" style="font-size:12px;color:#4a453e;">{escape(g['role'])}</div>
+    </div>
+    <p style="margin:0;font-size:14px;color:#4a453e;">{escape(g['note'])}</p>
+    <div><a class="btn subtle" href="/go/{escape(g['slug'])}" target="_blank" rel="noopener">{cta} &rarr;</a></div>
+  </div>
+""")
+        groups.append(f'<div class="spec-group"><div class="band-head"><h2>{escape(cat)}</h2></div>{"".join(rows)}</div>')
+
+    body = f"""
+<section class="gear-hero">
+  <div class="gear-hero-in">
+    <p class="kicker">Minimalist Solo Travel Kit</p>
+    <h1>One backpack for 15 days in 3 m² capsules.</h1>
+    <p class="lead" style="margin-bottom:0;">The exact cameras, audio, carry, and connectivity gear I actually travel and film with across Tokyo, Bangkok, and Saigon.</p>
+  </div>
+  <img src="{escape(street)}" alt="Tokyo commuter street scene">
+</section>
+
+<div style="background:#0d0d0e;color:#f4f2ee;padding:22px 24px;margin-top:20px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;border:1px solid #27272c;">
+  <div>
+    <div class="mono" style="font-size:12px;color:#e2a45b;text-transform:uppercase;letter-spacing:0.08em;">Color Grading · $19 Launch</div>
+    <strong style="font-family:'Instrument Serif',serif;font-size:28px;font-weight:400;">Asia Café Film LUT &amp; Preset Pack</strong>
+    <p style="margin:4px 0 0;font-size:14px;color:#b8b3aa;">18 clean .cube LUTs calibrated for the Nikon Z50 II and DJI Osmo Pocket 4 Pro listed below.</p>
+  </div>
+  <a class="btn amber" href="/luts">Compare All 6 Looks &rarr;</a>
+</div>
+
+<p class="mono" style="font-size:12px;color:#4a453e;margin:24px 0 0;">AFFILIATE DISCLOSURE: LINKS BELOW GO TO PARTNER STORES AND HELP FUND FUTURE TRIPS AT NO EXTRA COST TO YOU.</p>
+{"".join(groups)}
 """
     return page_shell("Camera, Carry & Travel Gear Kit", "Minimalist solo camera, audio, carry, and connectivity kit for Asia travel.", "gear", body, links)
 
@@ -717,26 +1566,15 @@ def main():
     bangkok = json.loads((DATA / "bangkok_cafes.json").read_text(encoding="utf-8"))
     gear = json.loads((DATA / "gear.json").read_text(encoding="utf-8"))
 
-    tokyo_stays = """
-  <div class="card"><h3>The Millennials Shibuya</h3><p class="meta">~$75/night · SmartPod &amp; best Shibuya base.</p><a class="btn ghost" href="/go/millennials-shibuya" target="_blank" rel="noopener">Check Agoda &rarr;</a></div>
-  <div class="card"><h3>First Cabin Ichigaya</h3><p class="meta">~$47/night · Business cabin + onsen bath.</p><a class="btn ghost" href="/go/first-cabin-ichigaya" target="_blank" rel="noopener">Check Agoda &rarr;</a></div>
-  <div class="card"><h3>Japan eSIM &amp; Transfers</h3><p class="meta">Instant arrival data + airport trains.</p><div class="btn-row" style="margin:4px 0 0;"><a class="btn ghost" href="/go/esim-saily" target="_blank" rel="noopener">Saily</a><a class="btn ghost" href="/go/klook-japan" target="_blank" rel="noopener">Klook</a></div></div>
-"""
-    bangkok_stays = """
-  <div class="card"><h3>Bangkok Stays (Agoda)</h3><p class="meta">Browse Phrom Phong, Asok, Ari &amp; Talat Noi stays near the café loops.</p><a class="btn ghost" href="/go/bangkok-hotels" target="_blank" rel="noopener">Browse Agoda &rarr;</a></div>
-  <div class="card"><h3>Thailand eSIM (Saily / Airalo)</h3><p class="meta">Land at BKK ready for Grab rides to off-BTS roasters.</p><div class="btn-row" style="margin:4px 0 0;"><a class="btn ghost" href="/go/esim-saily" target="_blank" rel="noopener">Saily</a><a class="btn ghost" href="/go/esim-airalo" target="_blank" rel="noopener">Airalo</a></div></div>
-  <div class="card"><h3>Wise Card &amp; SafetyWing</h3><p class="meta">Low-FX baht spend and flexible travel medical cover.</p><div class="btn-row" style="margin:4px 0 0;"><a class="btn ghost" href="/go/wise-card" target="_blank" rel="noopener">Wise</a><a class="btn ghost" href="/go/safetywing" target="_blank" rel="noopener">SafetyWing</a></div></div>
-"""
-
     (DIST / "index.html").write_text(render_home(cdn, links), encoding="utf-8")
     (DIST / "luts.html").write_text(render_luts(cdn, links), encoding="utf-8")
-    (DIST / "tokyo.html").write_text(render_city("Tokyo", "tokyo", tokyo, links, "tokyo-pack", tokyo_stays), encoding="utf-8")
-    (DIST / "bangkok.html").write_text(render_city("Bangkok", "bangkok", bangkok, links, "bangkok-pack", bangkok_stays), encoding="utf-8")
+    (DIST / "tokyo.html").write_text(render_tokyo(tokyo, cdn, links), encoding="utf-8")
+    (DIST / "bangkok.html").write_text(render_bangkok(bangkok, links), encoding="utf-8")
     (DIST / "japan-cost.html").write_text(render_japan_cost(links), encoding="utf-8")
     (DIST / "gear.html").write_text(render_gear(gear, cdn, links), encoding="utf-8")
 
     build_nginx(links)
-    print("Built dist/ pages and nginx.conf")
+    print("Built redesigned dist/ pages and nginx.conf")
 
 
 if __name__ == "__main__":
