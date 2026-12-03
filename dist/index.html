@@ -3,25 +3,25 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Justin · Field Notes, Coffee Guides &amp; Photo Essays</title>
-<meta name="description" content="26 interactive guides, street photography essays, editing breakdowns, trip costs, and coffee tools from Tokyo and Bangkok.">
+<title>Justin · Interactive Field Notes, Coffee &amp; Photography</title>
+<meta name="description" content="26 interactive stories, photo essays, editing scrubbers, trip calculators, and coffee guides from Tokyo and Bangkok.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root {
-  --bg: #f5f2eb;
+  --bg: #f8f7f4;
   --surface: #ffffff;
-  --recess: #ede9df;
+  --recess: #ece8df;
   --ink: #141210;
   --muted: #4a453e;
-  --line: #d8d2c6;
+  --line: #e2ddd3;
   --accent: #8b4f2b;
   --accent-ink: #faf8f4;
   --cash: #963428;
-  --dark-bg: #0d0d0e;
-  --dark-surface: #161619;
-  --dark-line: #27272c;
+  --dark-bg: #121214;
+  --dark-surface: #1b1b1f;
+  --dark-line: #2a2a31;
   --dark-ink: #f4f2ee;
   --dark-muted: #b8b3aa;
   --amber: #e2a45b;
@@ -54,14 +54,17 @@ header.site-head {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(245, 242, 235, 0.94);
+  background: rgba(248, 247, 244, 0.94);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
-body.dark-page header.site-head {
-  background: rgba(13, 13, 14, 0.94);
+body.dark-page header.site-head, header.site-head.studio-head {
+  background: rgba(18, 18, 20, 0.95);
   border-bottom-color: var(--dark-line);
+  color: var(--dark-ink);
 }
+header.site-head.studio-head .nav-links { color: var(--dark-muted); }
+header.site-head.studio-head .nav-links a.active { color: var(--dark-ink); }
 .nav-row {
   display: flex;
   align-items: center;
@@ -444,48 +447,170 @@ body.dark-page .stat-lbl { color: var(--dark-muted); }
   font-size: 12px;
   color: var(--muted);
 }
-.toc-bar {
+.studio-hero {
+  background: var(--dark-bg);
+  color: var(--dark-ink);
+  padding: 22px 0 36px;
+  border-bottom: 1px solid var(--dark-line);
+}
+.studio-hero-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.studio-hero-head h1 {
+  font-size: clamp(28px, 3.8vw, 44px);
+  margin: 4px 0 0;
+  color: var(--dark-ink);
+}
+.studio-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 62svh;
+  background: #000000;
+  overflow: hidden;
+  border: 1px solid var(--dark-line);
+  border-radius: 4px;
+}
+.hero-step-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.12s linear;
+}
+.hero-step-img.active { opacity: 1; }
+.studio-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.studio-pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.studio-pill {
+  border: 1px solid #33333b;
+  background: var(--dark-surface);
+  color: #c7c2b9;
+  padding: 7px 12px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.studio-pill.active {
+  background: var(--amber);
+  color: #121214;
+  border-color: var(--amber);
+  font-weight: 600;
+}
+.studio-bar {
   position: sticky;
   top: 56px;
   z-index: 20;
-  background: rgba(245, 242, 235, 0.96);
+  background: rgba(248, 247, 244, 0.96);
   backdrop-filter: blur(8px);
-  border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  padding: 10px 0;
-  margin: 18px 0 18px;
+  padding: 14px 0;
+  margin: 18px 0 26px;
 }
-.toc-list { border-top: 1px solid var(--line); }
-.toc-row {
+.studio-grid {
   display: grid;
-  grid-template-columns: 32px 64px 1.35fr 1.25fr auto 20px;
-  gap: 14px;
-  align-items: center;
-  padding: 12px 10px;
-  border-bottom: 1px solid var(--line);
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+.studio-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(18, 18, 20, 0.04);
   text-decoration: none;
   color: inherit;
-  transition: background-color 0.14s ease;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
-.toc-row:hover { opacity: 1; background: var(--surface); }
-.toc-row:hover .toc-title { text-decoration: underline; text-underline-offset: 3px; }
-.toc-row:hover .toc-arr { transform: translateX(3px); }
-.toc-thumb {
-  width: 64px;
-  height: 46px;
-  object-fit: cover;
-  border-radius: 2px;
+.studio-card:hover {
+  opacity: 1;
+  transform: translateY(-3px);
+  border-color: var(--ink);
+  box-shadow: 0 14px 28px -18px rgba(18, 18, 20, 0.32);
+}
+.studio-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
   background: var(--recess);
+}
+.studio-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   display: block;
+  transition: transform 0.45s ease;
 }
-.toc-title { font-size: 15px; font-weight: 600; display: block; line-height: 1.25; }
-.toc-hook { font-size: 13.5px; color: var(--muted); }
-.toc-arr { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--accent); transition: transform 0.14s ease; }
-.toc-grid {
+.studio-card:hover .studio-card-media img { transform: scale(1.025); }
+.studio-card-media.cup-media {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px 20px;
+  place-items: center;
+  padding: 8%;
 }
+.studio-card-media.cup-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.studio-card:hover .studio-card-media.cup-media img { transform: rotate(-10deg) scale(0.98); }
+.studio-card-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.studio-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.studio-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.studio-card-title {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 27px;
+  font-weight: 400;
+  line-height: 1.12;
+  margin: 2px 0 0;
+}
+.studio-card-hook {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.studio-card:hover .studio-card-title {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.studio-card:hover .story-arrow { transform: translateX(3px); }
 .quiet-shop {
   margin-top: 56px;
   padding-top: 20px;
@@ -720,14 +845,14 @@ body.dark-page .stat-lbl { color: var(--dark-muted); }
   border-radius: 2px;
 }
 .fbtn {
-  padding: 7px 12px;
+  padding: 7px 14px;
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  border-radius: 2px;
+  border-radius: 999px;
   font-family: inherit;
 }
 .fbtn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
@@ -1303,13 +1428,11 @@ body.dark-page footer.site-foot {
 }
 
 @media (max-width: 900px) {
-  .split-header, .cost-spread, .gear-hero, .pricing-2, .shop-grid, .vs-grid, .calc-grid { grid-template-columns: 1fr; }
+  .split-header, .cost-spread, .gear-hero, .pricing-2, .shop-grid, .vs-grid, .calc-grid, .studio-grid { grid-template-columns: 1fr; }
   .stays-grid, .dark-grid-3, .photo-band-grid { grid-template-columns: 1fr; }
-  .free-grid, .toc-grid, .wb-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .free-grid, .wb-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .cup-grid, .lc-row { grid-template-columns: repeat(2, 1fr); }
   .bkk-grid { grid-template-columns: 1fr; }
-  .toc-row { grid-template-columns: 56px 1fr auto; gap: 10px; }
-  .toc-row .toc-num, .toc-row .toc-hook, .toc-row .toc-arr { display: none; }
   .index-row { grid-template-columns: 48px 1fr 94px; gap: 10px; }
   .index-row .col-hide, .index-row .index-num { display: none; }
   .spec-row { grid-template-columns: 1fr; gap: 10px; }
@@ -1318,10 +1441,11 @@ body.dark-page footer.site-foot {
   body { font-size: 15px; }
   .wrap { padding: 0 16px; }
   .home-lead { padding: 24px 0 8px; }
-  .free-grid, .toc-grid { grid-template-columns: repeat(2, 1fr); gap: 18px 14px; }
+  .free-grid { grid-template-columns: repeat(2, 1fr); gap: 18px 14px; }
   .lc-row { gap: 16px; }
   header.site-head { position: static; }
-  .toc-bar { top: 0; }
+  .studio-bar { top: 0; }
+  .studio-stage { aspect-ratio: 4 / 3; }
   .nav-row { flex-direction: column; align-items: stretch; padding: 12px 0; gap: 10px; }
   .nav-links {
     display: grid;
@@ -1341,544 +1465,488 @@ body.dark-page footer.site-foot {
 </style>
 </head>
 <body>
-<header class="site-head">
+<header class="site-head studio-head">
   <div class="wrap nav-row">
     <a class="brand" href="/">Justin · Field Notes</a>
-    <nav class="nav-links"><a href="/" class="active"><span class="nav-full">Journal (26)</span><span class="nav-short">Journal</span></a><a href="/tokyo" class=""><span class="nav-full">Tokyo 32</span><span class="nav-short">Tokyo</span></a><a href="/bangkok" class=""><span class="nav-full">Bangkok 27</span><span class="nav-short">Bangkok</span></a><a href="https://cafe.ejmercado.com" class="" target="_blank" rel="noopener"><span class="nav-full">Latte City &#8599;</span><span class="nav-short">Cafés &#8599;</span></a><a href="/#downloads" class=""><span class="nav-full">Downloads</span><span class="nav-short">Shop</span></a></nav>
+    <nav class="nav-links"><a href="/" class="active"><span class="nav-full">Studio</span><span class="nav-short">Studio</span></a><a href="/tokyo" class=""><span class="nav-full">Tokyo 32</span><span class="nav-short">Tokyo</span></a><a href="/bangkok" class=""><span class="nav-full">Bangkok 27</span><span class="nav-short">Bangkok</span></a><a href="https://cafe.ejmercado.com" class="" target="_blank" rel="noopener"><span class="nav-full">Latte City &#8599;</span><span class="nav-short">Cafés &#8599;</span></a><a href="/#downloads" class=""><span class="nav-full">Downloads</span><span class="nav-short">Shop</span></a></nav>
   </div>
 </header>
+<section class="studio-hero"><div class="wrap">
+<div class="studio-hero-head">
+  <div>
+    <div class="mono" style="font-size:11.5px;color:#e2a45b;text-transform:uppercase;letter-spacing:0.1em;">Live Interactive · 6-Step Photo Edit</div>
+    <h1>How I edit a Tokyo night street photo.</h1>
+  </div>
+  <a class="text-link" style="color:#e2a45b;" href="/p/tokyo-night-edit">Open full post &rarr;</a>
+</div>
+<div class="studio-stage" id="heroStage">
+  <img class="hero-step-img" data-hsimg="0" src="/media/edit-steps/step-00.jpg" alt="00 Raw"><img class="hero-step-img" data-hsimg="1" src="/media/edit-steps/step-01.jpg" alt="01 Crop"><img class="hero-step-img" data-hsimg="2" src="/media/edit-steps/step-02.jpg" alt="02 WB"><img class="hero-step-img" data-hsimg="3" src="/media/edit-steps/step-03.jpg" alt="03 Mask"><img class="hero-step-img" data-hsimg="4" src="/media/edit-steps/step-04.jpg" alt="04 Darken"><img class="hero-step-img" data-hsimg="5" src="/media/edit-steps/step-05.jpg" alt="05 Film"><img class="hero-step-img active" data-hsimg="6" src="/media/edit-steps/step-06.jpg" alt="06 Final">
+</div>
+<div class="studio-controls">
+  <p id="heroDesc" style="margin:0;font-size:14px;color:#b8b3aa;">Final micro-contrast and subtle grain pass.</p>
+  <div class="studio-pills" id="heroPills">
+    <button class="studio-pill" type="button" data-hs="0">00 Raw</button><button class="studio-pill" type="button" data-hs="1">01 Crop</button><button class="studio-pill" type="button" data-hs="2">02 WB</button><button class="studio-pill" type="button" data-hs="3">03 Mask</button><button class="studio-pill" type="button" data-hs="4">04 Darken</button><button class="studio-pill" type="button" data-hs="5">05 Film</button><button class="studio-pill active" type="button" data-hs="6">06 Final</button>
+    <button class="studio-pill" type="button" id="heroHold">Hold Raw</button>
+  </div>
+</div>
+</div></section>
 <main class="wrap">
 
-<section class="home-lead">
-  <h1>Field Notes</h1>
-  <p class="lead" style="margin:6px 0 0;">26 interactive guides, photo essays, and tools from Tokyo &amp; Bangkok.</p>
-</section>
-
-<div class="zone-head first">
-  <h2>Start Here</h2>
-  <span class="zone-tag free">Featured Interactive</span>
-</div>
-<div class="free-grid">
-  
-  <a class="story-card" href="/p/tokyo-in-the-rain">
-    <div class="story-media"><img src="/media/series/rain/rain-01.jpg" alt="Tokyo in the Rain" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title">Tokyo in the Rain</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>Photo Essays · Lightbox</span></div>
-  </a>
-
-  <a class="story-card" href="/p/tokyo-night-edit">
-    <div class="story-media"><img src="/media/edit-steps/step-06.jpg" alt="How I Edit a Tokyo Night Street Photo in 6 Steps" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title">6-Step Photo Edit</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>Editing &amp; Gear · 6-Step Scrubber</span></div>
-  </a>
-
-  <a class="story-card" href="/p/tokyo-cafe-finder">
-    <div class="story-media"><img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-08-30-leaves-coffee-roasters-pic-1531-wb-6f1143ad33-480.webp" alt="Which Tokyo Café Should You Visit?" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title">Tokyo Café Finder</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>Interactive · 3-Tap Finder</span></div>
-  </a>
-
-  <a class="story-card" href="/p/guess-the-price">
-    <div class="story-media"><img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-04-wwaportal-pic-3607-wb-bd45bee54a-480.webp" alt="Guess the Latte Price: Tokyo vs. Bangkok" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title">Guess the Latte Price</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>Interactive · Mini-Game</span></div>
-  </a>
-
-</div>
-
-<div class="zone-head">
-  <h2>All 26 Posts</h2>
-  <span class="mono" style="font-size:12px;color:var(--muted);" id="postCount">26 POSTS</span>
-</div>
-
-<div class="toc-bar">
+<div class="studio-bar" id="studioBar">
   <div class="filter-inner">
-    <input class="search-in" id="postSearch" type="search" placeholder="Search 26 posts...">
     <button class="fbtn active" data-pcat="all">All (26)</button>
+    <button class="fbtn" data-pcat="play">Interactive (3)</button>
     <button class="fbtn" data-pcat="coffee">Coffee (8)</button>
     <button class="fbtn" data-pcat="photo">Photo Essays (5)</button>
     <button class="fbtn" data-pcat="craft">Editing &amp; Gear (5)</button>
     <button class="fbtn" data-pcat="trip">Trip &amp; Cost (5)</button>
-    <button class="fbtn" data-pcat="play">Interactive (3)</button>
-    <div class="view-switch" role="group" aria-label="View mode">
-      <button class="vbtn active" type="button" data-pview="index">Index</button>
-      <button class="vbtn" type="button" data-pview="grid">Grid</button>
-    </div>
+    <input class="search-in" id="postSearch" type="search" placeholder="Search stories..." style="margin-left:auto;border-radius:999px;">
+    <span class="mono" style="font-size:12px;color:var(--muted);" id="postCount">26 STORIES</span>
   </div>
 </div>
 
-<div class="toc-list" id="postIndexWrap">
+<div class="studio-grid" id="studioGrid">
   
-  <a class="toc-row post-f" href="/p/tokyo-walking-loops" data-cat="coffee" data-search="tokyo café route planner: 5 walking loops coffee route tabs 5 half-day loops with station exits and cash flags.">
-    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">01</span>
-    <img class="toc-thumb" src="/media/hero/tokyo-map.jpg" alt="" width="64" height="46" loading="lazy">
-    <div>
-      <span class="toc-title">Tokyo Café Route Planner: 5 Walking Loops</span>
-      <span class="mono" style="font-size:11px;color:var(--muted);">Coffee</span>
+  <a class="studio-card" href="/p/tokyo-in-the-rain" data-cat="photo" data-search="tokyo in the rain photo essays lightbox 6 rainy evening frames from tokyo on nikon z50 ii.">
+    <div class="studio-card-media">
+      <img src="/media/series/rain/rain-01.jpg" alt="Tokyo in the Rain" loading="lazy">
     </div>
-    <span class="toc-hook">5 half-day loops with station exits and cash flags.</span>
-    <span class="fmt">Route Tabs</span>
-    <span class="toc-arr">&rarr;</span>
-  </a>
-
-  <a class="toc-row post-f" href="/p/viral-tokyo-cafes" data-cat="coffee" data-search="are viral tokyo cafés worth the queue? coffee comparator leaves (¥1,800) vs. glitch (¥7,500) vs. kakeru (¥10,000).">
-    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">02</span>
-    <img class="toc-thumb" src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1642-wb-a39c23b1c0.jpg" alt="" width="64" height="46" loading="lazy">
-    <div>
-      <span class="toc-title">Are Viral Tokyo Cafés Worth the Queue?</span>
-      <span class="mono" style="font-size:11px;color:var(--muted);">Coffee</span>
+    <div class="studio-card-body">
+      <div class="studio-card-meta">
+        <span>Photo Essays · Lightbox</span>
+        <span style="color:var(--muted);">09</span>
+      </div>
+      <div class="studio-card-head">
+        <h3 class="studio-card-title">Tokyo in the Rain</h3>
+        <span class="story-arrow">&rarr;</span>
+      </div>
+      <p class="studio-card-hook">6 rainy evening frames from Tokyo on Nikon Z50 II.</p>
     </div>
-    <span class="toc-hook">Leaves (¥1,800) vs. Glitch (¥7,500) vs. Kakeru (¥10,000).</span>
-    <span class="fmt">Comparator</span>
-    <span class="toc-arr">&rarr;</span>
   </a>
 
-  <a class="toc-row post-f" href="/p/tokyo-cafe-mistakes" data-cat="coffee" data-search="7 tokyo coffee mistakes to avoid coffee checklist seating limits, hours, perfume, and bean questions.">
-    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">03</span>
-    <img class="toc-thumb" src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1365-wb-8874d66df9.jpg" alt="" width="64" height="46" loading="lazy">
-    <div>
-      <span class="toc-title">7 Tokyo Coffee Mistakes to Avoid</span>
-      <span class="mono" style="font-size:11px;color:var(--muted);">Coffee</span>
+  <a class="studio-card" href="/p/tokyo-night-edit" data-cat="craft" data-search="how i edit a tokyo night street photo in 6 steps editing &amp; gear 6-step scrubber scrub from straight-off-camera raw to final film look.">
+    <div class="studio-card-media">
+      <img src="/media/edit-steps/step-06.jpg" alt="How I Edit a Tokyo Night Street Photo in 6 Steps" loading="lazy">
     </div>
-    <span class="toc-hook">Seating limits, hours, perfume, and bean questions.</span>
-    <span class="fmt">Checklist</span>
-    <span class="toc-arr">&rarr;</span>
-  </a>
-
-  <a class="toc-row post-f" href="/p/tokyo-vs-bangkok-coffee" data-cat="coffee" data-search="tokyo vs. bangkok: 51-cup data breakdown coffee data switcher prices, top-pick rates, and laptop seats across 59 stops.">
-    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">04</span>
-    <img class="toc-thumb" src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1531-wb-9290f9f401.jpg" alt="" width="64" height="46" loading="lazy">
-    <div>
-      <span class="toc-title">Tokyo vs. Bangkok: 51-Cup Data Breakdown</span>
-      <span class="mono" style="font-size:11px;color:var(--muted);">Coffee</span>
+    <div class="studio-card-body">
+      <div class="studio-card-meta">
+        <span>Editing &amp; Gear · 6-Step Scrubber</span>
+        <span style="color:var(--muted);">14</span>
+      </div>
+      <div class="studio-card-head">
+        <h3 class="studio-card-title">How I Edit a Tokyo Night Street Photo in 6 Steps</h3>
+        <span class="story-arrow">&rarr;</span>
+      </div>
+      <p class="studio-card-hook">Scrub from straight-off-camera RAW to final film look.</p>
     </div>
-    <span class="toc-hook">Prices, top-pick rates, and laptop seats across 59 stops.</span>
-    <span class="fmt">Data Switcher</span>
-    <span class="toc-arr">&rarr;</span>
   </a>
 
-  <a class="toc-row post-f" href="/p/bangkok-dirty-lattes" data-cat="coffee" data-search="bangkok&#x27;s best dirty lattes &amp; light roasts coffee filter grid filter 27 bangkok stops by dirty latte, price, and tier.">
-    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">05</span>
-    <img class="toc-thumb" src="https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3607-wb-533ee3064d.jpg" alt="" width="64" height="46" loading="lazy">
-    <div>
-      <span class="toc-title">Bangkok&#x27;s Best Dirty Lattes &amp; Light Roasts</span>
-      <span class="mono" style="font-size:11px;color:var(--muted);">Coffee</span>
+  <a class="studio-card" href="/p/tokyo-cafe-finder" data-cat="play" data-search="which tokyo café should you visit? interactive 3-tap finder pick your style, budget, and area for 3 instant matches.">
+    <div class="studio-card-media cup-media">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-08-30-leaves-coffee-roasters-pic-1531-wb-6f1143ad33-480.webp" alt="Which Tokyo Café Should You Visit?" loading="lazy">
     </div>
-    <span class="toc-hook">Filter 27 Bangkok stops by dirty latte, price, and tier.</span>
-    <span class="fmt">Filter Grid</span>
-    <span class="toc-arr">&rarr;</span>
-  </a>
-
-  <a class="toc-row post-f" href="/p/laptop-cafes-asia" data-cat="coffee" data-search="where to actually work with a laptop in bangkok &amp; tokyo coffee filter list rooms with tables, wi-fi, and no 60-minute clock.">
-    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">06</span>
-    <img class="toc-thumb" src="https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3292-wb-a5c6a4c41e.jpg" alt="" width="64" height="46" loading="lazy">
-    <div>
-      <span class="toc-title">Where to Actually Work With a Laptop in Bangkok &amp; Tokyo</span>
-      <span class="mono" style="font-size:11px;color:var(--muted);">Coffee</span>
+    <div class="studio-card-body">
+      <div class="studio-card-meta">
+        <span>Interactive · 3-Tap Finder</span>
+        <span style="color:var(--muted);">24</span>
+      </div>
+      <div class="studio-card-head">
+        <h3 class="studio-card-title">Which Tokyo Café Should You Visit?</h3>
+        <span class="story-arrow">&rarr;</span>
+      </div>
+      <p class="studio-card-hook">Pick your style, budget, and area for 3 instant matches.</p>
     </div>
-    <span class="toc-hook">Rooms with tables, Wi-Fi, and no 60-minute clock.</span>
-    <span class="fmt">Filter List</span>
-    <span class="toc-arr">&rarr;</span>
   </a>
 
-  <a class="toc-row post-f" href="/p/how-to-order-coffee-tokyo" data-cat="coffee" data-search="how to order light-roast coffee in tokyo coffee phrase builder tap your roast, milk, and temp for counter phrases.">
-    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">07</span>
-    <img class="toc-thumb" src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1824-wb-a9644b1f23.jpg" alt="" width="64" height="46" loading="lazy">
-    <div>
-      <span class="toc-title">How to Order Light-Roast Coffee in Tokyo</span>
-      <span class="mono" style="font-size:11px;color:var(--muted);">Coffee</span>
+  <a class="studio-card" href="/p/guess-the-price" data-cat="play" data-search="guess the latte price: tokyo vs. bangkok interactive mini-game 12 real overhead cups. guess the receipt price.">
+    <div class="studio-card-media cup-media">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-04-wwaportal-pic-3607-wb-bd45bee54a-480.webp" alt="Guess the Latte Price: Tokyo vs. Bangkok" loading="lazy">
     </div>
-    <span class="toc-hook">Tap your roast, milk, and temp for counter phrases.</span>
-    <span class="fmt">Phrase Builder</span>
-    <span class="toc-arr">&rarr;</span>
-  </a>
-
-  <a class="toc-row post-f" href="/p/tokyo-coffee-at-home" data-cat="coffee" data-search="how tokyo changed how i make coffee at home coffee 4:6 calculator interactive 5-pour recipe calculator + 9 lessons.">
-    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">08</span>
-    <img class="toc-thumb" src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1923-wb-3ffc136152.jpg" alt="" width="64" height="46" loading="lazy">
-    <div>
-      <span class="toc-title">How Tokyo Changed How I Make Coffee at Home</span>
-      <span class="mono" style="font-size:11px;color:var(--muted);">Coffee</span>
+    <div class="studio-card-body">
+      <div class="studio-card-meta">
+        <span>Interactive · Mini-Game</span>
+        <span style="color:var(--muted);">25</span>
+      </div>
+      <div class="studio-card-head">
+        <h3 class="studio-card-title">Guess the Latte Price: Tokyo vs. Bangkok</h3>
+        <span class="story-arrow">&rarr;</span>
+      </div>
+      <p class="studio-card-hook">12 real overhead cups. Guess the receipt price.</p>
     </div>
-    <span class="toc-hook">Interactive 5-pour recipe calculator + 9 lessons.</span>
-    <span class="fmt">4:6 Calculator</span>
-    <span class="toc-arr">&rarr;</span>
   </a>
 
-  <a class="toc-row post-f" href="/p/tokyo-in-the-rain" data-cat="photo" data-search="tokyo in the rain photo essays lightbox 6 rainy evening frames from tokyo on nikon z50 ii.">
-    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">09</span>
-    <img class="toc-thumb" src="/media/series/rain/rain-01.jpg" alt="" width="64" height="46" loading="lazy">
-    <div>
-      <span class="toc-title">Tokyo in the Rain</span>
-      <span class="mono" style="font-size:11px;color:var(--muted);">Photo Essays</span>
+  <a class="studio-card" href="/p/tokyo-walking-loops" data-cat="coffee" data-search="tokyo café route planner: 5 walking loops coffee route tabs 5 half-day loops with station exits and cash flags.">
+    <div class="studio-card-media">
+      <img src="/media/hero/tokyo-map.jpg" alt="Tokyo Café Route Planner: 5 Walking Loops" loading="lazy">
     </div>
-    <span class="toc-hook">6 rainy evening frames from Tokyo on Nikon Z50 II.</span>
-    <span class="fmt">Lightbox</span>
-    <span class="toc-arr">&rarr;</span>
-  </a>
-
-  <a class="toc-row post-f" href="/p/on-their-way" data-cat="photo" data-search="on their way: tokyo commuters photo essays contact sheet 8 quiet commuter frames across stations and crossings.">
-    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">10</span>
-    <img class="toc-thumb" src="/media/series/commuters/commuters-01.jpg" alt="" width="64" height="46" loading="lazy">
-    <div>
-      <span class="toc-title">On Their Way: Tokyo Commuters</span>
-      <span class="mono" style="font-size:11px;color:var(--muted);">Photo Essays</span>
+    <div class="studio-card-body">
+      <div class="studio-card-meta">
+        <span>Coffee · Route Tabs</span>
+        <span style="color:var(--muted);">01</span>
+      </div>
+      <div class="studio-card-head">
+        <h3 class="studio-card-title">Tokyo Café Route Planner: 5 Walking Loops</h3>
+        <span class="story-arrow">&rarr;</span>
+      </div>
+      <p class="studio-card-hook">5 half-day loops with station exits and cash flags.</p>
     </div>
-    <span class="toc-hook">8 quiet commuter frames across stations and crossings.</span>
-    <span class="fmt">Contact Sheet</span>
-    <span class="toc-arr">&rarr;</span>
   </a>
 
-  <a class="toc-row post-f" href="/p/quiet-tokyo" data-cat="photo" data-search="quiet tokyo: before 9 am photo essays gallery 5 misty morning diptychs before the rush starts.">
-    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">11</span>
-    <img class="toc-thumb" src="/media/series/quiet/quiet-01.jpg" alt="" width="64" height="46" loading="lazy">
-    <div>
-      <span class="toc-title">Quiet Tokyo: Before 9 AM</span>
-      <span class="mono" style="font-size:11px;color:var(--muted);">Photo Essays</span>
+  <a class="studio-card" href="/p/viral-tokyo-cafes" data-cat="coffee" data-search="are viral tokyo cafés worth the queue? coffee comparator leaves (¥1,800) vs. glitch (¥7,500) vs. kakeru (¥10,000).">
+    <div class="studio-card-media">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1642-wb-a39c23b1c0.jpg" alt="Are Viral Tokyo Cafés Worth the Queue?" loading="lazy">
     </div>
-    <span class="toc-hook">5 misty morning diptychs before the rush starts.</span>
-    <span class="fmt">Gallery</span>
-    <span class="toc-arr">&rarr;</span>
-  </a>
-
-  <a class="toc-row post-f" href="/p/bangkok-between-showers" data-cat="photo" data-search="bangkok between showers photo essays photo set rainy streets, warm wood roasteries, and stainless trays.">
-    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">12</span>
-    <img class="toc-thumb" src="/media/hero/bangkok-rain.jpg" alt="" width="64" height="46" loading="lazy">
-    <div>
-      <span class="toc-title">Bangkok Between Showers</span>
-      <span class="mono" style="font-size:11px;color:var(--muted);">Photo Essays</span>
+    <div class="studio-card-body">
+      <div class="studio-card-meta">
+        <span>Coffee · Comparator</span>
+        <span style="color:var(--muted);">02</span>
+      </div>
+      <div class="studio-card-head">
+        <h3 class="studio-card-title">Are Viral Tokyo Cafés Worth the Queue?</h3>
+        <span class="story-arrow">&rarr;</span>
+      </div>
+      <p class="studio-card-hook">Leaves (¥1,800) vs. Glitch (¥7,500) vs. Kakeru (¥10,000).</p>
     </div>
-    <span class="toc-hook">Rainy streets, warm wood roasteries, and stainless trays.</span>
-    <span class="fmt">Photo Set</span>
-    <span class="toc-arr">&rarr;</span>
   </a>
 
-  <a class="toc-row post-f" href="/p/one-lens-z50ii" data-cat="photo" data-search="12 frames on the nikon z50 ii photo essays frame inspector click any frame for neighborhood and shooting notes.">
-    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">13</span>
-    <img class="toc-thumb" src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1976-wb-c700ef5421.jpg" alt="" width="64" height="46" loading="lazy">
-    <div>
-      <span class="toc-title">12 Frames on the Nikon Z50 II</span>
-      <span class="mono" style="font-size:11px;color:var(--muted);">Photo Essays</span>
+  <a class="studio-card" href="/p/tokyo-cafe-mistakes" data-cat="coffee" data-search="7 tokyo coffee mistakes to avoid coffee checklist seating limits, hours, perfume, and bean questions.">
+    <div class="studio-card-media">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1365-wb-8874d66df9.jpg" alt="7 Tokyo Coffee Mistakes to Avoid" loading="lazy">
     </div>
-    <span class="toc-hook">Click any frame for neighborhood and shooting notes.</span>
-    <span class="fmt">Frame Inspector</span>
-    <span class="toc-arr">&rarr;</span>
-  </a>
-
-  <a class="toc-row post-f" href="/p/tokyo-night-edit" data-cat="craft" data-search="how i edit a tokyo night street photo in 6 steps editing &amp; gear 6-step scrubber scrub from straight-off-camera raw to final film look.">
-    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">14</span>
-    <img class="toc-thumb" src="/media/edit-steps/step-06.jpg" alt="" width="64" height="46" loading="lazy">
-    <div>
-      <span class="toc-title">How I Edit a Tokyo Night Street Photo in 6 Steps</span>
-      <span class="mono" style="font-size:11px;color:var(--muted);">Editing &amp; Gear</span>
+    <div class="studio-card-body">
+      <div class="studio-card-meta">
+        <span>Coffee · Checklist</span>
+        <span style="color:var(--muted);">03</span>
+      </div>
+      <div class="studio-card-head">
+        <h3 class="studio-card-title">7 Tokyo Coffee Mistakes to Avoid</h3>
+        <span class="story-arrow">&rarr;</span>
+      </div>
+      <p class="studio-card-hook">Seating limits, hours, perfume, and bean questions.</p>
     </div>
-    <span class="toc-hook">Scrub from straight-off-camera RAW to final film look.</span>
-    <span class="fmt">6-Step Scrubber</span>
-    <span class="toc-arr">&rarr;</span>
   </a>
 
-  <a class="toc-row post-f" href="/p/z50ii-vs-pocket4p" data-cat="craft" data-search="nikon z50 ii vs. dji osmo pocket 4 pro editing &amp; gear scenario toggle which camera i reach for in 4 real travel situations.">
-    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">15</span>
-    <img class="toc-thumb" src="/media/luts/pocket4p_after.jpg" alt="" width="64" height="46" loading="lazy">
-    <div>
-      <span class="toc-title">Nikon Z50 II vs. DJI Osmo Pocket 4 Pro</span>
-      <span class="mono" style="font-size:11px;color:var(--muted);">Editing &amp; Gear</span>
+  <a class="studio-card" href="/p/tokyo-vs-bangkok-coffee" data-cat="coffee" data-search="tokyo vs. bangkok: 51-cup data breakdown coffee data switcher prices, top-pick rates, and laptop seats across 59 stops.">
+    <div class="studio-card-media">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1531-wb-9290f9f401.jpg" alt="Tokyo vs. Bangkok: 51-Cup Data Breakdown" loading="lazy">
     </div>
-    <span class="toc-hook">Which camera I reach for in 4 real travel situations.</span>
-    <span class="fmt">Scenario Toggle</span>
-    <span class="toc-arr">&rarr;</span>
-  </a>
-
-  <a class="toc-row post-f" href="/p/white-balancing-lattes" data-cat="craft" data-search="white-balancing 58 overhead lattes without a gray card editing &amp; gear cutout toggle toggle full wooden table shots vs. clean circular cups.">
-    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">16</span>
-    <img class="toc-thumb" src="https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3707-wb-a5a2634139.jpg" alt="" width="64" height="46" loading="lazy">
-    <div>
-      <span class="toc-title">White-Balancing 58 Overhead Lattes Without a Gray Card</span>
-      <span class="mono" style="font-size:11px;color:var(--muted);">Editing &amp; Gear</span>
+    <div class="studio-card-body">
+      <div class="studio-card-meta">
+        <span>Coffee · Data Switcher</span>
+        <span style="color:var(--muted);">04</span>
+      </div>
+      <div class="studio-card-head">
+        <h3 class="studio-card-title">Tokyo vs. Bangkok: 51-Cup Data Breakdown</h3>
+        <span class="story-arrow">&rarr;</span>
+      </div>
+      <p class="studio-card-hook">Prices, top-pick rates, and laptop seats across 59 stops.</p>
     </div>
-    <span class="toc-hook">Toggle full wooden table shots vs. clean circular cups.</span>
-    <span class="fmt">Cutout Toggle</span>
-    <span class="toc-arr">&rarr;</span>
   </a>
 
-  <a class="toc-row post-f" href="/p/one-backpack-packing" data-cat="craft" data-search="one-backpack packing list (15 days) editing &amp; gear pack checklist interactive packing list for 3 m² capsule hotels.">
-    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">17</span>
-    <img class="toc-thumb" src="/media/hero/gear-kit.jpg" alt="" width="64" height="46" loading="lazy">
-    <div>
-      <span class="toc-title">One-Backpack Packing List (15 Days)</span>
-      <span class="mono" style="font-size:11px;color:var(--muted);">Editing &amp; Gear</span>
+  <a class="studio-card" href="/p/bangkok-dirty-lattes" data-cat="coffee" data-search="bangkok&#x27;s best dirty lattes &amp; light roasts coffee filter grid filter 27 bangkok stops by dirty latte, price, and tier.">
+    <div class="studio-card-media">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3607-wb-533ee3064d.jpg" alt="Bangkok&#x27;s Best Dirty Lattes &amp; Light Roasts" loading="lazy">
     </div>
-    <span class="toc-hook">Interactive packing list for 3 m² capsule hotels.</span>
-    <span class="fmt">Pack Checklist</span>
-    <span class="toc-arr">&rarr;</span>
-  </a>
-
-  <a class="toc-row post-f" href="/p/filming-solo-quietly" data-cat="craft" data-search="how i film quiet travel videos alone editing &amp; gear shot list the 6-shot minimum-viable café sequence.">
-    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">18</span>
-    <img class="toc-thumb" src="/media/luts/01_Kissaten_Warm_after.jpg" alt="" width="64" height="46" loading="lazy">
-    <div>
-      <span class="toc-title">How I Film Quiet Travel Videos Alone</span>
-      <span class="mono" style="font-size:11px;color:var(--muted);">Editing &amp; Gear</span>
+    <div class="studio-card-body">
+      <div class="studio-card-meta">
+        <span>Coffee · Filter Grid</span>
+        <span style="color:var(--muted);">05</span>
+      </div>
+      <div class="studio-card-head">
+        <h3 class="studio-card-title">Bangkok&#x27;s Best Dirty Lattes &amp; Light Roasts</h3>
+        <span class="story-arrow">&rarr;</span>
+      </div>
+      <p class="studio-card-hook">Filter 27 Bangkok stops by dirty latte, price, and tier.</p>
     </div>
-    <span class="toc-hook">The 6-shot minimum-viable café sequence.</span>
-    <span class="fmt">Shot List</span>
-    <span class="toc-arr">&rarr;</span>
   </a>
 
-  <a class="toc-row post-f" href="/p/tokyo-capsule-hotels" data-cat="trip" data-search="3 tokyo capsule hotels ranked after 15 nights trip &amp; cost matcher resol asakusa vs. first cabin ichigaya vs. millennials.">
-    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">19</span>
-    <img class="toc-thumb" src="/media/hero/tokyo-night.jpg" alt="" width="64" height="46" loading="lazy">
-    <div>
-      <span class="toc-title">3 Tokyo Capsule Hotels Ranked After 15 Nights</span>
-      <span class="mono" style="font-size:11px;color:var(--muted);">Trip &amp; Cost</span>
+  <a class="studio-card" href="/p/laptop-cafes-asia" data-cat="coffee" data-search="where to actually work with a laptop in bangkok &amp; tokyo coffee filter list rooms with tables, wi-fi, and no 60-minute clock.">
+    <div class="studio-card-media">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3292-wb-a5c6a4c41e.jpg" alt="Where to Actually Work With a Laptop in Bangkok &amp; Tokyo" loading="lazy">
     </div>
-    <span class="toc-hook">Resol Asakusa vs. First Cabin Ichigaya vs. Millennials.</span>
-    <span class="fmt">Matcher</span>
-    <span class="toc-arr">&rarr;</span>
-  </a>
-
-  <a class="toc-row post-f" href="/p/japan-budget-calculator" data-cat="trip" data-search="2 weeks in japan budget estimator trip &amp; cost calculator adjust nights, hotel tier, and cafés from my $2,300 trip.">
-    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">20</span>
-    <img class="toc-thumb" src="/media/hero/japan-cost.jpg" alt="" width="64" height="46" loading="lazy">
-    <div>
-      <span class="toc-title">2 Weeks in Japan Budget Estimator</span>
-      <span class="mono" style="font-size:11px;color:var(--muted);">Trip &amp; Cost</span>
+    <div class="studio-card-body">
+      <div class="studio-card-meta">
+        <span>Coffee · Filter List</span>
+        <span style="color:var(--muted);">06</span>
+      </div>
+      <div class="studio-card-head">
+        <h3 class="studio-card-title">Where to Actually Work With a Laptop in Bangkok &amp; Tokyo</h3>
+        <span class="story-arrow">&rarr;</span>
+      </div>
+      <p class="studio-card-hook">Rooms with tables, Wi-Fi, and no 60-minute clock.</p>
     </div>
-    <span class="toc-hook">Adjust nights, hotel tier, and cafés from my $2,300 trip.</span>
-    <span class="fmt">Calculator</span>
-    <span class="toc-arr">&rarr;</span>
   </a>
 
-  <a class="toc-row post-f" href="/p/tokyo-15-day-log" data-cat="trip" data-search="15 days in tokyo: day-by-day trip log trip &amp; cost timeline aug 28 to sep 11: stops, transfers, and what went wrong.">
-    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">21</span>
-    <img class="toc-thumb" src="/media/series/commuters/commuters-02.jpg" alt="" width="64" height="46" loading="lazy">
-    <div>
-      <span class="toc-title">15 Days in Tokyo: Day-by-Day Trip Log</span>
-      <span class="mono" style="font-size:11px;color:var(--muted);">Trip &amp; Cost</span>
+  <a class="studio-card" href="/p/how-to-order-coffee-tokyo" data-cat="coffee" data-search="how to order light-roast coffee in tokyo coffee phrase builder tap your roast, milk, and temp for counter phrases.">
+    <div class="studio-card-media">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1824-wb-a9644b1f23.jpg" alt="How to Order Light-Roast Coffee in Tokyo" loading="lazy">
     </div>
-    <span class="toc-hook">Aug 28 to Sep 11: stops, transfers, and what went wrong.</span>
-    <span class="fmt">Timeline</span>
-    <span class="toc-arr">&rarr;</span>
-  </a>
-
-  <a class="toc-row post-f" href="/p/tokyo-solo-survival" data-cat="trip" data-search="first time in tokyo solo: 1-page checklist trip &amp; cost checklist esim, mobile suica, 7-bank cash, capsules, and cafés.">
-    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">22</span>
-    <img class="toc-thumb" src="/media/series/rain/rain-03.jpg" alt="" width="64" height="46" loading="lazy">
-    <div>
-      <span class="toc-title">First Time in Tokyo Solo: 1-Page Checklist</span>
-      <span class="mono" style="font-size:11px;color:var(--muted);">Trip &amp; Cost</span>
+    <div class="studio-card-body">
+      <div class="studio-card-meta">
+        <span>Coffee · Phrase Builder</span>
+        <span style="color:var(--muted);">07</span>
+      </div>
+      <div class="studio-card-head">
+        <h3 class="studio-card-title">How to Order Light-Roast Coffee in Tokyo</h3>
+        <span class="story-arrow">&rarr;</span>
+      </div>
+      <p class="studio-card-hook">Tap your roast, milk, and temp for counter phrases.</p>
     </div>
-    <span class="toc-hook">eSIM, Mobile Suica, 7-Bank cash, capsules, and cafés.</span>
-    <span class="fmt">Checklist</span>
-    <span class="toc-arr">&rarr;</span>
   </a>
 
-  <a class="toc-row post-f" href="/p/tokyo-vs-bangkok-solo" data-cat="trip" data-search="tokyo vs. bangkok for a 2-week solo trip trip &amp; cost scorecard cost, pace, transit, coffee, and working remotely.">
-    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">23</span>
-    <img class="toc-thumb" src="https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3724-wb-d79fa03093.jpg" alt="" width="64" height="46" loading="lazy">
-    <div>
-      <span class="toc-title">Tokyo vs. Bangkok for a 2-Week Solo Trip</span>
-      <span class="mono" style="font-size:11px;color:var(--muted);">Trip &amp; Cost</span>
+  <a class="studio-card" href="/p/tokyo-coffee-at-home" data-cat="coffee" data-search="how tokyo changed how i make coffee at home coffee 4:6 calculator interactive 5-pour recipe calculator + 9 lessons.">
+    <div class="studio-card-media">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1923-wb-3ffc136152.jpg" alt="How Tokyo Changed How I Make Coffee at Home" loading="lazy">
     </div>
-    <span class="toc-hook">Cost, pace, transit, coffee, and working remotely.</span>
-    <span class="fmt">Scorecard</span>
-    <span class="toc-arr">&rarr;</span>
-  </a>
-
-  <a class="toc-row post-f" href="/p/tokyo-cafe-finder" data-cat="play" data-search="which tokyo café should you visit? interactive 3-tap finder pick your style, budget, and area for 3 instant matches.">
-    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">24</span>
-    <img class="toc-thumb" src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-08-30-leaves-coffee-roasters-pic-1531-wb-6f1143ad33-480.webp" alt="" width="64" height="46" loading="lazy">
-    <div>
-      <span class="toc-title">Which Tokyo Café Should You Visit?</span>
-      <span class="mono" style="font-size:11px;color:var(--muted);">Interactive</span>
+    <div class="studio-card-body">
+      <div class="studio-card-meta">
+        <span>Coffee · 4:6 Calculator</span>
+        <span style="color:var(--muted);">08</span>
+      </div>
+      <div class="studio-card-head">
+        <h3 class="studio-card-title">How Tokyo Changed How I Make Coffee at Home</h3>
+        <span class="story-arrow">&rarr;</span>
+      </div>
+      <p class="studio-card-hook">Interactive 5-pour recipe calculator + 9 lessons.</p>
     </div>
-    <span class="toc-hook">Pick your style, budget, and area for 3 instant matches.</span>
-    <span class="fmt">3-Tap Finder</span>
-    <span class="toc-arr">&rarr;</span>
   </a>
 
-  <a class="toc-row post-f" href="/p/guess-the-price" data-cat="play" data-search="guess the latte price: tokyo vs. bangkok interactive mini-game 12 real overhead cups. guess the receipt price.">
-    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">25</span>
-    <img class="toc-thumb" src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-04-wwaportal-pic-3607-wb-bd45bee54a-480.webp" alt="" width="64" height="46" loading="lazy">
-    <div>
-      <span class="toc-title">Guess the Latte Price: Tokyo vs. Bangkok</span>
-      <span class="mono" style="font-size:11px;color:var(--muted);">Interactive</span>
+  <a class="studio-card" href="/p/on-their-way" data-cat="photo" data-search="on their way: tokyo commuters photo essays contact sheet 8 quiet commuter frames across stations and crossings.">
+    <div class="studio-card-media">
+      <img src="/media/series/commuters/commuters-01.jpg" alt="On Their Way: Tokyo Commuters" loading="lazy">
     </div>
-    <span class="toc-hook">12 real overhead cups. Guess the receipt price.</span>
-    <span class="fmt">Mini-Game</span>
-    <span class="toc-arr">&rarr;</span>
-  </a>
-
-  <a class="toc-row post-f" href="/p/saigon-2027-notebook" data-cat="play" data-search="saigon 2027 research notebook interactive draft board pre-trip working list for january 2027.">
-    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">26</span>
-    <img class="toc-thumb" src="/media/series/quiet/quiet-03.jpg" alt="" width="64" height="46" loading="lazy">
-    <div>
-      <span class="toc-title">Saigon 2027 Research Notebook</span>
-      <span class="mono" style="font-size:11px;color:var(--muted);">Interactive</span>
+    <div class="studio-card-body">
+      <div class="studio-card-meta">
+        <span>Photo Essays · Contact Sheet</span>
+        <span style="color:var(--muted);">10</span>
+      </div>
+      <div class="studio-card-head">
+        <h3 class="studio-card-title">On Their Way: Tokyo Commuters</h3>
+        <span class="story-arrow">&rarr;</span>
+      </div>
+      <p class="studio-card-hook">8 quiet commuter frames across stations and crossings.</p>
     </div>
-    <span class="toc-hook">Pre-trip working list for January 2027.</span>
-    <span class="fmt">Draft Board</span>
-    <span class="toc-arr">&rarr;</span>
   </a>
 
-</div>
-
-<div class="toc-grid" id="postGridWrap" hidden>
-  
-  <a class="story-card post-g" href="/p/tokyo-walking-loops" data-cat="coffee" data-search="tokyo café route planner: 5 walking loops coffee route tabs 5 half-day loops with station exits and cash flags.">
-    <div class="story-media"><img src="/media/hero/tokyo-map.jpg" alt="Tokyo Café Route Planner: 5 Walking Loops" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title" style="font-size:21px;">Tokyo Walking Loops</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>01 · Route Tabs</span></div>
+  <a class="studio-card" href="/p/quiet-tokyo" data-cat="photo" data-search="quiet tokyo: before 9 am photo essays gallery 5 misty morning diptychs before the rush starts.">
+    <div class="studio-card-media">
+      <img src="/media/series/quiet/quiet-01.jpg" alt="Quiet Tokyo: Before 9 AM" loading="lazy">
+    </div>
+    <div class="studio-card-body">
+      <div class="studio-card-meta">
+        <span>Photo Essays · Gallery</span>
+        <span style="color:var(--muted);">11</span>
+      </div>
+      <div class="studio-card-head">
+        <h3 class="studio-card-title">Quiet Tokyo: Before 9 AM</h3>
+        <span class="story-arrow">&rarr;</span>
+      </div>
+      <p class="studio-card-hook">5 misty morning diptychs before the rush starts.</p>
+    </div>
   </a>
 
-  <a class="story-card post-g" href="/p/viral-tokyo-cafes" data-cat="coffee" data-search="are viral tokyo cafés worth the queue? coffee comparator leaves (¥1,800) vs. glitch (¥7,500) vs. kakeru (¥10,000).">
-    <div class="story-media"><img src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1642-wb-a39c23b1c0.jpg" alt="Are Viral Tokyo Cafés Worth the Queue?" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title" style="font-size:21px;">Viral Cafés Worth It?</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>02 · Comparator</span></div>
+  <a class="studio-card" href="/p/bangkok-between-showers" data-cat="photo" data-search="bangkok between showers photo essays photo set rainy streets, warm wood roasteries, and stainless trays.">
+    <div class="studio-card-media">
+      <img src="/media/hero/bangkok-rain.jpg" alt="Bangkok Between Showers" loading="lazy">
+    </div>
+    <div class="studio-card-body">
+      <div class="studio-card-meta">
+        <span>Photo Essays · Photo Set</span>
+        <span style="color:var(--muted);">12</span>
+      </div>
+      <div class="studio-card-head">
+        <h3 class="studio-card-title">Bangkok Between Showers</h3>
+        <span class="story-arrow">&rarr;</span>
+      </div>
+      <p class="studio-card-hook">Rainy streets, warm wood roasteries, and stainless trays.</p>
+    </div>
   </a>
 
-  <a class="story-card post-g" href="/p/tokyo-cafe-mistakes" data-cat="coffee" data-search="7 tokyo coffee mistakes to avoid coffee checklist seating limits, hours, perfume, and bean questions.">
-    <div class="story-media"><img src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1365-wb-8874d66df9.jpg" alt="7 Tokyo Coffee Mistakes to Avoid" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title" style="font-size:21px;">7 Tokyo Café Mistakes</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>03 · Checklist</span></div>
+  <a class="studio-card" href="/p/one-lens-z50ii" data-cat="photo" data-search="12 frames on the nikon z50 ii photo essays frame inspector click any frame for neighborhood and shooting notes.">
+    <div class="studio-card-media">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1976-wb-c700ef5421.jpg" alt="12 Frames on the Nikon Z50 II" loading="lazy">
+    </div>
+    <div class="studio-card-body">
+      <div class="studio-card-meta">
+        <span>Photo Essays · Frame Inspector</span>
+        <span style="color:var(--muted);">13</span>
+      </div>
+      <div class="studio-card-head">
+        <h3 class="studio-card-title">12 Frames on the Nikon Z50 II</h3>
+        <span class="story-arrow">&rarr;</span>
+      </div>
+      <p class="studio-card-hook">Click any frame for neighborhood and shooting notes.</p>
+    </div>
   </a>
 
-  <a class="story-card post-g" href="/p/tokyo-vs-bangkok-coffee" data-cat="coffee" data-search="tokyo vs. bangkok: 51-cup data breakdown coffee data switcher prices, top-pick rates, and laptop seats across 59 stops.">
-    <div class="story-media"><img src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1531-wb-9290f9f401.jpg" alt="Tokyo vs. Bangkok: 51-Cup Data Breakdown" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title" style="font-size:21px;">Tokyo vs. Bangkok Data</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>04 · Data Switcher</span></div>
+  <a class="studio-card" href="/p/z50ii-vs-pocket4p" data-cat="craft" data-search="nikon z50 ii vs. dji osmo pocket 4 pro editing &amp; gear scenario toggle which camera i reach for in 4 real travel situations.">
+    <div class="studio-card-media">
+      <img src="/media/luts/pocket4p_after.jpg" alt="Nikon Z50 II vs. DJI Osmo Pocket 4 Pro" loading="lazy">
+    </div>
+    <div class="studio-card-body">
+      <div class="studio-card-meta">
+        <span>Editing &amp; Gear · Scenario Toggle</span>
+        <span style="color:var(--muted);">15</span>
+      </div>
+      <div class="studio-card-head">
+        <h3 class="studio-card-title">Nikon Z50 II vs. DJI Osmo Pocket 4 Pro</h3>
+        <span class="story-arrow">&rarr;</span>
+      </div>
+      <p class="studio-card-hook">Which camera I reach for in 4 real travel situations.</p>
+    </div>
   </a>
 
-  <a class="story-card post-g" href="/p/bangkok-dirty-lattes" data-cat="coffee" data-search="bangkok&#x27;s best dirty lattes &amp; light roasts coffee filter grid filter 27 bangkok stops by dirty latte, price, and tier.">
-    <div class="story-media"><img src="https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3607-wb-533ee3064d.jpg" alt="Bangkok&#x27;s Best Dirty Lattes &amp; Light Roasts" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title" style="font-size:21px;">Bangkok Dirty Lattes</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>05 · Filter Grid</span></div>
+  <a class="studio-card" href="/p/white-balancing-lattes" data-cat="craft" data-search="white-balancing 58 overhead lattes without a gray card editing &amp; gear cutout toggle toggle full wooden table shots vs. clean circular cups.">
+    <div class="studio-card-media">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3707-wb-a5a2634139.jpg" alt="White-Balancing 58 Overhead Lattes Without a Gray Card" loading="lazy">
+    </div>
+    <div class="studio-card-body">
+      <div class="studio-card-meta">
+        <span>Editing &amp; Gear · Cutout Toggle</span>
+        <span style="color:var(--muted);">16</span>
+      </div>
+      <div class="studio-card-head">
+        <h3 class="studio-card-title">White-Balancing 58 Overhead Lattes Without a Gray Card</h3>
+        <span class="story-arrow">&rarr;</span>
+      </div>
+      <p class="studio-card-hook">Toggle full wooden table shots vs. clean circular cups.</p>
+    </div>
   </a>
 
-  <a class="story-card post-g" href="/p/laptop-cafes-asia" data-cat="coffee" data-search="where to actually work with a laptop in bangkok &amp; tokyo coffee filter list rooms with tables, wi-fi, and no 60-minute clock.">
-    <div class="story-media"><img src="https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3292-wb-a5c6a4c41e.jpg" alt="Where to Actually Work With a Laptop in Bangkok &amp; Tokyo" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title" style="font-size:21px;">Laptop-Friendly Cafés</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>06 · Filter List</span></div>
+  <a class="studio-card" href="/p/one-backpack-packing" data-cat="craft" data-search="one-backpack packing list (15 days) editing &amp; gear pack checklist interactive packing list for 3 m² capsule hotels.">
+    <div class="studio-card-media">
+      <img src="/media/hero/gear-kit.jpg" alt="One-Backpack Packing List (15 Days)" loading="lazy">
+    </div>
+    <div class="studio-card-body">
+      <div class="studio-card-meta">
+        <span>Editing &amp; Gear · Pack Checklist</span>
+        <span style="color:var(--muted);">17</span>
+      </div>
+      <div class="studio-card-head">
+        <h3 class="studio-card-title">One-Backpack Packing List (15 Days)</h3>
+        <span class="story-arrow">&rarr;</span>
+      </div>
+      <p class="studio-card-hook">Interactive packing list for 3 m² capsule hotels.</p>
+    </div>
   </a>
 
-  <a class="story-card post-g" href="/p/how-to-order-coffee-tokyo" data-cat="coffee" data-search="how to order light-roast coffee in tokyo coffee phrase builder tap your roast, milk, and temp for counter phrases.">
-    <div class="story-media"><img src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1824-wb-a9644b1f23.jpg" alt="How to Order Light-Roast Coffee in Tokyo" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title" style="font-size:21px;">Ordering in Tokyo</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>07 · Phrase Builder</span></div>
+  <a class="studio-card" href="/p/filming-solo-quietly" data-cat="craft" data-search="how i film quiet travel videos alone editing &amp; gear shot list the 6-shot minimum-viable café sequence.">
+    <div class="studio-card-media">
+      <img src="/media/luts/01_Kissaten_Warm_after.jpg" alt="How I Film Quiet Travel Videos Alone" loading="lazy">
+    </div>
+    <div class="studio-card-body">
+      <div class="studio-card-meta">
+        <span>Editing &amp; Gear · Shot List</span>
+        <span style="color:var(--muted);">18</span>
+      </div>
+      <div class="studio-card-head">
+        <h3 class="studio-card-title">How I Film Quiet Travel Videos Alone</h3>
+        <span class="story-arrow">&rarr;</span>
+      </div>
+      <p class="studio-card-hook">The 6-shot minimum-viable café sequence.</p>
+    </div>
   </a>
 
-  <a class="story-card post-g" href="/p/tokyo-coffee-at-home" data-cat="coffee" data-search="how tokyo changed how i make coffee at home coffee 4:6 calculator interactive 5-pour recipe calculator + 9 lessons.">
-    <div class="story-media"><img src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1923-wb-3ffc136152.jpg" alt="How Tokyo Changed How I Make Coffee at Home" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title" style="font-size:21px;">Tokyo Coffee at Home</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>08 · 4:6 Calculator</span></div>
+  <a class="studio-card" href="/p/tokyo-capsule-hotels" data-cat="trip" data-search="3 tokyo capsule hotels ranked after 15 nights trip &amp; cost matcher resol asakusa vs. first cabin ichigaya vs. millennials.">
+    <div class="studio-card-media">
+      <img src="/media/hero/tokyo-night.jpg" alt="3 Tokyo Capsule Hotels Ranked After 15 Nights" loading="lazy">
+    </div>
+    <div class="studio-card-body">
+      <div class="studio-card-meta">
+        <span>Trip &amp; Cost · Matcher</span>
+        <span style="color:var(--muted);">19</span>
+      </div>
+      <div class="studio-card-head">
+        <h3 class="studio-card-title">3 Tokyo Capsule Hotels Ranked After 15 Nights</h3>
+        <span class="story-arrow">&rarr;</span>
+      </div>
+      <p class="studio-card-hook">Resol Asakusa vs. First Cabin Ichigaya vs. Millennials.</p>
+    </div>
   </a>
 
-  <a class="story-card post-g" href="/p/tokyo-in-the-rain" data-cat="photo" data-search="tokyo in the rain photo essays lightbox 6 rainy evening frames from tokyo on nikon z50 ii.">
-    <div class="story-media"><img src="/media/series/rain/rain-01.jpg" alt="Tokyo in the Rain" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title" style="font-size:21px;">Tokyo in the Rain</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>09 · Lightbox</span></div>
+  <a class="studio-card" href="/p/japan-budget-calculator" data-cat="trip" data-search="2 weeks in japan budget estimator trip &amp; cost calculator adjust nights, hotel tier, and cafés from my $2,300 trip.">
+    <div class="studio-card-media">
+      <img src="/media/hero/japan-cost.jpg" alt="2 Weeks in Japan Budget Estimator" loading="lazy">
+    </div>
+    <div class="studio-card-body">
+      <div class="studio-card-meta">
+        <span>Trip &amp; Cost · Calculator</span>
+        <span style="color:var(--muted);">20</span>
+      </div>
+      <div class="studio-card-head">
+        <h3 class="studio-card-title">2 Weeks in Japan Budget Estimator</h3>
+        <span class="story-arrow">&rarr;</span>
+      </div>
+      <p class="studio-card-hook">Adjust nights, hotel tier, and cafés from my $2,300 trip.</p>
+    </div>
   </a>
 
-  <a class="story-card post-g" href="/p/on-their-way" data-cat="photo" data-search="on their way: tokyo commuters photo essays contact sheet 8 quiet commuter frames across stations and crossings.">
-    <div class="story-media"><img src="/media/series/commuters/commuters-01.jpg" alt="On Their Way: Tokyo Commuters" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title" style="font-size:21px;">Tokyo Commuters</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>10 · Contact Sheet</span></div>
+  <a class="studio-card" href="/p/tokyo-15-day-log" data-cat="trip" data-search="15 days in tokyo: day-by-day trip log trip &amp; cost timeline aug 28 to sep 11: stops, transfers, and what went wrong.">
+    <div class="studio-card-media">
+      <img src="/media/series/commuters/commuters-02.jpg" alt="15 Days in Tokyo: Day-by-Day Trip Log" loading="lazy">
+    </div>
+    <div class="studio-card-body">
+      <div class="studio-card-meta">
+        <span>Trip &amp; Cost · Timeline</span>
+        <span style="color:var(--muted);">21</span>
+      </div>
+      <div class="studio-card-head">
+        <h3 class="studio-card-title">15 Days in Tokyo: Day-by-Day Trip Log</h3>
+        <span class="story-arrow">&rarr;</span>
+      </div>
+      <p class="studio-card-hook">Aug 28 to Sep 11: stops, transfers, and what went wrong.</p>
+    </div>
   </a>
 
-  <a class="story-card post-g" href="/p/quiet-tokyo" data-cat="photo" data-search="quiet tokyo: before 9 am photo essays gallery 5 misty morning diptychs before the rush starts.">
-    <div class="story-media"><img src="/media/series/quiet/quiet-01.jpg" alt="Quiet Tokyo: Before 9 AM" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title" style="font-size:21px;">Quiet Tokyo</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>11 · Gallery</span></div>
+  <a class="studio-card" href="/p/tokyo-solo-survival" data-cat="trip" data-search="first time in tokyo solo: 1-page checklist trip &amp; cost checklist esim, mobile suica, 7-bank cash, capsules, and cafés.">
+    <div class="studio-card-media">
+      <img src="/media/series/rain/rain-03.jpg" alt="First Time in Tokyo Solo: 1-Page Checklist" loading="lazy">
+    </div>
+    <div class="studio-card-body">
+      <div class="studio-card-meta">
+        <span>Trip &amp; Cost · Checklist</span>
+        <span style="color:var(--muted);">22</span>
+      </div>
+      <div class="studio-card-head">
+        <h3 class="studio-card-title">First Time in Tokyo Solo: 1-Page Checklist</h3>
+        <span class="story-arrow">&rarr;</span>
+      </div>
+      <p class="studio-card-hook">eSIM, Mobile Suica, 7-Bank cash, capsules, and cafés.</p>
+    </div>
   </a>
 
-  <a class="story-card post-g" href="/p/bangkok-between-showers" data-cat="photo" data-search="bangkok between showers photo essays photo set rainy streets, warm wood roasteries, and stainless trays.">
-    <div class="story-media"><img src="/media/hero/bangkok-rain.jpg" alt="Bangkok Between Showers" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title" style="font-size:21px;">Bangkok Photo Set</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>12 · Photo Set</span></div>
+  <a class="studio-card" href="/p/tokyo-vs-bangkok-solo" data-cat="trip" data-search="tokyo vs. bangkok for a 2-week solo trip trip &amp; cost scorecard cost, pace, transit, coffee, and working remotely.">
+    <div class="studio-card-media">
+      <img src="https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3724-wb-d79fa03093.jpg" alt="Tokyo vs. Bangkok for a 2-Week Solo Trip" loading="lazy">
+    </div>
+    <div class="studio-card-body">
+      <div class="studio-card-meta">
+        <span>Trip &amp; Cost · Scorecard</span>
+        <span style="color:var(--muted);">23</span>
+      </div>
+      <div class="studio-card-head">
+        <h3 class="studio-card-title">Tokyo vs. Bangkok for a 2-Week Solo Trip</h3>
+        <span class="story-arrow">&rarr;</span>
+      </div>
+      <p class="studio-card-hook">Cost, pace, transit, coffee, and working remotely.</p>
+    </div>
   </a>
 
-  <a class="story-card post-g" href="/p/one-lens-z50ii" data-cat="photo" data-search="12 frames on the nikon z50 ii photo essays frame inspector click any frame for neighborhood and shooting notes.">
-    <div class="story-media"><img src="https://cafe-haus-ejm.b-cdn.net/media/photos/tokyo-1976-wb-c700ef5421.jpg" alt="12 Frames on the Nikon Z50 II" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title" style="font-size:21px;">12 Frames on Z50 II</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>13 · Frame Inspector</span></div>
-  </a>
-
-  <a class="story-card post-g" href="/p/tokyo-night-edit" data-cat="craft" data-search="how i edit a tokyo night street photo in 6 steps editing &amp; gear 6-step scrubber scrub from straight-off-camera raw to final film look.">
-    <div class="story-media"><img src="/media/edit-steps/step-06.jpg" alt="How I Edit a Tokyo Night Street Photo in 6 Steps" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title" style="font-size:21px;">6-Step Photo Edit</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>14 · 6-Step Scrubber</span></div>
-  </a>
-
-  <a class="story-card post-g" href="/p/z50ii-vs-pocket4p" data-cat="craft" data-search="nikon z50 ii vs. dji osmo pocket 4 pro editing &amp; gear scenario toggle which camera i reach for in 4 real travel situations.">
-    <div class="story-media"><img src="/media/luts/pocket4p_after.jpg" alt="Nikon Z50 II vs. DJI Osmo Pocket 4 Pro" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title" style="font-size:21px;">Z50 II vs. Pocket 4P</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>15 · Scenario Toggle</span></div>
-  </a>
-
-  <a class="story-card post-g" href="/p/white-balancing-lattes" data-cat="craft" data-search="white-balancing 58 overhead lattes without a gray card editing &amp; gear cutout toggle toggle full wooden table shots vs. clean circular cups.">
-    <div class="story-media"><img src="https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3707-wb-a5a2634139.jpg" alt="White-Balancing 58 Overhead Lattes Without a Gray Card" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title" style="font-size:21px;">White-Balancing Lattes</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>16 · Cutout Toggle</span></div>
-  </a>
-
-  <a class="story-card post-g" href="/p/one-backpack-packing" data-cat="craft" data-search="one-backpack packing list (15 days) editing &amp; gear pack checklist interactive packing list for 3 m² capsule hotels.">
-    <div class="story-media"><img src="/media/hero/gear-kit.jpg" alt="One-Backpack Packing List (15 Days)" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title" style="font-size:21px;">One-Backpack Checklist</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>17 · Pack Checklist</span></div>
-  </a>
-
-  <a class="story-card post-g" href="/p/filming-solo-quietly" data-cat="craft" data-search="how i film quiet travel videos alone editing &amp; gear shot list the 6-shot minimum-viable café sequence.">
-    <div class="story-media"><img src="/media/luts/01_Kissaten_Warm_after.jpg" alt="How I Film Quiet Travel Videos Alone" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title" style="font-size:21px;">Filming Solo Quietly</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>18 · Shot List</span></div>
-  </a>
-
-  <a class="story-card post-g" href="/p/tokyo-capsule-hotels" data-cat="trip" data-search="3 tokyo capsule hotels ranked after 15 nights trip &amp; cost matcher resol asakusa vs. first cabin ichigaya vs. millennials.">
-    <div class="story-media"><img src="/media/hero/tokyo-night.jpg" alt="3 Tokyo Capsule Hotels Ranked After 15 Nights" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title" style="font-size:21px;">3 Capsule Hotels</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>19 · Matcher</span></div>
-  </a>
-
-  <a class="story-card post-g" href="/p/japan-budget-calculator" data-cat="trip" data-search="2 weeks in japan budget estimator trip &amp; cost calculator adjust nights, hotel tier, and cafés from my $2,300 trip.">
-    <div class="story-media"><img src="/media/hero/japan-cost.jpg" alt="2 Weeks in Japan Budget Estimator" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title" style="font-size:21px;">Japan Cost Calculator</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>20 · Calculator</span></div>
-  </a>
-
-  <a class="story-card post-g" href="/p/tokyo-15-day-log" data-cat="trip" data-search="15 days in tokyo: day-by-day trip log trip &amp; cost timeline aug 28 to sep 11: stops, transfers, and what went wrong.">
-    <div class="story-media"><img src="/media/series/commuters/commuters-02.jpg" alt="15 Days in Tokyo: Day-by-Day Trip Log" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title" style="font-size:21px;">15-Day Tokyo Log</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>21 · Timeline</span></div>
-  </a>
-
-  <a class="story-card post-g" href="/p/tokyo-solo-survival" data-cat="trip" data-search="first time in tokyo solo: 1-page checklist trip &amp; cost checklist esim, mobile suica, 7-bank cash, capsules, and cafés.">
-    <div class="story-media"><img src="/media/series/rain/rain-03.jpg" alt="First Time in Tokyo Solo: 1-Page Checklist" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title" style="font-size:21px;">Tokyo Solo Survival</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>22 · Checklist</span></div>
-  </a>
-
-  <a class="story-card post-g" href="/p/tokyo-vs-bangkok-solo" data-cat="trip" data-search="tokyo vs. bangkok for a 2-week solo trip trip &amp; cost scorecard cost, pace, transit, coffee, and working remotely.">
-    <div class="story-media"><img src="https://cafe-haus-ejm.b-cdn.net/media/photos/bangkok-3724-wb-d79fa03093.jpg" alt="Tokyo vs. Bangkok for a 2-Week Solo Trip" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title" style="font-size:21px;">Tokyo vs. Bangkok Trip</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>23 · Scorecard</span></div>
-  </a>
-
-  <a class="story-card post-g" href="/p/tokyo-cafe-finder" data-cat="play" data-search="which tokyo café should you visit? interactive 3-tap finder pick your style, budget, and area for 3 instant matches.">
-    <div class="story-media"><img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-08-30-leaves-coffee-roasters-pic-1531-wb-6f1143ad33-480.webp" alt="Which Tokyo Café Should You Visit?" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title" style="font-size:21px;">Tokyo Café Finder</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>24 · 3-Tap Finder</span></div>
-  </a>
-
-  <a class="story-card post-g" href="/p/guess-the-price" data-cat="play" data-search="guess the latte price: tokyo vs. bangkok interactive mini-game 12 real overhead cups. guess the receipt price.">
-    <div class="story-media"><img src="https://cafe-haus-ejm.b-cdn.net/media/cards/2026-10-04-wwaportal-pic-3607-wb-bd45bee54a-480.webp" alt="Guess the Latte Price: Tokyo vs. Bangkok" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title" style="font-size:21px;">Guess the Latte Price</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>25 · Mini-Game</span></div>
-  </a>
-
-  <a class="story-card post-g" href="/p/saigon-2027-notebook" data-cat="play" data-search="saigon 2027 research notebook interactive draft board pre-trip working list for january 2027.">
-    <div class="story-media"><img src="/media/series/quiet/quiet-03.jpg" alt="Saigon 2027 Research Notebook" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title" style="font-size:21px;">Saigon 2027 Notebook</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>26 · Draft Board</span></div>
+  <a class="studio-card" href="/p/saigon-2027-notebook" data-cat="play" data-search="saigon 2027 research notebook interactive draft board pre-trip working list for january 2027.">
+    <div class="studio-card-media">
+      <img src="/media/series/quiet/quiet-03.jpg" alt="Saigon 2027 Research Notebook" loading="lazy">
+    </div>
+    <div class="studio-card-body">
+      <div class="studio-card-meta">
+        <span>Interactive · Draft Board</span>
+        <span style="color:var(--muted);">26</span>
+      </div>
+      <div class="studio-card-head">
+        <h3 class="studio-card-title">Saigon 2027 Research Notebook</h3>
+        <span class="story-arrow">&rarr;</span>
+      </div>
+      <p class="studio-card-hook">Pre-trip working list for January 2027.</p>
+    </div>
   </a>
 
 </div>
@@ -1977,40 +2045,42 @@ body.dark-page footer.site-foot {
 
 <script>
 (function(){
-  var rows = Array.from(document.querySelectorAll('#postIndexWrap .post-f'));
-  var cards = Array.from(document.querySelectorAll('#postGridWrap .post-g'));
-  var btns = Array.from(document.querySelectorAll('[data-pcat]'));
-  var vbtns = Array.from(document.querySelectorAll('[data-pview]'));
+  var notes = ["Straight off Nikon Z50 II before cropping or balancing.", "Straightened verticals and tightened framing on the corner.", "Cooled warm sodium streetlights to clean neutral night tones.", "Isolated sky and wet asphalt for controlled contrast.", "Pulled down sky and road so lit windows stand out.", "Added film curve, muted greens, and gentle highlight roll-off.", "Final micro-contrast and subtle grain pass."];
+  var hImgs = Array.from(document.querySelectorAll('#heroStage .hero-step-img'));
+  var hPills = Array.from(document.querySelectorAll('#heroPills [data-hs]'));
+  var hDesc = document.getElementById('heroDesc');
+  var hHold = document.getElementById('heroHold');
+  var hCur = 6;
+  function setStep(i){
+    hCur = Math.max(0, Math.min(6, i));
+    hPills.forEach(function(p){ p.classList.toggle('active', Number(p.dataset.hs) === hCur); });
+    hImgs.forEach(function(im){ im.classList.toggle('active', Number(im.dataset.hsimg) === hCur); });
+    hDesc.textContent = notes[hCur];
+  }
+  hPills.forEach(function(p){ p.addEventListener('click', function(){ setStep(Number(p.dataset.hs)); }); });
+  hHold.addEventListener('pointerdown', function(){ hImgs.forEach(function(im){ im.classList.toggle('active', im.dataset.hsimg === '0'); }); });
+  ['pointerup','pointerleave','pointercancel'].forEach(function(ev){ hHold.addEventListener(ev, function(){ setStep(hCur); }); });
+
+  var cards = Array.from(document.querySelectorAll('#studioGrid .studio-card'));
+  var btns = Array.from(document.querySelectorAll('#studioBar [data-pcat]'));
   var search = document.getElementById('postSearch');
   var cnt = document.getElementById('postCount');
-  var idxWrap = document.getElementById('postIndexWrap');
-  var gridWrap = document.getElementById('postGridWrap');
   var cat = 'all';
-
   function apply(){
     var q = (search.value || '').trim().toLowerCase();
     var shown = 0;
-    rows.forEach(function(r, i){
-      var ok = (cat === 'all' || r.dataset.cat === cat) && (!q || r.dataset.search.indexOf(q) !== -1);
-      r.style.display = ok ? '' : 'none';
-      cards[i].style.display = ok ? '' : 'none';
+    cards.forEach(function(c){
+      var ok = (cat === 'all' || c.dataset.cat === cat) && (!q || c.dataset.search.indexOf(q) !== -1);
+      c.style.display = ok ? '' : 'none';
       if (ok) shown++;
     });
-    cnt.textContent = shown + ' POSTS';
+    cnt.textContent = shown + (shown === 1 ? ' STORY' : ' STORIES');
   }
   btns.forEach(function(b){
     b.addEventListener('click', function(){
       cat = b.dataset.pcat;
       btns.forEach(function(x){ x.classList.toggle('active', x === b); });
       apply();
-    });
-  });
-  vbtns.forEach(function(v){
-    v.addEventListener('click', function(){
-      vbtns.forEach(function(x){ x.classList.toggle('active', x === v); });
-      var isGrid = v.dataset.pview === 'grid';
-      idxWrap.hidden = isGrid;
-      gridWrap.hidden = !isGrid;
     });
   });
   search.addEventListener('input', apply);

@@ -29,18 +29,18 @@ LUT_ITEMS = [
 
 CSS = """
 :root {
-  --bg: #f5f2eb;
+  --bg: #f8f7f4;
   --surface: #ffffff;
-  --recess: #ede9df;
+  --recess: #ece8df;
   --ink: #141210;
   --muted: #4a453e;
-  --line: #d8d2c6;
+  --line: #e2ddd3;
   --accent: #8b4f2b;
   --accent-ink: #faf8f4;
   --cash: #963428;
-  --dark-bg: #0d0d0e;
-  --dark-surface: #161619;
-  --dark-line: #27272c;
+  --dark-bg: #121214;
+  --dark-surface: #1b1b1f;
+  --dark-line: #2a2a31;
   --dark-ink: #f4f2ee;
   --dark-muted: #b8b3aa;
   --amber: #e2a45b;
@@ -73,14 +73,17 @@ header.site-head {
   position: sticky;
   top: 0;
   z-index: 30;
-  background: rgba(245, 242, 235, 0.94);
+  background: rgba(248, 247, 244, 0.94);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid var(--line);
 }
-body.dark-page header.site-head {
-  background: rgba(13, 13, 14, 0.94);
+body.dark-page header.site-head, header.site-head.studio-head {
+  background: rgba(18, 18, 20, 0.95);
   border-bottom-color: var(--dark-line);
+  color: var(--dark-ink);
 }
+header.site-head.studio-head .nav-links { color: var(--dark-muted); }
+header.site-head.studio-head .nav-links a.active { color: var(--dark-ink); }
 .nav-row {
   display: flex;
   align-items: center;
@@ -463,48 +466,170 @@ body.dark-page .stat-lbl { color: var(--dark-muted); }
   font-size: 12px;
   color: var(--muted);
 }
-.toc-bar {
+.studio-hero {
+  background: var(--dark-bg);
+  color: var(--dark-ink);
+  padding: 22px 0 36px;
+  border-bottom: 1px solid var(--dark-line);
+}
+.studio-hero-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 16px;
+}
+.studio-hero-head h1 {
+  font-size: clamp(28px, 3.8vw, 44px);
+  margin: 4px 0 0;
+  color: var(--dark-ink);
+}
+.studio-stage {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  max-height: 62svh;
+  background: #000000;
+  overflow: hidden;
+  border: 1px solid var(--dark-line);
+  border-radius: 4px;
+}
+.hero-step-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  opacity: 0;
+  transition: opacity 0.12s linear;
+}
+.hero-step-img.active { opacity: 1; }
+.studio-controls {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+}
+.studio-pills { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
+.studio-pill {
+  border: 1px solid #33333b;
+  background: var(--dark-surface);
+  color: #c7c2b9;
+  padding: 7px 12px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  border-radius: 999px;
+  cursor: pointer;
+}
+.studio-pill.active {
+  background: var(--amber);
+  color: #121214;
+  border-color: var(--amber);
+  font-weight: 600;
+}
+.studio-bar {
   position: sticky;
   top: 56px;
   z-index: 20;
-  background: rgba(245, 242, 235, 0.96);
+  background: rgba(248, 247, 244, 0.96);
   backdrop-filter: blur(8px);
-  border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
-  padding: 10px 0;
-  margin: 18px 0 18px;
+  padding: 14px 0;
+  margin: 18px 0 26px;
 }
-.toc-list { border-top: 1px solid var(--line); }
-.toc-row {
+.studio-grid {
   display: grid;
-  grid-template-columns: 32px 64px 1.35fr 1.25fr auto 20px;
-  gap: 14px;
-  align-items: center;
-  padding: 12px 10px;
-  border-bottom: 1px solid var(--line);
+  grid-template-columns: repeat(2, 1fr);
+  gap: 28px;
+}
+.studio-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  overflow: hidden;
+  box-shadow: 0 1px 3px rgba(18, 18, 20, 0.04);
   text-decoration: none;
   color: inherit;
-  transition: background-color 0.14s ease;
+  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
 }
-.toc-row:hover { opacity: 1; background: var(--surface); }
-.toc-row:hover .toc-title { text-decoration: underline; text-underline-offset: 3px; }
-.toc-row:hover .toc-arr { transform: translateX(3px); }
-.toc-thumb {
-  width: 64px;
-  height: 46px;
-  object-fit: cover;
-  border-radius: 2px;
+.studio-card:hover {
+  opacity: 1;
+  transform: translateY(-3px);
+  border-color: var(--ink);
+  box-shadow: 0 14px 28px -18px rgba(18, 18, 20, 0.32);
+}
+.studio-card-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
   background: var(--recess);
+}
+.studio-card-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   display: block;
+  transition: transform 0.45s ease;
 }
-.toc-title { font-size: 15px; font-weight: 600; display: block; line-height: 1.25; }
-.toc-hook { font-size: 13.5px; color: var(--muted); }
-.toc-arr { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--accent); transition: transform 0.14s ease; }
-.toc-grid {
+.studio-card:hover .studio-card-media img { transform: scale(1.025); }
+.studio-card-media.cup-media {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 28px 20px;
+  place-items: center;
+  padding: 8%;
 }
+.studio-card-media.cup-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.studio-card:hover .studio-card-media.cup-media img { transform: rotate(-10deg) scale(0.98); }
+.studio-card-body {
+  padding: 18px 20px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+.studio-card-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+.studio-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 10px;
+}
+.studio-card-title {
+  font-family: "Instrument Serif", Georgia, serif;
+  font-size: 27px;
+  font-weight: 400;
+  line-height: 1.12;
+  margin: 2px 0 0;
+}
+.studio-card-hook {
+  margin: 4px 0 0;
+  font-size: 14px;
+  color: var(--muted);
+}
+.studio-card:hover .studio-card-title {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.studio-card:hover .story-arrow { transform: translateX(3px); }
 .quiet-shop {
   margin-top: 56px;
   padding-top: 20px;
@@ -739,14 +864,14 @@ body.dark-page .stat-lbl { color: var(--dark-muted); }
   border-radius: 2px;
 }
 .fbtn {
-  padding: 7px 12px;
+  padding: 7px 14px;
   border: 1px solid var(--line);
   background: var(--surface);
   color: var(--ink);
   font-size: 13px;
   font-weight: 500;
   cursor: pointer;
-  border-radius: 2px;
+  border-radius: 999px;
   font-family: inherit;
 }
 .fbtn.active { background: var(--ink); color: var(--bg); border-color: var(--ink); }
@@ -1322,13 +1447,11 @@ body.dark-page footer.site-foot {
 }
 
 @media (max-width: 900px) {
-  .split-header, .cost-spread, .gear-hero, .pricing-2, .shop-grid, .vs-grid, .calc-grid { grid-template-columns: 1fr; }
+  .split-header, .cost-spread, .gear-hero, .pricing-2, .shop-grid, .vs-grid, .calc-grid, .studio-grid { grid-template-columns: 1fr; }
   .stays-grid, .dark-grid-3, .photo-band-grid { grid-template-columns: 1fr; }
-  .free-grid, .toc-grid, .wb-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .free-grid, .wb-grid, .gallery-grid { grid-template-columns: repeat(2, 1fr); gap: 16px; }
   .cup-grid, .lc-row { grid-template-columns: repeat(2, 1fr); }
   .bkk-grid { grid-template-columns: 1fr; }
-  .toc-row { grid-template-columns: 56px 1fr auto; gap: 10px; }
-  .toc-row .toc-num, .toc-row .toc-hook, .toc-row .toc-arr { display: none; }
   .index-row { grid-template-columns: 48px 1fr 94px; gap: 10px; }
   .index-row .col-hide, .index-row .index-num { display: none; }
   .spec-row { grid-template-columns: 1fr; gap: 10px; }
@@ -1337,10 +1460,11 @@ body.dark-page footer.site-foot {
   body { font-size: 15px; }
   .wrap { padding: 0 16px; }
   .home-lead { padding: 24px 0 8px; }
-  .free-grid, .toc-grid { grid-template-columns: repeat(2, 1fr); gap: 18px 14px; }
+  .free-grid { grid-template-columns: repeat(2, 1fr); gap: 18px 14px; }
   .lc-row { gap: 16px; }
   header.site-head { position: static; }
-  .toc-bar { top: 0; }
+  .studio-bar { top: 0; }
+  .studio-stage { aspect-ratio: 4 / 3; }
   .nav-row { flex-direction: column; align-items: stretch; padding: 12px 0; gap: 10px; }
   .nav-links {
     display: grid;
@@ -1360,10 +1484,10 @@ body.dark-page footer.site-foot {
 """
 
 
-def page_shell(title, desc, active, body_html, links, script_html="", dark=False, mobile_bar_html=""):
+def page_shell(title, desc, active, body_html, links, script_html="", dark=False, mobile_bar_html="", hero_html=""):
     lc_url = escape(links["socials"].get("latte-city", "https://cafe.ejmercado.com"))
     nav_items = [
-        ("/", "Journal (26)", "Journal", "home", False),
+        ("/", "Studio", "Studio", "home", False),
         ("/tokyo", "Tokyo 32", "Tokyo", "tokyo", False),
         ("/bangkok", "Bangkok 27", "Bangkok", "bangkok", False),
         (lc_url, "Latte City &#8599;", "Cafés &#8599;", "latte-city", True),
@@ -1385,6 +1509,8 @@ def page_shell(title, desc, active, body_html, links, script_html="", dark=False
     if mobile_bar_html:
         body_cls.append("has-mobile-bar")
     cls_attr = f' class="{" ".join(body_cls)}"' if body_cls else ""
+    head_cls = "site-head studio-head" if hero_html else "site-head"
+    hero_block = f'<section class="studio-hero"><div class="wrap">{hero_html}</div></section>' if hero_html else ""
     tip_cls = "btn dark-outline" if dark else "btn subtle"
     return f"""<!doctype html>
 <html lang="en">
@@ -1399,12 +1525,13 @@ def page_shell(title, desc, active, body_html, links, script_html="", dark=False
 <style>{CSS}</style>
 </head>
 <body{cls_attr}>
-<header class="site-head">
+<header class="{head_cls}">
   <div class="wrap nav-row">
     <a class="brand" href="/">Justin · Field Notes</a>
     <nav class="nav-links">{nav_html}</nav>
   </div>
 </header>
+{hero_block}
 <main class="wrap">
 {body_html}
 </main>
@@ -1452,42 +1579,70 @@ def render_cup_card(lc, subline, attrs="", extra_cls=""):
 """
 
 
-def render_home(cdn, links, latte_city, posts):
+def render_home(cdn, links, latte_city, series, posts):
     lc_site = escape(latte_city["site_url"])
     pass_url = escape(links["products"]["all-asia-pass"])
 
-    featured = [p for p in posts if p["featured"]][:4]
-    feat_cards = "".join(f"""
-  <a class="story-card" href="/p/{escape(p['slug'])}">
-    <div class="story-media"><img src="{escape(p['thumb'])}" alt="{escape(p['title'])}" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title">{escape(p['short_title'])}</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>{escape(p['category'])} · {escape(p['tag'])}</span></div>
-  </a>
-""" for p in featured)
+    edit_steps = series["edit_steps"]
+    step_meta = [
+        ("00 Raw", "Straight off Nikon Z50 II before cropping or balancing."),
+        ("01 Crop", "Straightened verticals and tightened framing on the corner."),
+        ("02 WB", "Cooled warm sodium streetlights to clean neutral night tones."),
+        ("03 Mask", "Isolated sky and wet asphalt for controlled contrast."),
+        ("04 Darken", "Pulled down sky and road so lit windows stand out."),
+        ("05 Film", "Added film curve, muted greens, and gentle highlight roll-off."),
+        ("06 Final", "Final micro-contrast and subtle grain pass."),
+    ]
+    hero_imgs = "".join(
+        f'<img class="hero-step-img{" active" if i == 6 else ""}" data-hsimg="{i}" src="{escape(src)}" alt="{escape(step_meta[i][0])}">'
+        for i, src in enumerate(edit_steps)
+    )
+    hero_pills = "".join(
+        f'<button class="studio-pill{" active" if i == 6 else ""}" type="button" data-hs="{i}">{escape(lbl)}</button>'
+        for i, (lbl, _) in enumerate(step_meta)
+    )
+    hero_html = f"""
+<div class="studio-hero-head">
+  <div>
+    <div class="mono" style="font-size:11.5px;color:#e2a45b;text-transform:uppercase;letter-spacing:0.1em;">Live Interactive · 6-Step Photo Edit</div>
+    <h1>How I edit a Tokyo night street photo.</h1>
+  </div>
+  <a class="text-link" style="color:#e2a45b;" href="/p/tokyo-night-edit">Open full post &rarr;</a>
+</div>
+<div class="studio-stage" id="heroStage">
+  {hero_imgs}
+</div>
+<div class="studio-controls">
+  <p id="heroDesc" style="margin:0;font-size:14px;color:#b8b3aa;">{escape(step_meta[6][1])}</p>
+  <div class="studio-pills" id="heroPills">
+    {hero_pills}
+    <button class="studio-pill" type="button" id="heroHold">Hold Raw</button>
+  </div>
+</div>
+"""
 
-    toc_rows = []
-    toc_grid_cards = []
-    for p in posts:
+    ordered = sorted(posts, key=lambda p: (0 if p["featured"] else 1, p["num"]))
+    studio_cards = []
+    for p in ordered:
         sblob = f"{p['title']} {p['category']} {p['tag']} {p['hook']}".lower()
-        attrs = f'data-cat="{escape(p["category_key"])}" data-search="{escape(sblob)}"'
-        toc_rows.append(f"""
-  <a class="toc-row post-f" href="/p/{escape(p['slug'])}" {attrs}>
-    <span class="mono toc-num" style="font-size:12px;color:var(--muted);">{p['num']:02d}</span>
-    <img class="toc-thumb" src="{escape(p['thumb'])}" alt="" width="64" height="46" loading="lazy">
-    <div>
-      <span class="toc-title">{escape(p['title'])}</span>
-      <span class="mono" style="font-size:11px;color:var(--muted);">{escape(p['category'])}</span>
+        is_cup = p["thumb"].endswith(".webp")
+        m_cls = "studio-card-media cup-media" if is_cup else "studio-card-media"
+        studio_cards.append(f"""
+  <a class="studio-card" href="/p/{escape(p['slug'])}" data-cat="{escape(p['category_key'])}" data-search="{escape(sblob)}">
+    <div class="{m_cls}">
+      <img src="{escape(p['thumb'])}" alt="{escape(p['title'])}" loading="lazy">
     </div>
-    <span class="toc-hook">{escape(p['hook'])}</span>
-    <span class="fmt">{escape(p['tag'])}</span>
-    <span class="toc-arr">&rarr;</span>
-  </a>
-""")
-        toc_grid_cards.append(f"""
-  <a class="story-card post-g" href="/p/{escape(p['slug'])}" {attrs}>
-    <div class="story-media"><img src="{escape(p['thumb'])}" alt="{escape(p['title'])}" loading="lazy"></div>
-    <div class="story-head"><h3 class="story-title" style="font-size:21px;">{escape(p['short_title'])}</h3><span class="story-arrow">&rarr;</span></div>
-    <div class="ico-meta"><span>{p['num']:02d} · {escape(p['tag'])}</span></div>
+    <div class="studio-card-body">
+      <div class="studio-card-meta">
+        <span>{escape(p['category'])} · {escape(p['tag'])}</span>
+        <span style="color:var(--muted);">{p['num']:02d}</span>
+      </div>
+      <div class="studio-card-head">
+        <h3 class="studio-card-title">{escape(p['title'])}</h3>
+        <span class="story-arrow">&rarr;</span>
+      </div>
+      <p class="studio-card-hook">{escape(p['hook'])}</p>
+    </div>
   </a>
 """)
 
@@ -1525,46 +1680,21 @@ def render_home(cdn, links, latte_city, posts):
 """)
 
     body = f"""
-<section class="home-lead">
-  <h1>Field Notes</h1>
-  <p class="lead" style="margin:6px 0 0;">26 interactive guides, photo essays, and tools from Tokyo &amp; Bangkok.</p>
-</section>
-
-<div class="zone-head first">
-  <h2>Start Here</h2>
-  <span class="zone-tag free">Featured Interactive</span>
-</div>
-<div class="free-grid">
-  {feat_cards}
-</div>
-
-<div class="zone-head">
-  <h2>All 26 Posts</h2>
-  <span class="mono" style="font-size:12px;color:var(--muted);" id="postCount">26 POSTS</span>
-</div>
-
-<div class="toc-bar">
+<div class="studio-bar" id="studioBar">
   <div class="filter-inner">
-    <input class="search-in" id="postSearch" type="search" placeholder="Search 26 posts...">
     <button class="fbtn active" data-pcat="all">All (26)</button>
+    <button class="fbtn" data-pcat="play">Interactive (3)</button>
     <button class="fbtn" data-pcat="coffee">Coffee (8)</button>
     <button class="fbtn" data-pcat="photo">Photo Essays (5)</button>
     <button class="fbtn" data-pcat="craft">Editing &amp; Gear (5)</button>
     <button class="fbtn" data-pcat="trip">Trip &amp; Cost (5)</button>
-    <button class="fbtn" data-pcat="play">Interactive (3)</button>
-    <div class="view-switch" role="group" aria-label="View mode">
-      <button class="vbtn active" type="button" data-pview="index">Index</button>
-      <button class="vbtn" type="button" data-pview="grid">Grid</button>
-    </div>
+    <input class="search-in" id="postSearch" type="search" placeholder="Search stories..." style="margin-left:auto;border-radius:999px;">
+    <span class="mono" style="font-size:12px;color:var(--muted);" id="postCount">26 STORIES</span>
   </div>
 </div>
 
-<div class="toc-list" id="postIndexWrap">
-  {"".join(toc_rows)}
-</div>
-
-<div class="toc-grid" id="postGridWrap" hidden>
-  {"".join(toc_grid_cards)}
+<div class="studio-grid" id="studioGrid">
+  {"".join(studio_cards)}
 </div>
 
 <div class="zone-head">
@@ -1613,48 +1743,51 @@ def render_home(cdn, links, latte_city, posts):
   </div>
 </section>
 """
-    script = """<script>
-(function(){
-  var rows = Array.from(document.querySelectorAll('#postIndexWrap .post-f'));
-  var cards = Array.from(document.querySelectorAll('#postGridWrap .post-g'));
-  var btns = Array.from(document.querySelectorAll('[data-pcat]'));
-  var vbtns = Array.from(document.querySelectorAll('[data-pview]'));
+    notes_json = json.dumps([d for _, d in step_meta])
+    script = f"""<script>
+(function(){{
+  var notes = {notes_json};
+  var hImgs = Array.from(document.querySelectorAll('#heroStage .hero-step-img'));
+  var hPills = Array.from(document.querySelectorAll('#heroPills [data-hs]'));
+  var hDesc = document.getElementById('heroDesc');
+  var hHold = document.getElementById('heroHold');
+  var hCur = 6;
+  function setStep(i){{
+    hCur = Math.max(0, Math.min(6, i));
+    hPills.forEach(function(p){{ p.classList.toggle('active', Number(p.dataset.hs) === hCur); }});
+    hImgs.forEach(function(im){{ im.classList.toggle('active', Number(im.dataset.hsimg) === hCur); }});
+    hDesc.textContent = notes[hCur];
+  }}
+  hPills.forEach(function(p){{ p.addEventListener('click', function(){{ setStep(Number(p.dataset.hs)); }}); }});
+  hHold.addEventListener('pointerdown', function(){{ hImgs.forEach(function(im){{ im.classList.toggle('active', im.dataset.hsimg === '0'); }}); }});
+  ['pointerup','pointerleave','pointercancel'].forEach(function(ev){{ hHold.addEventListener(ev, function(){{ setStep(hCur); }}); }});
+
+  var cards = Array.from(document.querySelectorAll('#studioGrid .studio-card'));
+  var btns = Array.from(document.querySelectorAll('#studioBar [data-pcat]'));
   var search = document.getElementById('postSearch');
   var cnt = document.getElementById('postCount');
-  var idxWrap = document.getElementById('postIndexWrap');
-  var gridWrap = document.getElementById('postGridWrap');
   var cat = 'all';
-
-  function apply(){
+  function apply(){{
     var q = (search.value || '').trim().toLowerCase();
     var shown = 0;
-    rows.forEach(function(r, i){
-      var ok = (cat === 'all' || r.dataset.cat === cat) && (!q || r.dataset.search.indexOf(q) !== -1);
-      r.style.display = ok ? '' : 'none';
-      cards[i].style.display = ok ? '' : 'none';
+    cards.forEach(function(c){{
+      var ok = (cat === 'all' || c.dataset.cat === cat) && (!q || c.dataset.search.indexOf(q) !== -1);
+      c.style.display = ok ? '' : 'none';
       if (ok) shown++;
-    });
-    cnt.textContent = shown + ' POSTS';
-  }
-  btns.forEach(function(b){
-    b.addEventListener('click', function(){
+    }});
+    cnt.textContent = shown + (shown === 1 ? ' STORY' : ' STORIES');
+  }}
+  btns.forEach(function(b){{
+    b.addEventListener('click', function(){{
       cat = b.dataset.pcat;
-      btns.forEach(function(x){ x.classList.toggle('active', x === b); });
+      btns.forEach(function(x){{ x.classList.toggle('active', x === b); }});
       apply();
-    });
-  });
-  vbtns.forEach(function(v){
-    v.addEventListener('click', function(){
-      vbtns.forEach(function(x){ x.classList.toggle('active', x === v); });
-      var isGrid = v.dataset.pview === 'grid';
-      idxWrap.hidden = isGrid;
-      gridWrap.hidden = !isGrid;
-    });
-  });
+    }});
+  }});
   search.addEventListener('input', apply);
-})();
+}})();
 </script>"""
-    return page_shell("Justin · Field Notes, Coffee Guides & Photo Essays", "26 interactive guides, street photography essays, editing breakdowns, trip costs, and coffee tools from Tokyo and Bangkok.", "home", body, links, script_html=script)
+    return page_shell("Justin · Interactive Field Notes, Coffee & Photography", "26 interactive stories, photo essays, editing scrubbers, trip calculators, and coffee guides from Tokyo and Bangkok.", "home", body, links, script_html=script, hero_html=hero_html)
 
 
 def render_luts(cdn, links):
@@ -2571,7 +2704,7 @@ def main():
     }
     posts = render_all_posts(DIST, page_shell, post_ctx)
 
-    (DIST / "index.html").write_text(render_home(cdn, links, latte_city, posts), encoding="utf-8")
+    (DIST / "index.html").write_text(render_home(cdn, links, latte_city, series, posts), encoding="utf-8")
     (DIST / "luts.html").write_text(render_luts(cdn, links), encoding="utf-8")
     (DIST / "tokyo.html").write_text(render_tokyo(tokyo, cdn, links, latte_city), encoding="utf-8")
     (DIST / "bangkok.html").write_text(render_bangkok(bangkok, links, latte_city), encoding="utf-8")
