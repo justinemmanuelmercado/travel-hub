@@ -412,6 +412,11 @@ h1, h2, h3, h4 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px;
 }
+.guides-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
 .photo-tile {
   position: relative;
   display: block;
@@ -1230,7 +1235,7 @@ h1, h2, h3, h4 {
 @media (max-width: 768px) {
   .nav-links { display: none; }
   .nav-toggle { display: inline-flex; }
-  .editorial-grid, .gallery-grid { grid-template-columns: 1fr; }
+  .editorial-grid, .guides-grid, .gallery-grid { grid-template-columns: 1fr; }
   .photo-band-grid, .bkk-grid, .stays-grid { grid-template-columns: 1fr; }
   .hero-controls { display: none; }
   .hero-content { padding-bottom: 42px; }
@@ -1248,7 +1253,6 @@ def page_shell(title, desc, active, body_html, links, script_html="", is_hero_pa
         ("tokyo", "/tokyo", "Tokyo"),
         ("bangkok", "/bangkok", "Bangkok"),
         ("japan-cost", "/japan-cost", "Budget"),
-        ("gear", "/gear", "Gear"),
     ]
     links_html = "".join(
         f'<a class="nav-link{" active" if key == active else ""}" href="{href}">{label}</a>'
@@ -1427,7 +1431,6 @@ def render_home(cdn, links, latte_city, posts):
         ("CITY GUIDE · 32 STOPS", "Tokyo · 32 Cafés", "Station codes, orders, prices, and walking loops.", "/tokyo", cdn.get("hero/tokyo-map.jpg", "")),
         ("CITY GUIDE · 27 STOPS", "Bangkok · 27 Cafés", "Dirty lattes, light roasts, and quiet rooms.", "/bangkok", cdn.get("luts/01_Kissaten_Warm_after.jpg", cdn.get("hero/bangkok-rain.jpg", ""))),
         ("EXPENSES · 15 NIGHTS", "Japan · $2,300 Receipt", "Flights, capsule pods, trains, meals, and cafés.", "/japan-cost", cdn.get("hero/japan-cost.jpg", "")),
-        ("CARRY · ONE BAG", "Camera & Carry Kit", "Nikon Z50 II, DJI Pocket 4 Pro, and 15-day setup.", "/gear", cdn.get("hero/gear-kit.jpg", "")),
     ]
     guide_tiles = "".join(f"""
   <a class="photo-tile" href="{href}">
@@ -1473,9 +1476,9 @@ def render_home(cdn, links, latte_city, posts):
 <section class="section-band">
   <div class="sec-head">
     <span class="sec-label">Field Guides</span>
-    <span class="sec-note">Tokyo &middot; Bangkok &middot; Cost &middot; Kit</span>
+    <span class="sec-note">Tokyo &middot; Bangkok &middot; Cost</span>
   </div>
-  <div class="editorial-grid">
+  <div class="guides-grid">
     {guide_tiles}
   </div>
 </section>
@@ -1697,15 +1700,12 @@ def render_tokyo(cafes, cdn, links, latte_city):
   <div class="stays-grid">
     <div class="stay-cell">
       <div><div class="note-kicker">Shibuya &middot; ~$75/night</div><h3>The Millennials Shibuya</h3><p style="margin:0;font-size:13.5px;color:var(--fg-muted);">Best lounge and walkability.</p></div>
-      <a class="btn-outline" href="/go/millennials-shibuya" target="_blank" rel="noopener">Check Rates &#8599;</a>
     </div>
     <div class="stay-cell">
       <div><div class="note-kicker">Ichigaya &middot; ~$47/night</div><h3>First Cabin Ichigaya</h3><p style="margin:0;font-size:13.5px;color:var(--fg-muted);">Standing cabin with indoor bath.</p></div>
-      <a class="btn-outline" href="/go/first-cabin-ichigaya" target="_blank" rel="noopener">Check Rates &#8599;</a>
     </div>
     <div class="stay-cell">
       <div><div class="note-kicker">Asakusa &middot; ~$41/night</div><h3>Resol Poshtel Asakusa</h3><p style="margin:0;font-size:13.5px;color:var(--fg-muted);">Quiet East Tokyo base near Kuramae.</p></div>
-      <a class="btn-outline" href="/go/resol-asakusa" target="_blank" rel="noopener">Check Rates &#8599;</a>
     </div>
   </div>
 </div>
@@ -1892,31 +1892,6 @@ def render_bangkok(cafes, links, latte_city):
       {"".join(cells)}
     </div>
   </div>
-
-  <div class="band-head" style="margin-top:64px;">
-    <h2>Bangkok Basics</h2>
-    <span class="mono-meta">AREAS &amp; CONNECTIVITY</span>
-  </div>
-  <div class="stays-grid">
-    <div class="stay-cell">
-      <div><div class="note-kicker">Stays</div><h3>Phrom Phong, Asok &amp; Ari</h3><p style="margin:0;font-size:13.5px;color:var(--fg-muted);">Walkable to BTS coffee loops.</p></div>
-      <a class="btn-outline" href="/go/bangkok-hotels" target="_blank" rel="noopener">Agoda &#8599;</a>
-    </div>
-    <div class="stay-cell">
-      <div><div class="note-kicker">Data</div><h3>Thailand eSIM</h3><p style="margin:0;font-size:13.5px;color:var(--fg-muted);">Instant BKK airport data.</p></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn-outline" href="/go/esim-saily" target="_blank" rel="noopener">Saily &#8599;</a>
-        <a class="btn-outline" href="/go/esim-airalo" target="_blank" rel="noopener">Airalo &#8599;</a>
-      </div>
-    </div>
-    <div class="stay-cell">
-      <div><div class="note-kicker">FX &amp; Cover</div><h3>Wise &amp; SafetyWing</h3><p style="margin:0;font-size:13.5px;color:var(--fg-muted);">Low-fee THB card plus travel cover.</p></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <a class="btn-outline" href="/go/wise-card" target="_blank" rel="noopener">Wise &#8599;</a>
-        <a class="btn-outline" href="/go/safetywing" target="_blank" rel="noopener">SafetyWing &#8599;</a>
-      </div>
-    </div>
-  </div>
 </div>
 """
     script = """<script>
@@ -2061,28 +2036,19 @@ def render_japan_cost(links):
       </div>
 
       <div class="band-head" style="margin-top:32px;">
-        <h2>Stays &amp; Essentials</h2>
-      </div>
-      <div class="note-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-        <div><h3 style="font-family:var(--font-sans);font-size:15px;">The Millennials Shibuya</h3><span class="mono-meta">~$75/night &middot; Best lounge</span></div>
-        <a class="btn-outline" href="/go/millennials-shibuya" target="_blank" rel="noopener">Agoda &#8599;</a>
-      </div>
-      <div class="note-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-        <div><h3 style="font-family:var(--font-sans);font-size:15px;">First Cabin Ichigaya</h3><span class="mono-meta">~$47/night &middot; Indoor bath</span></div>
-        <a class="btn-outline" href="/go/first-cabin-ichigaya" target="_blank" rel="noopener">Agoda &#8599;</a>
-      </div>
-      <div class="note-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-        <div><h3 style="font-family:var(--font-sans);font-size:15px;">Resol Poshtel Asakusa</h3><span class="mono-meta">~$41/night &middot; Budget pod</span></div>
-        <a class="btn-outline" href="/go/resol-asakusa" target="_blank" rel="noopener">Agoda &#8599;</a>
+        <h2>Where I Stayed</h2>
       </div>
       <div class="note-card">
-        <h3 style="font-family:var(--font-sans);font-size:15px;margin-bottom:10px;">eSIM, FX &amp; Cover</h3>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="btn-outline" href="/go/esim-saily" target="_blank" rel="noopener">Saily &#8599;</a>
-          <a class="btn-outline" href="/go/klook-esim" target="_blank" rel="noopener">Klook &#8599;</a>
-          <a class="btn-outline" href="/go/wise-card" target="_blank" rel="noopener">Wise &#8599;</a>
-          <a class="btn-outline" href="/go/safetywing" target="_blank" rel="noopener">SafetyWing &#8599;</a>
-        </div>
+        <h3 style="font-family:var(--font-sans);font-size:15px;">The Millennials Shibuya</h3>
+        <span class="mono-meta">~$75/night &middot; Best lounge and Shibuya walkability</span>
+      </div>
+      <div class="note-card">
+        <h3 style="font-family:var(--font-sans);font-size:15px;">First Cabin Ichigaya</h3>
+        <span class="mono-meta">~$47/night &middot; Standing cabin with indoor bath</span>
+      </div>
+      <div class="note-card">
+        <h3 style="font-family:var(--font-sans);font-size:15px;">Resol Poshtel Asakusa</h3>
+        <span class="mono-meta">~$41/night &middot; Quiet East Tokyo pod near Kuramae</span>
       </div>
     </div>
   </div>
@@ -2113,63 +2079,12 @@ def render_japan_cost(links):
     )
 
 
-def render_gear(gear_items, cdn, links):
-    street = cdn.get("hero/gear-kit.jpg", "")
-    groups = []
-    seen = []
-    for g in gear_items:
-        if g["category"] not in seen:
-            seen.append(g["category"])
-    for cat in seen:
-        rows = []
-        for g in gear_items:
-            if g["category"] != cat:
-                continue
-            cta = escape(g.get("cta_label", "Check item"))
-            rows.append(f"""
-  <div class="spec-row">
-    <div>
-      <h3>{escape(g['name'])}</h3>
-      <div class="mono-meta">{escape(g['role'])}</div>
-    </div>
-    <p style="margin:0;font-size:14px;color:var(--fg-muted);">{escape(g['note'])}</p>
-    <div><a class="btn-outline" href="/go/{escape(g['slug'])}" target="_blank" rel="noopener">{cta} &#8599;</a></div>
-  </div>
-""")
-        groups.append(f'<div class="spec-group"><div class="band-head"><h2>{escape(cat)}</h2></div>{"".join(rows)}</div>')
-
-    body = f"""
-<div class="container" style="padding-bottom:88px;">
-  <section class="gear-hero">
-    <div>
-      <div class="page-kicker">Setup &middot; One Backpack</div>
-      <h1>Camera &amp; Carry Kit</h1>
-      <p class="page-sub">Everything carried across fifteen nights in Tokyo and two weeks in Bangkok inside a single 35L carry-on pack.</p>
-      <div class="stat-strip">
-        <div><span class="stat-val">2</span><span class="stat-lbl">Cameras</span></div>
-        <div><span class="stat-val">1</span><span class="stat-lbl">Backpack</span></div>
-        <div><span class="stat-val">15</span><span class="stat-lbl">Days</span></div>
-      </div>
-    </div>
-    <img src="{escape(street)}" alt="Minimal travel camera and carry kit">
-  </section>
-  {"".join(groups)}
-</div>
-"""
-    return page_shell(
-        "Camera & Carry Kit — ejmercado",
-        "Minimalist solo camera, audio, carry, and connectivity kit for Asia travel.",
-        "gear",
-        body,
-        links,
-    )
-
-
 def build_nginx(links):
     redirects = []
     for slug, url in sorted(links["redirects"].items()):
         redirects.append(f"    location = /go/{slug} {{ return 302 {url}; }}")
     redirects.append("    location = /luts { return 301 /p/tokyo-night-edit; }")
+    redirects.append("    location = /gear { return 301 /; }")
     for slug, target in sorted(build_posts.RETIRED_POST_REDIRECTS.items()):
         redirects.append(f"    location = /p/{slug} {{ return 301 {target}; }}")
     conf = f"""server {{
@@ -2200,9 +2115,10 @@ def build_nginx(links):
 
 def main():
     DIST.mkdir(parents=True, exist_ok=True)
-    luts_html = DIST / "luts.html"
-    if luts_html.exists():
-        luts_html.unlink()
+    for retired in ("luts.html", "gear.html"):
+        p = DIST / retired
+        if p.exists():
+            p.unlink()
 
     links = json.loads((CONFIG / "links.json").read_text(encoding="utf-8"))
     cdn = json.loads((DATA / "cdn_manifest.json").read_text(encoding="utf-8"))
@@ -2210,12 +2126,10 @@ def main():
     latte_city = json.loads((DATA / "latte_city.json").read_text(encoding="utf-8"))
     tokyo = json.loads((DATA / "tokyo_cafes.json").read_text(encoding="utf-8"))
     bangkok = json.loads((DATA / "bangkok_cafes.json").read_text(encoding="utf-8"))
-    gear = json.loads((DATA / "gear.json").read_text(encoding="utf-8"))
 
     post_ctx = {
         "tokyo": tokyo,
         "bangkok": bangkok,
-        "gear": gear,
         "latte_city": latte_city,
         "cdn": cdn,
         "series": series,
@@ -2228,9 +2142,8 @@ def main():
     (DIST / "tokyo.html").write_text(render_tokyo(tokyo, cdn, links, latte_city), encoding="utf-8")
     (DIST / "bangkok.html").write_text(render_bangkok(bangkok, links, latte_city), encoding="utf-8")
     (DIST / "japan-cost.html").write_text(render_japan_cost(links), encoding="utf-8")
-    (DIST / "gear.html").write_text(render_gear(gear, cdn, links), encoding="utf-8")
     build_nginx(links)
-    print(f"Built index.html, 4 guides, {len(posts)} travel notes, icon.svg, and nginx.conf in {DIST}")
+    print(f"Built index.html, 3 guides, {len(posts)} travel notes, icon.svg, and nginx.conf in {DIST}")
 
 
 if __name__ == "__main__":

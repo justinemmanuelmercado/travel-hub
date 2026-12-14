@@ -391,6 +391,11 @@ h1, h2, h3, h4 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px;
 }
+.guides-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
 .photo-tile {
   position: relative;
   display: block;
@@ -1209,7 +1214,7 @@ h1, h2, h3, h4 {
 @media (max-width: 768px) {
   .nav-links { display: none; }
   .nav-toggle { display: inline-flex; }
-  .editorial-grid, .gallery-grid { grid-template-columns: 1fr; }
+  .editorial-grid, .guides-grid, .gallery-grid { grid-template-columns: 1fr; }
   .photo-band-grid, .bkk-grid, .stays-grid { grid-template-columns: 1fr; }
   .hero-controls { display: none; }
   .hero-content { padding-bottom: 42px; }
@@ -1238,14 +1243,14 @@ h1, h2, h3, h4 {
       <span class="brand-sub">Travel</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
-      <a class="nav-link" href="/">Journal</a><a class="nav-link" href="/tokyo">Tokyo</a><a class="nav-link" href="/bangkok">Bangkok</a><a class="nav-link active" href="/japan-cost">Budget</a><a class="nav-link" href="/gear">Gear</a>
+      <a class="nav-link" href="/">Journal</a><a class="nav-link" href="/tokyo">Tokyo</a><a class="nav-link" href="/bangkok">Bangkok</a><a class="nav-link active" href="/japan-cost">Budget</a>
       <a class="nav-ext" href="https://ejmercado.com" target="_blank" rel="noopener">ejmercado.com &#8599;</a>
     </nav>
     <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navDrawer">Menu</button>
   </div>
 </header>
 <div class="nav-drawer" id="navDrawer">
-  <a class="" href="/">Journal</a><a class="" href="/tokyo">Tokyo</a><a class="" href="/bangkok">Bangkok</a><a class="active" href="/japan-cost">Budget</a><a class="" href="/gear">Gear</a>
+  <a class="" href="/">Journal</a><a class="" href="/tokyo">Tokyo</a><a class="" href="/bangkok">Bangkok</a><a class="active" href="/japan-cost">Budget</a>
   <a href="https://ejmercado.com" target="_blank" rel="noopener">ejmercado.com &#8599;</a>
 </div>
 <div class="nav-spacer"></div>
@@ -1322,28 +1327,19 @@ h1, h2, h3, h4 {
       </div>
 
       <div class="band-head" style="margin-top:32px;">
-        <h2>Stays &amp; Essentials</h2>
-      </div>
-      <div class="note-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-        <div><h3 style="font-family:var(--font-sans);font-size:15px;">The Millennials Shibuya</h3><span class="mono-meta">~$75/night &middot; Best lounge</span></div>
-        <a class="btn-outline" href="/go/millennials-shibuya" target="_blank" rel="noopener">Agoda &#8599;</a>
-      </div>
-      <div class="note-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-        <div><h3 style="font-family:var(--font-sans);font-size:15px;">First Cabin Ichigaya</h3><span class="mono-meta">~$47/night &middot; Indoor bath</span></div>
-        <a class="btn-outline" href="/go/first-cabin-ichigaya" target="_blank" rel="noopener">Agoda &#8599;</a>
-      </div>
-      <div class="note-card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
-        <div><h3 style="font-family:var(--font-sans);font-size:15px;">Resol Poshtel Asakusa</h3><span class="mono-meta">~$41/night &middot; Budget pod</span></div>
-        <a class="btn-outline" href="/go/resol-asakusa" target="_blank" rel="noopener">Agoda &#8599;</a>
+        <h2>Where I Stayed</h2>
       </div>
       <div class="note-card">
-        <h3 style="font-family:var(--font-sans);font-size:15px;margin-bottom:10px;">eSIM, FX &amp; Cover</h3>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <a class="btn-outline" href="/go/esim-saily" target="_blank" rel="noopener">Saily &#8599;</a>
-          <a class="btn-outline" href="/go/klook-esim" target="_blank" rel="noopener">Klook &#8599;</a>
-          <a class="btn-outline" href="/go/wise-card" target="_blank" rel="noopener">Wise &#8599;</a>
-          <a class="btn-outline" href="/go/safetywing" target="_blank" rel="noopener">SafetyWing &#8599;</a>
-        </div>
+        <h3 style="font-family:var(--font-sans);font-size:15px;">The Millennials Shibuya</h3>
+        <span class="mono-meta">~$75/night &middot; Best lounge and Shibuya walkability</span>
+      </div>
+      <div class="note-card">
+        <h3 style="font-family:var(--font-sans);font-size:15px;">First Cabin Ichigaya</h3>
+        <span class="mono-meta">~$47/night &middot; Standing cabin with indoor bath</span>
+      </div>
+      <div class="note-card">
+        <h3 style="font-family:var(--font-sans);font-size:15px;">Resol Poshtel Asakusa</h3>
+        <span class="mono-meta">~$41/night &middot; Quiet East Tokyo pod near Kuramae</span>
       </div>
     </div>
   </div>

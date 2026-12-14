@@ -391,6 +391,11 @@ h1, h2, h3, h4 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px;
 }
+.guides-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
 .photo-tile {
   position: relative;
   display: block;
@@ -1209,7 +1214,7 @@ h1, h2, h3, h4 {
 @media (max-width: 768px) {
   .nav-links { display: none; }
   .nav-toggle { display: inline-flex; }
-  .editorial-grid, .gallery-grid { grid-template-columns: 1fr; }
+  .editorial-grid, .guides-grid, .gallery-grid { grid-template-columns: 1fr; }
   .photo-band-grid, .bkk-grid, .stays-grid { grid-template-columns: 1fr; }
   .hero-controls { display: none; }
   .hero-content { padding-bottom: 42px; }
@@ -1238,14 +1243,14 @@ h1, h2, h3, h4 {
       <span class="brand-sub">Travel</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
-      <a class="nav-link" href="/">Journal</a><a class="nav-link active" href="/tokyo">Tokyo</a><a class="nav-link" href="/bangkok">Bangkok</a><a class="nav-link" href="/japan-cost">Budget</a><a class="nav-link" href="/gear">Gear</a>
+      <a class="nav-link" href="/">Journal</a><a class="nav-link active" href="/tokyo">Tokyo</a><a class="nav-link" href="/bangkok">Bangkok</a><a class="nav-link" href="/japan-cost">Budget</a>
       <a class="nav-ext" href="https://ejmercado.com" target="_blank" rel="noopener">ejmercado.com &#8599;</a>
     </nav>
     <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navDrawer">Menu</button>
   </div>
 </header>
 <div class="nav-drawer" id="navDrawer">
-  <a class="" href="/">Journal</a><a class="active" href="/tokyo">Tokyo</a><a class="" href="/bangkok">Bangkok</a><a class="" href="/japan-cost">Budget</a><a class="" href="/gear">Gear</a>
+  <a class="" href="/">Journal</a><a class="active" href="/tokyo">Tokyo</a><a class="" href="/bangkok">Bangkok</a><a class="" href="/japan-cost">Budget</a>
   <a href="https://ejmercado.com" target="_blank" rel="noopener">ejmercado.com &#8599;</a>
 </div>
 <div class="nav-spacer"></div>
@@ -2486,15 +2491,12 @@ h1, h2, h3, h4 {
   <div class="stays-grid">
     <div class="stay-cell">
       <div><div class="note-kicker">Shibuya &middot; ~$75/night</div><h3>The Millennials Shibuya</h3><p style="margin:0;font-size:13.5px;color:var(--fg-muted);">Best lounge and walkability.</p></div>
-      <a class="btn-outline" href="/go/millennials-shibuya" target="_blank" rel="noopener">Check Rates &#8599;</a>
     </div>
     <div class="stay-cell">
       <div><div class="note-kicker">Ichigaya &middot; ~$47/night</div><h3>First Cabin Ichigaya</h3><p style="margin:0;font-size:13.5px;color:var(--fg-muted);">Standing cabin with indoor bath.</p></div>
-      <a class="btn-outline" href="/go/first-cabin-ichigaya" target="_blank" rel="noopener">Check Rates &#8599;</a>
     </div>
     <div class="stay-cell">
       <div><div class="note-kicker">Asakusa &middot; ~$41/night</div><h3>Resol Poshtel Asakusa</h3><p style="margin:0;font-size:13.5px;color:var(--fg-muted);">Quiet East Tokyo base near Kuramae.</p></div>
-      <a class="btn-outline" href="/go/resol-asakusa" target="_blank" rel="noopener">Check Rates &#8599;</a>
     </div>
   </div>
 </div>

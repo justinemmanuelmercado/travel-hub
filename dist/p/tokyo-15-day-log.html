@@ -391,6 +391,11 @@ h1, h2, h3, h4 {
   grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 4px;
 }
+.guides-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+}
 .photo-tile {
   position: relative;
   display: block;
@@ -1209,7 +1214,7 @@ h1, h2, h3, h4 {
 @media (max-width: 768px) {
   .nav-links { display: none; }
   .nav-toggle { display: inline-flex; }
-  .editorial-grid, .gallery-grid { grid-template-columns: 1fr; }
+  .editorial-grid, .guides-grid, .gallery-grid { grid-template-columns: 1fr; }
   .photo-band-grid, .bkk-grid, .stays-grid { grid-template-columns: 1fr; }
   .hero-controls { display: none; }
   .hero-content { padding-bottom: 42px; }
@@ -1238,14 +1243,14 @@ h1, h2, h3, h4 {
       <span class="brand-sub">Travel</span>
     </a>
     <nav class="nav-links" aria-label="Primary">
-      <a class="nav-link active" href="/">Journal</a><a class="nav-link" href="/tokyo">Tokyo</a><a class="nav-link" href="/bangkok">Bangkok</a><a class="nav-link" href="/japan-cost">Budget</a><a class="nav-link" href="/gear">Gear</a>
+      <a class="nav-link active" href="/">Journal</a><a class="nav-link" href="/tokyo">Tokyo</a><a class="nav-link" href="/bangkok">Bangkok</a><a class="nav-link" href="/japan-cost">Budget</a>
       <a class="nav-ext" href="https://ejmercado.com" target="_blank" rel="noopener">ejmercado.com &#8599;</a>
     </nav>
     <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="navDrawer">Menu</button>
   </div>
 </header>
 <div class="nav-drawer" id="navDrawer">
-  <a class="active" href="/">Journal</a><a class="" href="/tokyo">Tokyo</a><a class="" href="/bangkok">Bangkok</a><a class="" href="/japan-cost">Budget</a><a class="" href="/gear">Gear</a>
+  <a class="active" href="/">Journal</a><a class="" href="/tokyo">Tokyo</a><a class="" href="/bangkok">Bangkok</a><a class="" href="/japan-cost">Budget</a>
   <a href="https://ejmercado.com" target="_blank" rel="noopener">ejmercado.com &#8599;</a>
 </div>
 <div class="nav-spacer"></div>

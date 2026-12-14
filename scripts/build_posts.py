@@ -18,9 +18,9 @@ RETIRED_POST_REDIRECTS = {
     "japan-budget-calculator": "/japan-cost",
     "tokyo-solo-survival": "/japan-cost",
     "tokyo-vs-bangkok-solo": "/japan-cost",
-    "one-lens-z50ii": "/gear",
-    "z50ii-vs-pocket4p": "/gear",
-    "one-backpack-packing": "/gear",
+    "one-lens-z50ii": "/",
+    "z50ii-vs-pocket4p": "/",
+    "one-backpack-packing": "/",
     "guess-the-price": "/",
     "saigon-2027-notebook": "/",
 }
