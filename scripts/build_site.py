@@ -2177,6 +2177,8 @@ def build_nginx(links):
     server_name _;
     root /usr/share/nginx/html;
     index index.html;
+    absolute_redirect off;
+    port_in_redirect off;
 
     gzip on;
     gzip_types text/plain text/css application/javascript application/json image/svg+xml;
