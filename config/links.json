@@ -1,15 +1,7 @@
 {
-  "products": {
-    "luts-pack": "https://polar.sh",
-    "luts-sample": "https://polar.sh",
-    "tokyo-pack": "https://polar.sh",
-    "bangkok-pack": "https://polar.sh",
-    "all-asia-pass": "https://polar.sh"
-  },
-  "support": {
-    "tip-jar": "https://buymeacoffee.com"
-  },
   "socials": {
+    "blog": "https://ejmercado.com",
+    "tokyo-video": "https://www.youtube.com/watch?v=1SRC98Nhu9o",
     "youtube": "https://www.youtube.com/@justinemmanuelmercado",
     "tiktok": "https://www.tiktok.com/@brimblyr",
     "latte-city": "https://cafe.ejmercado.com"
@@ -30,12 +22,12 @@
     "maono-pd200w": "https://www.amazon.com/s?k=Maono+PD200W",
     "samsung-t9": "https://www.amazon.com/s?k=Samsung+T9+Portable+SSD",
     "travel-backpack": "https://www.peakdesign.com/products/travel-backpack",
-    "luts-pack": "https://travel.ejmercado.com/luts",
-    "luts-sample": "https://travel.ejmercado.com/luts#sample",
+    "luts-pack": "https://travel.ejmercado.com/p/tokyo-night-edit",
+    "luts-sample": "https://travel.ejmercado.com/p/tokyo-night-edit",
     "tokyo-map": "https://travel.ejmercado.com/tokyo",
     "bangkok-map": "https://travel.ejmercado.com/bangkok",
-    "all-asia-pass": "https://travel.ejmercado.com/tokyo#pass",
+    "all-asia-pass": "https://travel.ejmercado.com/tokyo",
     "latte-city": "https://cafe.ejmercado.com",
-    "tip-jar": "https://buymeacoffee.com"
+    "tip-jar": "https://travel.ejmercado.com/"
   }
 }

@@ -1,7 +1,9 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 APP_UUID="${TRAVEL_HUB_APP_UUID:-kjz6e1apzsdld7fak98lchrf}"
-.venv/bin/python scripts/build_site.py
+PY_BIN=".venv/bin/python"
+if [ ! -x "$PY_BIN" ]; then PY_BIN="python3"; fi
+"$PY_BIN" scripts/build_site.py
 git add -A
 git commit -q -m "${1:-Update travel hub}" || echo "nothing new to commit"
 git push -q origin main
